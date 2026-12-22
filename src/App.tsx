@@ -1,0 +1,387 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { BottomBar } from './components/BottomBar';
+import { BuildingDetailCard } from './components/BuildingDetailCard';
+import { CameraControlsPanel } from './components/CameraControlsPanel';
+import { GisReviewPanel } from './components/GisReviewPanel';
+import { Sidebar, type SidebarTab } from './components/Sidebar';
+import { TopBar } from './components/TopBar';
+import type { CameraCommand } from './controls/CameraRig';
+import type { ExploreMode } from './controls/ExploreController';
+import { FILTERABLE_CATEGORIES } from './data/campusConstants';
+import { useCampusData } from './hooks/useCampusData';
+import { CampusScene } from './scene/CampusScene';
+import type {
+  BuildingCategory,
+  CameraViewMode,
+  CampusBuildingData,
+  PlaceEntry,
+  RouteResult,
+} from './types/campus';
+import { localToThreeJs } from './utils/coordinates';
+import { findShortestWalkRoute } from './utils/routing';
+
+export function App() {
+  const {
+    loading,
+    error,
+    buildings,
+    environment,
+    places,
+    walkGraphIndex,
+    campusBoundaryPoints,
+    sampleTerrain,
+    reload,
+  } = useCampusData();
+
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarTab, setSidebarTab] = useState<SidebarTab>('buildings');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeCategories, setActiveCategories] = useState<Set<BuildingCategory>>(
+    () => new Set(FILTERABLE_CATEGORIES)
+  );
+  const [selectedBuilding, setSelectedBuilding] = useState<CampusBuildingData | null>(null);
+  const [hoveredBuilding, setHoveredBuilding] = useState<CampusBuildingData | null>(null);
+
+  const [viewMode, setViewMode] = useState<CameraViewMode>('isometric');
+  const [bearingDeg, setBearingDeg] = useState(0);
+  const [showLabels, setShowLabels] = useState(true);
+  const [useGlbModels, setUseGlbModels] = useState(true);
+  const [workspaceMode, setWorkspaceMode] = useState<'3d' | 'gis'>('3d');
+  const [mapMode, setMapMode] = useState<'all' | 'existing' | 'construction'>('all');
+  const [lightingMode, setLightingMode] = useState<'day' | 'evening'>('day');
+  const [shadowsEnabled, setShadowsEnabled] = useState(true);
+  const [qualityPreset, setQualityPreset] = useState<'standard' | 'high'>('high');
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [exploreMode, setExploreMode] = useState<ExploreMode>('orbit');
+  const [driveSpeedKmh, setDriveSpeedKmh] = useState(0);
+  const [cameraCommand, setCameraCommand] = useState<CameraCommand | null>(null);
+
+  const [routeStartId, setRouteStartId] = useState('');
+  const [routeEndId, setRouteEndId] = useState('');
+  const [activeRoute, setActiveRoute] = useState<RouteResult | null>(null);
+  const [routeError, setRouteError] = useState<string | null>(null);
+
+  const issueCameraCommand = useCallback(
+    (cmd: Omit<CameraCommand, 'seq'>) => {
+      setCameraCommand((prev) => ({
+        ...cmd,
+        seq: (prev?.seq ?? 0) + 1,
+      }));
+    },
+    []
+  );
+
+  const handleToggleCategory = useCallback((category: BuildingCategory) => {
+    setActiveCategories((prev) => {
+      const next = new Set(prev);
+      if (next.has(category)) {
+        if (next.size === 1) return prev;
+        next.delete(category);
+      } else {
+        next.add(category);
+      }
+      return next;
+    });
+  }, []);
+
+  const handleSelectAllCategories = useCallback(() => {
+    setActiveCategories(new Set(FILTERABLE_CATEGORIES));
+  }, []);
+
+  const visibleBuildingIds = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const set = new Set<string>();
+    for (const b of buildings) {
+      if (mapMode === 'existing' && b.status && b.status !== 'existing') continue;
+      if (mapMode === 'construction' && b.status !== 'under_construction') continue;
+      if (!activeCategories.has(b.category)) continue;
+      if (q) {
+        const match =
+          b.name.toLowerCase().includes(q) ||
+          (b.officialCode?.toLowerCase().includes(q) ?? false) ||
+          (b.aliases?.toLowerCase().includes(q) ?? false) ||
+          (b.osmName?.toLowerCase().includes(q) ?? false);
+        if (!match) continue;
+      }
+      set.add(b.id);
+    }
+    return set;
+  }, [buildings, activeCategories, searchQuery, mapMode]);
+
+  const handleToggleFullscreen = useCallback(() => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }, []);
+
+  useEffect(() => {
+    const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFs);
+    return () => document.removeEventListener('fullscreenchange', onFs);
+  }, []);
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) {
+        return;
+      }
+      if (e.key === 'Escape') {
+        setSelectedBuilding(null);
+        setSidebarOpen(false);
+        setExploreMode('orbit');
+      } else if (e.key === 'r' || e.key === 'R') {
+        setViewMode('isometric');
+        issueCameraCommand({ type: 'reset' });
+      } else if (e.key === 'l' || e.key === 'L') {
+        setShowLabels((v) => !v);
+      } else if (e.key === 'f' || e.key === 'F') {
+        handleToggleFullscreen();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [issueCameraCommand, handleToggleFullscreen]);
+
+  const handleSelectBuilding = useCallback(
+    (building: CampusBuildingData | null) => {
+      setSelectedBuilding(building);
+      if (building) {
+        issueCameraCommand({
+          type: 'focus',
+          target: building.threePosition,
+        });
+      }
+    },
+    [issueCameraCommand]
+  );
+
+  const handleFocusGroundPlace = useCallback(
+    (place: PlaceEntry) => {
+      if (!place.localMetric) return;
+      const [east, north] = place.localMetric;
+      const [tx, , tz] = localToThreeJs(east, north, 0);
+      const ty = sampleTerrain(tx, tz);
+      issueCameraCommand({
+        type: 'focus',
+        target: [tx, ty, tz],
+      });
+    },
+    [issueCameraCommand, sampleTerrain]
+  );
+
+  const handleCalculateRoute = useCallback(() => {
+    setRouteError(null);
+    const start = buildings.find((b) => b.id === routeStartId);
+    const end = buildings.find((b) => b.id === routeEndId);
+    if (!start || !end) {
+      setRouteError('Choose both an origin and a destination building.');
+      return;
+    }
+    const result = findShortestWalkRoute(walkGraphIndex, start, end);
+    if (!result) {
+      setRouteError('No connected pedestrian route exists between these two buildings in the OSM graph.');
+      setActiveRoute(null);
+      return;
+    }
+    setActiveRoute(result);
+    if (result.pointsThree.length > 0) {
+      const mid = result.pointsThree[Math.floor(result.pointsThree.length / 2)];
+      issueCameraCommand({
+        type: 'focus',
+        target: mid,
+        position: [mid[0] - 180, mid[1] + 190, mid[2] + 220],
+      });
+    }
+  }, [buildings, routeStartId, routeEndId, walkGraphIndex, issueCameraCommand]);
+
+  return (
+    <main className={`relative h-screen w-screen overflow-hidden ${lightingMode === 'evening' ? 'night-ui bg-[#0f172a]' : 'bg-[#e6e8e3]'}`}>
+      {/* Top Bar (with integrated camera & view controls) */}
+      <TopBar
+        onOpenSearchMenu={() => setSidebarOpen(true)}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        useGlbModels={useGlbModels}
+        onToggleGlbModels={() => setUseGlbModels((v) => !v)}
+        workspaceMode={workspaceMode}
+        onChangeWorkspaceMode={setWorkspaceMode}
+        mapMode={mapMode}
+        onChangeMapMode={setMapMode}
+        exploreMode={exploreMode}
+        onChangeExploreMode={setExploreMode}
+        cameraControls={
+          <CameraControlsPanel
+            bearingDeg={bearingDeg}
+            viewMode={viewMode}
+            showLabels={showLabels}
+            lightingMode={lightingMode}
+            shadowsEnabled={shadowsEnabled}
+            qualityPreset={qualityPreset}
+            isFullscreen={isFullscreen}
+            onZoomIn={() => issueCameraCommand({ type: 'zoom', zoomDelta: 0.72 })}
+            onZoomOut={() => issueCameraCommand({ type: 'zoom', zoomDelta: 1.38 })}
+            onReset={() => {
+              setViewMode('isometric');
+              issueCameraCommand({ type: 'reset' });
+            }}
+            onAlignNorth={() => issueCameraCommand({ type: 'north' })}
+            onViewModeChange={(mode) => {
+              setViewMode(mode);
+              issueCameraCommand({ type: 'viewMode', viewMode: mode });
+            }}
+            onToggleLabels={() => setShowLabels((v) => !v)}
+            onToggleLighting={() => setLightingMode((m) => (m === 'day' ? 'evening' : 'day'))}
+            onToggleShadows={() => setShadowsEnabled((s) => !s)}
+            onToggleQuality={() => setQualityPreset((q) => (q === 'high' ? 'standard' : 'high'))}
+            onToggleFullscreen={handleToggleFullscreen}
+          />
+        }
+      />
+
+      {workspaceMode === 'gis' && (
+        <div className="absolute inset-0 z-20">
+          <GisReviewPanel />
+        </div>
+      )}
+
+      <div className={workspaceMode === 'gis' ? 'hidden' : 'contents'}>
+        {/* Full-Viewport 3D Campus */}
+      {environment && (
+        <CampusScene
+          buildings={buildings}
+          environment={environment}
+          sampleTerrain={sampleTerrain}
+          visibleBuildingIds={visibleBuildingIds}
+          selectedBuilding={selectedBuilding}
+          hoveredBuilding={hoveredBuilding}
+          showLabels={showLabels}
+          showAllLabels={searchQuery.trim().length > 0}
+          useGlbModels={useGlbModels}
+          lightingMode={lightingMode}
+          shadowsEnabled={shadowsEnabled}
+          qualityPreset={qualityPreset}
+          exploreMode={exploreMode}
+          onExploreSpeedChange={setDriveSpeedKmh}
+          activeRoute={activeRoute}
+          campusBoundaryPoints={campusBoundaryPoints}
+          cameraCommand={cameraCommand}
+          onSelectBuilding={handleSelectBuilding}
+          onHoverBuilding={setHoveredBuilding}
+          onBearingChange={setBearingDeg}
+        />
+      )}
+
+      {/* Loading / Error State */}
+      {loading && (
+        <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center bg-[#e6e8e3]/75 backdrop-blur-xs">
+          <div className="rounded-2xl border border-slate-200 bg-white px-5 py-3.5 text-center shadow-md">
+            <p className="text-sm font-semibold text-slate-900">Loading IISER Bhopal 3D Campus</p>
+            <p className="mt-1 text-xs text-slate-500">
+              Projecting OpenStreetMap footprints, terrain DEM & 3D assets...
+            </p>
+          </div>
+        </div>
+      )}
+
+      {error && (
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/20 p-4 backdrop-blur-xs">
+          <div className="max-w-md rounded-2xl border border-rose-200 bg-white p-5 shadow-lg">
+            <h2 className="text-sm font-semibold text-rose-800">Campus Data Load Error</h2>
+            <p className="mt-1.5 text-xs text-slate-600">{error}</p>
+            <button
+              type="button"
+              onClick={reload}
+              className="mt-3 rounded-xl bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-slate-800 cursor-pointer"
+            >
+              Retry
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Hover Tooltip */}
+      {hoveredBuilding && hoveredBuilding.id !== selectedBuilding?.id && (
+        <div className="pointer-events-none fixed left-1/2 top-16 z-30 -translate-x-1/2 rounded-full border border-slate-200/90 bg-white/92 px-3 py-1 text-xs font-medium text-slate-800 shadow-sm backdrop-blur-md">
+          <span>{hoveredBuilding.name}</span>
+          <span className="ml-2 text-[11px] text-slate-400">
+            {hoveredBuilding.heightMeters.toFixed(1)} m
+          </span>
+        </div>
+      )}
+
+      {/* Left Sidebar */}
+      <Sidebar
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        activeTab={sidebarTab}
+        onTabChange={setSidebarTab}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        activeCategories={activeCategories}
+        onToggleCategory={handleToggleCategory}
+        onSelectAllCategories={handleSelectAllCategories}
+        buildings={buildings}
+        places={places}
+        selectedBuilding={selectedBuilding}
+        onSelectBuilding={handleSelectBuilding}
+        onFocusGroundPlace={handleFocusGroundPlace}
+        routeStartId={routeStartId}
+        routeEndId={routeEndId}
+        onRouteStartChange={setRouteStartId}
+        onRouteEndChange={setRouteEndId}
+        onCalculateRoute={handleCalculateRoute}
+        onClearRoute={() => {
+          setActiveRoute(null);
+          setRouteError(null);
+        }}
+        activeRoute={activeRoute}
+        routeError={routeError}
+      />
+
+      {/* Selected Building Inspector */}
+      {selectedBuilding && (
+        <BuildingDetailCard
+          building={selectedBuilding}
+          canRoute={Boolean(walkGraphIndex)}
+          onFocus={(b) =>
+            issueCameraCommand({ type: 'focus', target: b.threePosition })
+          }
+          onRouteTo={(b) => {
+            setRouteEndId(b.id);
+            setSidebarTab('route');
+            setSidebarOpen(true);
+          }}
+          onClose={() => setSelectedBuilding(null)}
+        />
+      )}
+
+      {/* Virtual Walk / Drive HUD */}
+      {exploreMode !== 'orbit' && (
+        <div className="fixed bottom-11 left-3 z-30 flex items-center gap-3 rounded-2xl border border-slate-200/85 bg-white/90 px-3.5 py-2 text-xs text-slate-800 shadow-lg backdrop-blur-md sm:left-4">
+          <span className="font-semibold text-amber-700">
+            {exploreMode === 'drive' ? `Virtual Drive · ${driveSpeedKmh} km/h` : 'Virtual Walk'}
+          </span>
+          <span className="hidden text-[11px] text-slate-500 sm:inline">
+            WASD / Arrows: Move · Shift: Boost · Drag: Look{exploreMode === 'drive' ? ' · Space: Brake' : ''}
+          </span>
+          <button
+            type="button"
+            onClick={() => setExploreMode('orbit')}
+            className="rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-slate-800 cursor-pointer"
+          >
+            Exit (Esc)
+          </button>
+        </div>
+      )}
+
+      {/* Bottom Attribution & Help */}
+      <BottomBar />
+      </div>
+    </main>
+  );
+}
+
+export default App;

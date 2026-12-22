@@ -1,0 +1,1200 @@
+{
+  "campus": {
+    "name": "Indian Institute of Science Education and Research Bhopal",
+    "shortName": "IISER Bhopal",
+    "approximateCenter": [
+      77.27447,
+      23.28814
+    ],
+    "referencePdf": "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf",
+    "note": "Official building codes, names, and categories from the non-georeferenced campus layout PDF. Do not invent coordinates: set 'position' to [longitude, latitude] and 'positionVerified' to true (or link 'osmFeatureId') only after verifying against real OpenStreetMap features or field coordinates."
+  },
+  "places": [
+    {
+      "id": "A-01",
+      "code": "A-01",
+      "name": "Academic Building 01",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": [
+        77.2757085,
+        23.2867152
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689582",
+      "notes": "Academic Block A-01",
+      "localMetric": [
+        126.71,
+        -157.79
+      ]
+    },
+    {
+      "id": "A-02",
+      "code": "A-02",
+      "name": "Academic Building 02",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": [
+        77.2753654,
+        23.2872835
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689584",
+      "notes": "Academic Block A-02",
+      "osmFeatureIds": [
+        "way/997689584",
+        "way/997689585",
+        "way/997689586",
+        "way/997689587"
+      ],
+      "localMetric": [
+        91.6,
+        -94.86
+      ]
+    },
+    {
+      "id": "A-03",
+      "code": "A-03",
+      "name": "Academic Building 03",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": [
+        77.2757196,
+        23.2888852
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689588",
+      "notes": "Academic Block A-03",
+      "osmFeatureIds": [
+        "way/997689588",
+        "way/997689589",
+        "way/997689590"
+      ],
+      "localMetric": [
+        127.84,
+        82.53
+      ]
+    },
+    {
+      "id": "A-04",
+      "code": "A-04",
+      "name": "Academic Building 04",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": [
+        77.2760096,
+        23.2864447
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689591",
+      "notes": "Academic Block A-04",
+      "localMetric": [
+        157.51,
+        -187.75
+      ]
+    },
+    {
+      "id": "A-05",
+      "code": "A-05",
+      "name": "Therm",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": [
+        77.2761111,
+        23.2859056
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689592",
+      "notes": "Academic Block A-05",
+      "localMetric": [
+        167.89,
+        -247.46
+      ]
+    },
+    {
+      "id": "A-06",
+      "code": "A-06",
+      "name": "Gravity",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": [
+        77.2754028,
+        23.2863263
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689593",
+      "notes": "Academic Block A-06",
+      "localMetric": [
+        95.43,
+        -200.86
+      ]
+    },
+    {
+      "id": "A-07",
+      "code": "A-07",
+      "name": "Academic Building 01-B",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": [
+        77.2757464,
+        23.2864187
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689606",
+      "notes": "Academic Block A-07",
+      "localMetric": [
+        130.58,
+        -190.63
+      ]
+    },
+    {
+      "id": "A-08",
+      "code": "A-08",
+      "name": "Central Library",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": [
+        77.2746576,
+        23.2872256
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689607",
+      "notes": "Central Library & Computer Centre (Lumen)",
+      "localMetric": [
+        19.19,
+        -101.27
+      ]
+    },
+    {
+      "id": "A-09",
+      "code": "A-09",
+      "name": "Administration Building",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": [
+        77.2756972,
+        23.2858571
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689611",
+      "notes": "Academic Block A-09",
+      "localMetric": [
+        125.55,
+        -252.83
+      ]
+    },
+    {
+      "id": "A-10",
+      "code": "A-10",
+      "name": "Lecture Hall Complex",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": [
+        77.2746438,
+        23.288146
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689612",
+      "notes": "Lecture Hall Complex (LHC Ensemble)",
+      "localMetric": [
+        17.78,
+        0.66
+      ]
+    },
+    {
+      "id": "A-11",
+      "code": "A-11",
+      "name": "Fly Facility",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": [
+        77.2750581,
+        23.2892131
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689615",
+      "localMetric": [
+        60.16,
+        118.85
+      ]
+    },
+    {
+      "id": "A-12",
+      "code": "A-12",
+      "name": "Animal Facility",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": [
+        77.2753863,
+        23.289465
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689616",
+      "localMetric": [
+        93.74,
+        146.74
+      ]
+    },
+    {
+      "id": "A-13",
+      "code": "A-13",
+      "name": "Solvent Store",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": [
+        77.2761627,
+        23.2881742
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689617",
+      "localMetric": [
+        173.17,
+        3.79
+      ]
+    },
+    {
+      "id": "A-14",
+      "code": "A-14",
+      "name": "Liquid Nitrogen Plant",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": [
+        77.275913,
+        23.2882171
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689618",
+      "localMetric": [
+        147.63,
+        8.54
+      ]
+    },
+    {
+      "id": "A-15",
+      "code": "A-15",
+      "name": "BSL-3",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": [
+        77.2777508,
+        23.2870065
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689619",
+      "localMetric": [
+        335.63,
+        -125.53
+      ]
+    },
+    {
+      "id": "A-16",
+      "code": "A-16",
+      "name": "Rock Facility",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": [
+        77.2759961,
+        23.2905151
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689620",
+      "localMetric": [
+        156.13,
+        263.04
+      ]
+    },
+    {
+      "id": "A-17",
+      "code": "A-17",
+      "name": "Elements Extension",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": [
+        77.2756717,
+        23.2881616
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689621",
+      "localMetric": [
+        122.94,
+        2.39
+      ]
+    },
+    {
+      "id": "A-18",
+      "code": "A-18",
+      "name": "Air Monitoring Station",
+      "category": "academic",
+      "officialCategory": "A. Academic",
+      "position": null,
+      "positionVerified": false,
+      "osmFeatureId": null
+    },
+    {
+      "id": "B-01",
+      "code": "B-01",
+      "name": "Hawk",
+      "category": "hostel",
+      "officialCategory": "B. Hostels & Dinings",
+      "position": [
+        77.2727036,
+        23.2898992
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "relation/6168362",
+      "notes": "Hostel B-01 (paired with B-01-a Mess - 1)",
+      "localMetric": [
+        -180.71,
+        194.82
+      ]
+    },
+    {
+      "id": "B-01-a",
+      "code": "B-01-a",
+      "name": "Mess - 1",
+      "category": "hostel",
+      "officialCategory": "B. Hostels & Dinings",
+      "position": [
+        77.2721588,
+        23.2899878
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997550775",
+      "localMetric": [
+        -236.45,
+        204.64
+      ]
+    },
+    {
+      "id": "B-02",
+      "code": "B-02",
+      "name": "Eagle",
+      "category": "hostel",
+      "officialCategory": "B. Hostels & Dinings",
+      "position": [
+        77.2711665,
+        23.2910214
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "relation/13384408",
+      "notes": "Hostel B-02 (paired with B-02-a Mess - 2)",
+      "localMetric": [
+        -337.96,
+        319.1
+      ]
+    },
+    {
+      "id": "B-02-a",
+      "code": "B-02-a",
+      "name": "Mess - 2",
+      "category": "hostel",
+      "officialCategory": "B. Hostels & Dinings",
+      "position": [
+        77.2708841,
+        23.2913231
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/413257691",
+      "localMetric": [
+        -366.85,
+        352.52
+      ]
+    },
+    {
+      "id": "B-03",
+      "code": "B-03",
+      "name": "Silver Bill",
+      "category": "hostel",
+      "officialCategory": "B. Hostels & Dinings",
+      "position": [
+        77.2705895,
+        23.2915862
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "relation/13384409",
+      "notes": "Hostel B-03 (paired with B-03-a Mess - 3)",
+      "localMetric": [
+        -396.99,
+        381.66
+      ]
+    },
+    {
+      "id": "B-03-a",
+      "code": "B-03-a",
+      "name": "Mess - 3",
+      "category": "hostel",
+      "officialCategory": "B. Hostels & Dinings",
+      "position": [
+        77.2706021,
+        23.2925343
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997560777",
+      "localMetric": [
+        -395.7,
+        486.66
+      ]
+    },
+    {
+      "id": "B-04",
+      "code": "B-04",
+      "name": "Brain Space",
+      "category": "hostel",
+      "officialCategory": "B. Hostels & Dinings",
+      "position": [
+        77.2702766,
+        23.292291
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "relation/6168358",
+      "notes": "Hostel B-04 (paired with B-04-a Mess - 4)",
+      "localMetric": [
+        -429.01,
+        459.72
+      ]
+    },
+    {
+      "id": "B-04-a",
+      "code": "B-04-a",
+      "name": "Mess - 4",
+      "category": "hostel",
+      "officialCategory": "B. Hostels & Dinings",
+      "position": [
+        77.2718371,
+        23.2933012
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997560782",
+      "localMetric": [
+        -269.35,
+        571.59
+      ]
+    },
+    {
+      "id": "B-05",
+      "code": "B-05",
+      "name": "Crane",
+      "category": "hostel",
+      "officialCategory": "B. Hostels & Dinings",
+      "position": [
+        77.2709024,
+        23.2928284
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "relation/6168359",
+      "notes": "Hostel B-05 (paired with B-05-a Mess - 5)",
+      "localMetric": [
+        -364.97,
+        519.23
+      ]
+    },
+    {
+      "id": "B-05-a",
+      "code": "B-05-a",
+      "name": "Mess - 5",
+      "category": "hostel",
+      "officialCategory": "B. Hostels & Dinings",
+      "position": [
+        77.2704516,
+        23.293032
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997714545",
+      "localMetric": [
+        -411.1,
+        541.79
+      ]
+    },
+    {
+      "id": "B-06",
+      "code": "B-06",
+      "name": "Swan",
+      "category": "hostel",
+      "officialCategory": "B. Hostels & Dinings",
+      "position": [
+        77.2714375,
+        23.2932448
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "relation/13384410",
+      "notes": "Hostel B-06 (paired with B-06-a Mess - 6)",
+      "localMetric": [
+        -310.23,
+        565.35
+      ]
+    },
+    {
+      "id": "B-06-a",
+      "code": "B-06-a",
+      "name": "Mess - 6",
+      "category": "hostel",
+      "officialCategory": "B. Hostels & Dinings",
+      "position": [
+        77.2709181,
+        23.2939129
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/1170502564",
+      "localMetric": [
+        -363.37,
+        639.34
+      ]
+    },
+    {
+      "id": "B-07",
+      "code": "B-07",
+      "name": "Sunbird",
+      "category": "hostel",
+      "officialCategory": "B. Hostels & Dinings",
+      "position": [
+        77.2722708,
+        23.2933523
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "relation/13384411",
+      "notes": "Hostel B-07",
+      "localMetric": [
+        -224.98,
+        577.26
+      ]
+    },
+    {
+      "id": "B-08",
+      "code": "B-08",
+      "name": "Sky Lark",
+      "category": "hostel",
+      "officialCategory": "B. Hostels & Dinings",
+      "position": [
+        77.2716023,
+        23.2941769
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/1170502563",
+      "notes": "Hostel B-08",
+      "localMetric": [
+        -293.38,
+        668.57
+      ]
+    },
+    {
+      "id": "B-09",
+      "code": "B-09",
+      "name": "Flamingo (Hostel 9 & Mess 7)",
+      "category": "hostel",
+      "officialCategory": "B. Hostels & Dinings",
+      "position": [
+        77.2741439,
+        23.2904967
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997714543",
+      "localMetric": [
+        -33.36,
+        261.0
+      ]
+    },
+    {
+      "id": "B-NIRALAYA",
+      "code": "NIRALAYA",
+      "name": "Niralaya",
+      "category": "hostel",
+      "officialCategory": "B. Hostels & Dinings",
+      "position": [
+        77.2713311,
+        23.2949924
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/1170502557",
+      "notes": "Shown near Sunbird & Sky Lark on official campus layout PDF",
+      "localMetric": [
+        -321.12,
+        758.89
+      ]
+    },
+    {
+      "id": "C-01",
+      "code": "C-01",
+      "name": "Badminton Hall",
+      "category": "sports",
+      "officialCategory": "C. Sports Facilities",
+      "position": [
+        77.271014,
+        23.2932174
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997714542",
+      "localMetric": [
+        -353.56,
+        562.31
+      ]
+    },
+    {
+      "id": "C-02",
+      "code": "C-02",
+      "name": "Crescent",
+      "category": "sports",
+      "officialCategory": "C. Sports Facilities",
+      "position": [
+        77.272172,
+        23.2914359
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997714547",
+      "localMetric": [
+        -235.09,
+        365.01
+      ]
+    },
+    {
+      "id": "C-03",
+      "code": "C-03",
+      "name": "Open Stage",
+      "category": "sports",
+      "officialCategory": "C. Sports Facilities",
+      "position": [
+        77.2727325,
+        23.2915175
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997714548",
+      "localMetric": [
+        -177.76,
+        374.05
+      ]
+    },
+    {
+      "id": "C-04",
+      "code": "C-04",
+      "name": "Tennis Court & Badminton Court",
+      "category": "sports",
+      "officialCategory": "C. Sports Facilities",
+      "position": [
+        77.27259,
+        23.2934732
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997714549",
+      "localMetric": [
+        -192.33,
+        590.64
+      ]
+    },
+    {
+      "id": "C-05",
+      "code": "C-05",
+      "name": "Cricket Ground",
+      "category": "sports",
+      "officialCategory": "C. Sports Facilities",
+      "position": [
+        77.2719682,
+        23.2920859
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997672242",
+      "localMetric": [
+        -255.94,
+        437.0
+      ]
+    },
+    {
+      "id": "C-06",
+      "code": "C-06",
+      "name": "Athletic Track",
+      "category": "sports",
+      "officialCategory": "C. Sports Facilities",
+      "position": [
+        77.2739663,
+        23.2916073
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997548409",
+      "localMetric": [
+        -51.53,
+        384.0
+      ]
+    },
+    {
+      "id": "C-07",
+      "code": "C-07",
+      "name": "Sports Complex",
+      "category": "sports",
+      "officialCategory": "C. Sports Facilities",
+      "position": [
+        77.2726135,
+        23.2909803
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997714550",
+      "subItems": [
+        "Tennis Court",
+        "Volley Ball Court",
+        "Kho-Kho & Kabaddi Court",
+        "Basketball Court"
+      ],
+      "localMetric": [
+        -189.93,
+        314.56
+      ]
+    },
+    {
+      "id": "C-08",
+      "code": "C-08",
+      "name": "Basketball Court (C-08)",
+      "category": "sports",
+      "officialCategory": "C. Sports Facilities",
+      "position": [
+        77.2749079,
+        23.2824504
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997714552",
+      "localMetric": [
+        44.8,
+        -630.11
+      ]
+    },
+    {
+      "id": "C-09",
+      "code": "C-09",
+      "name": "Basketball Court (C-09)",
+      "category": "sports",
+      "officialCategory": "C. Sports Facilities",
+      "position": [
+        77.2751776,
+        23.2824831
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997714553",
+      "localMetric": [
+        72.39,
+        -626.49
+      ]
+    },
+    {
+      "id": "D-01",
+      "code": "D-01",
+      "name": "Institute Club & Creche",
+      "category": "amenity",
+      "officialCategory": "D. Amenities",
+      "position": [
+        77.2751384,
+        23.2819928
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997714554",
+      "localMetric": [
+        68.38,
+        -680.79
+      ]
+    },
+    {
+      "id": "D-02",
+      "code": "D-02",
+      "name": "Community Centre",
+      "category": "amenity",
+      "officialCategory": "D. Amenities",
+      "position": [
+        77.2752899,
+        23.2814067
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997714555",
+      "localMetric": [
+        83.88,
+        -745.7
+      ]
+    },
+    {
+      "id": "D-03",
+      "code": "D-03",
+      "name": "Shopping Centre",
+      "category": "amenity",
+      "officialCategory": "D. Amenities",
+      "position": [
+        77.2740256,
+        23.2854061
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997714558",
+      "subItems": [
+        "Post Office",
+        "Stationery Shop",
+        "SBI Bank, SBI ATM & Canara Bank ATM",
+        "Restaurant",
+        "Pharmacy",
+        "Fruits Shop",
+        "Bakery Shop",
+        "Salon & Beauty Parlour",
+        "Grocery Shop"
+      ],
+      "localMetric": [
+        -45.47,
+        -302.77
+      ]
+    },
+    {
+      "id": "D-04",
+      "code": "D-04",
+      "name": "Health Centre",
+      "category": "amenity",
+      "officialCategory": "D. Amenities",
+      "position": [
+        77.2738593,
+        23.285479
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "node/11491869464",
+      "localMetric": [
+        -62.48,
+        -294.7
+      ]
+    },
+    {
+      "id": "D-05",
+      "code": "D-05",
+      "name": "Ideation Hut",
+      "category": "amenity",
+      "officialCategory": "D. Amenities",
+      "position": [
+        77.2711301,
+        23.2921447
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997672243",
+      "localMetric": [
+        -341.68,
+        443.51
+      ]
+    },
+    {
+      "id": "D-06",
+      "code": "D-06",
+      "name": "Visitors' Hostel",
+      "category": "amenity",
+      "officialCategory": "D. Amenities",
+      "position": [
+        77.2750543,
+        23.2833773
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997714560",
+      "localMetric": [
+        59.77,
+        -527.46
+      ]
+    },
+    {
+      "id": "D-07",
+      "code": "D-07",
+      "name": "Cafe Coffee Day",
+      "category": "amenity",
+      "officialCategory": "D. Amenities",
+      "position": [
+        77.2744531,
+        23.2873111
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689610",
+      "localMetric": [
+        -1.73,
+        -91.8
+      ]
+    },
+    {
+      "id": "D-08",
+      "code": "D-08",
+      "name": "LHC Cafeteria",
+      "category": "amenity",
+      "officialCategory": "D. Amenities",
+      "position": [
+        77.2752455,
+        23.2881125
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997689613",
+      "localMetric": [
+        79.33,
+        -3.05
+      ]
+    },
+    {
+      "id": "E-01",
+      "code": "E-01",
+      "name": "Electrical Sub Station - 1",
+      "category": "service",
+      "officialCategory": "E. Services",
+      "position": [
+        77.2732608,
+        23.2849881
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/1170502576",
+      "localMetric": [
+        -123.7,
+        -349.06
+      ]
+    },
+    {
+      "id": "E-02",
+      "code": "E-02",
+      "name": "Electrical Sub Station - 2",
+      "category": "service",
+      "officialCategory": "E. Services",
+      "position": [
+        77.2729423,
+        23.2890516
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/1170502578",
+      "localMetric": [
+        -156.29,
+        100.96
+      ]
+    },
+    {
+      "id": "E-2A",
+      "code": "E-2A",
+      "name": "Electrical Sub Station - 2A",
+      "category": "service",
+      "officialCategory": "E. Services",
+      "position": [
+        77.2729692,
+        23.2893008
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/1170502577",
+      "localMetric": [
+        -153.54,
+        128.56
+      ]
+    },
+    {
+      "id": "E-03",
+      "code": "E-03",
+      "name": "Sewage Treatment Plant",
+      "category": "service",
+      "officialCategory": "E. Services",
+      "position": null,
+      "positionVerified": false,
+      "osmFeatureId": null
+    },
+    {
+      "id": "E-04",
+      "code": "E-04",
+      "name": "Under Ground Water Tank - 1",
+      "category": "service",
+      "officialCategory": "E. Services",
+      "position": [
+        77.273369,
+        23.2885124
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/997560784",
+      "localMetric": [
+        -112.64,
+        41.24
+      ]
+    },
+    {
+      "id": "E-05",
+      "code": "E-05",
+      "name": "Under Ground Water Tank - 2",
+      "category": "service",
+      "officialCategory": "E. Services",
+      "position": null,
+      "positionVerified": false,
+      "osmFeatureId": null
+    },
+    {
+      "id": "E-06",
+      "code": "E-06",
+      "name": "Institute Works Department",
+      "category": "service",
+      "officialCategory": "E. Services",
+      "position": [
+        77.2732671,
+        23.2888132
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/1170502581",
+      "localMetric": [
+        -123.06,
+        74.56
+      ]
+    },
+    {
+      "id": "E-07",
+      "code": "E-07",
+      "name": "Security Office",
+      "category": "service",
+      "officialCategory": "E. Services",
+      "position": [
+        77.2770508,
+        23.2799628
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/1170502569",
+      "localMetric": [
+        264.02,
+        -905.61
+      ]
+    },
+    {
+      "id": "F-01",
+      "code": "F-01",
+      "name": "Director's Residence",
+      "category": "residential",
+      "officialCategory": "F. Residential",
+      "position": [
+        77.2744868,
+        23.2841933
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/422392664",
+      "localMetric": [
+        1.72,
+        -437.09
+      ]
+    },
+    {
+      "id": "F-02",
+      "code": "F-02",
+      "name": "Duplex Houses - D-1 to D-5",
+      "category": "residential",
+      "officialCategory": "F. Residential",
+      "position": [
+        77.2737283,
+        23.2840048
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/422392665",
+      "localMetric": [
+        -75.88,
+        -457.97
+      ]
+    },
+    {
+      "id": "F-03",
+      "code": "F-03",
+      "name": "Duplex Houses - D-6 to D-10",
+      "category": "residential",
+      "officialCategory": "F. Residential",
+      "position": [
+        77.273826,
+        23.2836419
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/1170502572",
+      "localMetric": [
+        -65.88,
+        -498.16
+      ]
+    },
+    {
+      "id": "F-04",
+      "code": "F-04",
+      "name": "Duplex Houses - D-11 to D-12",
+      "category": "residential",
+      "officialCategory": "F. Residential",
+      "position": [
+        77.274144,
+        23.2833796
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/1170502573",
+      "localMetric": [
+        -33.35,
+        -527.2
+      ]
+    },
+    {
+      "id": "F-05",
+      "code": "F-05",
+      "name": "Apartment Tower - A",
+      "category": "residential",
+      "officialCategory": "F. Residential",
+      "position": [
+        77.2743879,
+        23.2818272
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/422392663",
+      "localMetric": [
+        -8.4,
+        -699.13
+      ]
+    },
+    {
+      "id": "F-06",
+      "code": "F-06",
+      "name": "Apartment Tower - B",
+      "category": "residential",
+      "officialCategory": "F. Residential",
+      "position": [
+        77.2744804,
+        23.2812941
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/1170502574",
+      "localMetric": [
+        1.07,
+        -758.17
+      ]
+    },
+    {
+      "id": "F-07",
+      "code": "F-07",
+      "name": "Apartment Tower - E",
+      "category": "residential",
+      "officialCategory": "F. Residential",
+      "position": [
+        77.2754423,
+        23.2801919
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/422392660",
+      "localMetric": [
+        99.47,
+        -880.24
+      ]
+    },
+    {
+      "id": "F-08",
+      "code": "F-08",
+      "name": "Single Bed-Residential Accommodation",
+      "category": "residential",
+      "officialCategory": "F. Residential",
+      "position": [
+        77.274082,
+        23.2813106
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/1170502575",
+      "localMetric": [
+        -39.69,
+        -756.35
+      ]
+    },
+    {
+      "id": "F-09",
+      "code": "F-09",
+      "name": "Apartment Towers",
+      "category": "residential",
+      "officialCategory": "F. Residential",
+      "position": [
+        77.2742293,
+        23.2826287
+      ],
+      "positionVerified": true,
+      "osmFeatureId": "way/1170502570",
+      "osmFeatureIds": [
+        "way/1170502570",
+        "way/1170502571"
+      ],
+      "localMetric": [
+        -24.62,
+        -610.37
+      ]
+    }
+  ]
+}

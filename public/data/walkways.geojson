@@ -1,0 +1,364 @@
+{
+  "type": "FeatureCollection",
+  "name": "IISER Bhopal Pedestrian Walkways",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/422392662",
+      "properties": {
+        "id": "way/422392662",
+        "highway": "footway",
+        "name": null,
+        "surface": "paving_stones",
+        "oneway": null,
+        "lanes": null,
+        "length_m": 202.74,
+        "source": "OpenStreetMap",
+        "source_date": "2026-12-22T04:41:29Z",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.2748221,
+            23.2816165
+          ],
+          [
+            77.2755524,
+            23.2817067
+          ],
+          [
+            77.2754231,
+            23.2820147
+          ],
+          [
+            77.2753912,
+            23.2821187
+          ],
+          [
+            77.2753717,
+            23.2821919
+          ],
+          [
+            77.2753558,
+            23.2822601
+          ],
+          [
+            77.2753328,
+            23.2823984
+          ],
+          [
+            77.2753179,
+            23.2825806
+          ],
+          [
+            77.2753106,
+            23.2828243
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/997541788",
+      "properties": {
+        "id": "way/997541788",
+        "highway": "steps",
+        "name": "Staircase To Hill Top",
+        "surface": null,
+        "oneway": null,
+        "lanes": null,
+        "length_m": 206.37,
+        "source": "OpenStreetMap",
+        "source_date": "2026-12-22T04:41:29Z",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.278099,
+            23.2873284
+          ],
+          [
+            77.2775188,
+            23.2874745
+          ],
+          [
+            77.2773632,
+            23.2875016
+          ],
+          [
+            77.2771191,
+            23.2875263
+          ],
+          [
+            77.2768804,
+            23.2875558
+          ],
+          [
+            77.2766578,
+            23.2875756
+          ],
+          [
+            77.2766471,
+            23.2878269
+          ],
+          [
+            77.2763722,
+            23.2878395
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/997547013",
+      "properties": {
+        "id": "way/997547013",
+        "highway": "pedestrian",
+        "name": null,
+        "surface": null,
+        "oneway": null,
+        "lanes": null,
+        "length_m": 126.05,
+        "source": "OpenStreetMap",
+        "source_date": "2026-12-22T04:41:29Z",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.277306,
+            23.284969
+          ],
+          [
+            77.2765499,
+            23.2850997
+          ],
+          [
+            77.2765445,
+            23.2852094
+          ],
+          [
+            77.276456,
+            23.2852205
+          ],
+          [
+            77.2764198,
+            23.2851293
+          ],
+          [
+            77.2762733,
+            23.285157
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/997689596",
+      "properties": {
+        "id": "way/997689596",
+        "highway": "footway",
+        "name": null,
+        "surface": null,
+        "oneway": null,
+        "lanes": null,
+        "length_m": 152.97,
+        "source": "OpenStreetMap",
+        "source_date": "2026-12-22T04:41:29Z",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.2755045,
+            23.2865029
+          ],
+          [
+            77.275401,
+            23.2864871
+          ],
+          [
+            77.2753743,
+            23.2867008
+          ],
+          [
+            77.2752638,
+            23.2866893
+          ],
+          [
+            77.2752333,
+            23.2868774
+          ],
+          [
+            77.2751729,
+            23.2872507
+          ],
+          [
+            77.2752873,
+            23.2872663
+          ],
+          [
+            77.2756,
+            23.2873091
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/997689597",
+      "properties": {
+        "id": "way/997689597",
+        "highway": "footway",
+        "name": null,
+        "surface": null,
+        "oneway": null,
+        "lanes": null,
+        "length_m": 73.37,
+        "source": "OpenStreetMap",
+        "source_date": "2026-12-22T04:41:29Z",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.2752873,
+            23.2872663
+          ],
+          [
+            77.2752357,
+            23.2875869
+          ],
+          [
+            77.2751823,
+            23.2879217
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/997689599",
+      "properties": {
+        "id": "way/997689599",
+        "highway": "footway",
+        "name": null,
+        "surface": null,
+        "oneway": null,
+        "lanes": null,
+        "length_m": 200.74,
+        "source": "OpenStreetMap",
+        "source_date": "2026-12-22T04:41:29Z",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.2751823,
+            23.2879217
+          ],
+          [
+            77.2752767,
+            23.2879383
+          ],
+          [
+            77.2754524,
+            23.2881543
+          ],
+          [
+            77.2753706,
+            23.2886802
+          ],
+          [
+            77.2752048,
+            23.2887991
+          ],
+          [
+            77.2751644,
+            23.2890558
+          ],
+          [
+            77.2751093,
+            23.2894063
+          ],
+          [
+            77.275232,
+            23.2894251
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/997714546",
+      "properties": {
+        "id": "way/997714546",
+        "highway": "pedestrian",
+        "name": null,
+        "surface": null,
+        "oneway": null,
+        "lanes": null,
+        "length_m": 156.62,
+        "source": "OpenStreetMap",
+        "source_date": "2026-12-22T04:41:29Z",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.2716265,
+            23.2912502
+          ],
+          [
+            77.2731428,
+            23.291445
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1170502567",
+      "properties": {
+        "id": "way/1170502567",
+        "highway": "footway",
+        "name": null,
+        "surface": null,
+        "oneway": null,
+        "lanes": null,
+        "length_m": 9.95,
+        "source": "OpenStreetMap",
+        "source_date": "2026-12-22T04:41:29Z",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.2751823,
+            23.2879217
+          ],
+          [
+            77.2750925,
+            23.2879561
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-22T05:02:28.831235+00:00",
+  "datasets": [
+    {
+      "name": "OpenStreetMap Campus Vector Data",
+      "source": "Overpass API (IISER Bhopal Bhauri bounding box)",
+      "license": "Open Database License (ODbL 1.0) \u2014 \u00a9 OpenStreetMap contributors",
+      "verifiedCounts": {
+        "buildings": 74,
+        "roadsAndPaths": 169,
+        "groundsAndWater": 14
+      }
+    },
+    {
+      "name": "Copernicus DEM Elevation Grid",
+      "source": "Open-Meteo Elevation API (Copernicus DEM GLO-90)",
+      "license": "CC BY 4.0 / Copernicus DEM",
+      "gridSize": "21x21"
+    },
+    {
+      "name": "IISER Bhopal Official Campus Layout",
+      "source": "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf",
+      "license": "Official institutional reference (non-georeferenced; used for building codes & naming verification)",
+      "verifiedPlacesCount": 65,
+      "unverifiedPlacesCount": 3
+    }
+  ]
+}

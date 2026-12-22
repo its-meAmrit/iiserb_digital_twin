@@ -1,0 +1,4365 @@
+{
+  "project": "IISERB Digital Twin",
+  "phase": "Phase 4 - Procedural Blender Pipeline",
+  "generatedAt": "2026-12-22T12:11:32.817744+00:00",
+  "blenderVersion": "4.0.2",
+  "axisConvention": {
+    "blender": "Z-up (+X East, +Y North, +Z Up)",
+    "gltf_threejs": "Y-up (+X East, +Y Up, +Z South / -North)"
+  },
+  "totalAssets": 75,
+  "regeneratedCount": 1,
+  "scaleVerifiedCount": 73,
+  "totalPolygons": 16388,
+  "totalBytes": 2161908,
+  "assets": [
+    {
+      "id": "B-04_relation_6168358",
+      "officialCode": "B-04",
+      "name": "Brain Space",
+      "category": "hostel",
+      "modelUrl": "/models/buildings/B-04_relation_6168358.glb",
+      "polygons": 384,
+      "vertices": 544,
+      "file_bytes": 49796,
+      "source_hash": "e0cdafdad69ab8a2",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 13.2,
+          "height_source": "architectural_estimate",
+          "floors": 4
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "balcony_ledges",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "hostel_brick",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 49796,
+        "glb_bounds_yup": {
+          "min": [
+            -30.10300064086914,
+            0.0,
+            -29.17099952697754
+          ],
+          "max": [
+            29.88800048828125,
+            14.826000213623047,
+            30.54400062561035
+          ]
+        },
+        "expected_dims_m": [
+          59.991,
+          13.2,
+          59.715
+        ],
+        "exported_dims_m": [
+          59.991,
+          14.826,
+          59.715
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 1.626,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "B-05_relation_6168359",
+      "officialCode": "B-05",
+      "name": "Crane",
+      "category": "hostel",
+      "modelUrl": "/models/buildings/B-05_relation_6168359.glb",
+      "polygons": 536,
+      "vertices": 752,
+      "file_bytes": 66700,
+      "source_hash": "e9ed529e0da4b3b0",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 13.2,
+          "height_source": "architectural_estimate",
+          "floors": 4
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "balcony_ledges",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "hostel_brick",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 66700,
+        "glb_bounds_yup": {
+          "min": [
+            -33.22200012207031,
+            0.0,
+            -31.650999069213867
+          ],
+          "max": [
+            28.9689998626709,
+            14.826000213623047,
+            29.30500030517578
+          ]
+        },
+        "expected_dims_m": [
+          62.191,
+          13.2,
+          60.956
+        ],
+        "exported_dims_m": [
+          62.191,
+          14.826,
+          60.956
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 1.626,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "B-01_relation_6168362",
+      "officialCode": "B-01",
+      "name": "Hawk",
+      "category": "hostel",
+      "modelUrl": "/models/buildings/B-01_relation_6168362.glb",
+      "polygons": 502,
+      "vertices": 700,
+      "file_bytes": 62676,
+      "source_hash": "ceae5846d1e89634",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 13.2,
+          "height_source": "architectural_estimate",
+          "floors": 4
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "balcony_ledges",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "hostel_brick",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 62676,
+        "glb_bounds_yup": {
+          "min": [
+            -42.62225341796875,
+            0.0,
+            -37.604000091552734
+          ],
+          "max": [
+            40.966148376464844,
+            14.826000213623047,
+            38.5359992980957
+          ]
+        },
+        "expected_dims_m": [
+          83.51,
+          13.2,
+          76.14
+        ],
+        "exported_dims_m": [
+          83.588,
+          14.826,
+          76.14
+        ],
+        "width_diff_m": 0.078,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 1.626,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "B-02_relation_13384408",
+      "officialCode": "B-02",
+      "name": "Eagle",
+      "category": "hostel",
+      "modelUrl": "/models/buildings/B-02_relation_13384408.glb",
+      "polygons": 616,
+      "vertices": 864,
+      "file_bytes": 75832,
+      "source_hash": "115097252fa87544",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 13.2,
+          "height_source": "architectural_estimate",
+          "floors": 4
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "balcony_ledges",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "hostel_brick",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 75832,
+        "glb_bounds_yup": {
+          "min": [
+            -31.339000701904297,
+            0.0,
+            -31.170000076293945
+          ],
+          "max": [
+            29.72599983215332,
+            14.826000213623047,
+            31.23699951171875
+          ]
+        },
+        "expected_dims_m": [
+          61.065,
+          13.2,
+          62.407
+        ],
+        "exported_dims_m": [
+          61.065,
+          14.826,
+          62.407
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 1.626,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "B-03_relation_13384409",
+      "officialCode": "B-03",
+      "name": "Silver Bill",
+      "category": "hostel",
+      "modelUrl": "/models/buildings/B-03_relation_13384409.glb",
+      "polygons": 616,
+      "vertices": 864,
+      "file_bytes": 75824,
+      "source_hash": "b05260add77abdb8",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 13.2,
+          "height_source": "architectural_estimate",
+          "floors": 4
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "balcony_ledges",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "hostel_brick",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 75824,
+        "glb_bounds_yup": {
+          "min": [
+            -31.768999099731445,
+            0.0,
+            -30.69300079345703
+          ],
+          "max": [
+            29.29599952697754,
+            14.826000213623047,
+            31.71299934387207
+          ]
+        },
+        "expected_dims_m": [
+          61.065,
+          13.2,
+          62.406
+        ],
+        "exported_dims_m": [
+          61.065,
+          14.826,
+          62.406
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 1.626,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "B-06_relation_13384410",
+      "officialCode": "B-06",
+      "name": "Swan",
+      "category": "hostel",
+      "modelUrl": "/models/buildings/B-06_relation_13384410.glb",
+      "polygons": 500,
+      "vertices": 704,
+      "file_bytes": 62820,
+      "source_hash": "2b92eca0ce984de8",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 13.2,
+          "height_source": "architectural_estimate",
+          "floors": 4
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "balcony_ledges",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "hostel_brick",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 62820,
+        "glb_bounds_yup": {
+          "min": [
+            -27.018648147583008,
+            0.0,
+            -25.759000778198242
+          ],
+          "max": [
+            24.78330421447754,
+            14.826000213623047,
+            32.41699981689453
+          ]
+        },
+        "expected_dims_m": [
+          51.735,
+          13.2,
+          58.176
+        ],
+        "exported_dims_m": [
+          51.802,
+          14.826,
+          58.176
+        ],
+        "width_diff_m": 0.067,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 1.626,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "B-07_relation_13384411",
+      "officialCode": "B-07",
+      "name": "Sunbird",
+      "category": "hostel",
+      "modelUrl": "/models/buildings/B-07_relation_13384411.glb",
+      "polygons": 500,
+      "vertices": 704,
+      "file_bytes": 62824,
+      "source_hash": "1b16ce7515a2dbba",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 13.2,
+          "height_source": "architectural_estimate",
+          "floors": 4
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "balcony_ledges",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "hostel_brick",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 62824,
+        "glb_bounds_yup": {
+          "min": [
+            -26.60161018371582,
+            0.0,
+            -26.042999267578125
+          ],
+          "max": [
+            25.61199951171875,
+            14.826000213623047,
+            32.541622161865234
+          ]
+        },
+        "expected_dims_m": [
+          52.175,
+          13.2,
+          58.542
+        ],
+        "exported_dims_m": [
+          52.214,
+          14.826,
+          58.585
+        ],
+        "width_diff_m": 0.039,
+        "depth_diff_m": 0.043,
+        "height_diff_m": 1.626,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "B-02-a_way_413257691",
+      "officialCode": "B-02-a",
+      "name": "Mess - 2",
+      "category": "hostel",
+      "modelUrl": "/models/buildings/B-02-a_way_413257691.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4788,
+      "source_hash": "8537d704681396af",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 7.4,
+          "height_source": "architectural_estimate",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "hostel_brick",
+          "roof_material": "canopy_metal"
+        }
+      },
+      "validation": {
+        "file_bytes": 4788,
+        "glb_bounds_yup": {
+          "min": [
+            -22.32699966430664,
+            0.0,
+            -22.392000198364258
+          ],
+          "max": [
+            22.256999969482422,
+            7.760000228881836,
+            22.472000122070312
+          ]
+        },
+        "expected_dims_m": [
+          44.584,
+          7.4,
+          44.864
+        ],
+        "exported_dims_m": [
+          44.584,
+          7.76,
+          44.864
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.36,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-07_way_422392660",
+      "officialCode": "F-07",
+      "name": "Apartment Tower - E",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-07_way_422392660.glb",
+      "polygons": 982,
+      "vertices": 1324,
+      "file_bytes": 112740,
+      "source_hash": "6b66437e4224141a",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 25.6,
+          "height_source": "architectural_estimate",
+          "floors": 8
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "balcony_ledges",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 112740,
+        "glb_bounds_yup": {
+          "min": [
+            -18.2810001373291,
+            0.0,
+            -18.435901641845703
+          ],
+          "max": [
+            20.604000091552734,
+            27.200000762939453,
+            19.968000411987305
+          ]
+        },
+        "expected_dims_m": [
+          38.885,
+          25.6,
+          38.385
+        ],
+        "exported_dims_m": [
+          38.885,
+          27.2,
+          38.404
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.019,
+        "height_diff_m": 1.6,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-05_way_422392663",
+      "officialCode": "F-05",
+      "name": "Apartment Tower - A",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-05_way_422392663.glb",
+      "polygons": 1078,
+      "vertices": 1460,
+      "file_bytes": 123840,
+      "source_hash": "872132796175bc76",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 25.6,
+          "height_source": "architectural_estimate",
+          "floors": 8
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "balcony_ledges",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 123840,
+        "glb_bounds_yup": {
+          "min": [
+            -17.613697052001953,
+            0.0,
+            -20.236000061035156
+          ],
+          "max": [
+            18.5952205657959,
+            27.200000762939453,
+            20.197999954223633
+          ]
+        },
+        "expected_dims_m": [
+          36.103,
+          25.6,
+          40.434
+        ],
+        "exported_dims_m": [
+          36.209,
+          27.2,
+          40.434
+        ],
+        "width_diff_m": 0.106,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 1.6,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "B-01-a_way_997550775",
+      "officialCode": "B-01-a",
+      "name": "Mess - 1",
+      "category": "hostel",
+      "modelUrl": "/models/buildings/B-01-a_way_997550775.glb",
+      "polygons": 22,
+      "vertices": 32,
+      "file_bytes": 5468,
+      "source_hash": "7a61ceb6db2e29a6",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 7.4,
+          "height_source": "architectural_estimate",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "hostel_brick",
+          "roof_material": "canopy_metal"
+        }
+      },
+      "validation": {
+        "file_bytes": 5468,
+        "glb_bounds_yup": {
+          "min": [
+            -13.366000175476074,
+            0.0,
+            -21.229999542236328
+          ],
+          "max": [
+            13.876999855041504,
+            7.760000228881836,
+            19.714000701904297
+          ]
+        },
+        "expected_dims_m": [
+          27.243,
+          7.4,
+          40.944
+        ],
+        "exported_dims_m": [
+          27.243,
+          7.76,
+          40.944
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.36,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "B-03-a_way_997560777",
+      "officialCode": "B-03-a",
+      "name": "Mess - 3",
+      "category": "hostel",
+      "modelUrl": "/models/buildings/B-03-a_way_997560777.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4788,
+      "source_hash": "2328c736dc4fedc8",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 7.4,
+          "height_source": "architectural_estimate",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "hostel_brick",
+          "roof_material": "canopy_metal"
+        }
+      },
+      "validation": {
+        "file_bytes": 4788,
+        "glb_bounds_yup": {
+          "min": [
+            -22.43600082397461,
+            0.0,
+            -23.224000930786133
+          ],
+          "max": [
+            22.384000778198242,
+            7.760000228881836,
+            23.024999618530273
+          ]
+        },
+        "expected_dims_m": [
+          44.82,
+          7.4,
+          46.249
+        ],
+        "exported_dims_m": [
+          44.82,
+          7.76,
+          46.249
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.36,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "B-04-a_way_997560782",
+      "officialCode": "B-04-a",
+      "name": "Mess - 4",
+      "category": "hostel",
+      "modelUrl": "/models/buildings/B-04-a_way_997560782.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4792,
+      "source_hash": "260f182d5667ac88",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 7.4,
+          "height_source": "architectural_estimate",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "hostel_brick",
+          "roof_material": "canopy_metal"
+        }
+      },
+      "validation": {
+        "file_bytes": 4792,
+        "glb_bounds_yup": {
+          "min": [
+            -12.944000244140625,
+            0.0,
+            -27.291000366210938
+          ],
+          "max": [
+            12.949000358581543,
+            7.760000228881836,
+            27.285999298095703
+          ]
+        },
+        "expected_dims_m": [
+          25.893,
+          7.4,
+          54.577
+        ],
+        "exported_dims_m": [
+          25.893,
+          7.76,
+          54.577
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.36,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "E-04_way_997560784",
+      "officialCode": "E-04",
+      "name": "Under Ground Water Tank - 1",
+      "category": "service",
+      "modelUrl": "/models/buildings/E-04_way_997560784.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 5512,
+      "source_hash": "f04dbb7b3e0dc40f",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 2.6,
+          "height_source": "architectural_estimate",
+          "floors": 1
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "service_slate",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 5512,
+        "glb_bounds_yup": {
+          "min": [
+            -11.005000114440918,
+            0.0,
+            -15.154999732971191
+          ],
+          "max": [
+            11.0,
+            2.700000047683716,
+            15.156999588012695
+          ]
+        },
+        "expected_dims_m": [
+          22.005,
+          2.6,
+          30.312
+        ],
+        "exported_dims_m": [
+          22.005,
+          2.7,
+          30.312
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.1,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "D-05_way_997672243",
+      "officialCode": "D-05",
+      "name": "Ideation Hut",
+      "category": "amenity",
+      "modelUrl": "/models/buildings/D-05_way_997672243.glb",
+      "polygons": 52,
+      "vertices": 84,
+      "file_bytes": 11396,
+      "source_hash": "823a081dbdd3d242",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 4.4,
+          "height_source": "architectural_estimate",
+          "floors": 1
+        },
+        "illustrative_procedural": [
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "amenity_green",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 11396,
+        "glb_bounds_yup": {
+          "min": [
+            -14.081999778747559,
+            0.0,
+            -18.79599952697754
+          ],
+          "max": [
+            12.670000076293945,
+            4.492000102996826,
+            18.138999938964844
+          ]
+        },
+        "expected_dims_m": [
+          26.752,
+          4.4,
+          36.935
+        ],
+        "exported_dims_m": [
+          26.752,
+          4.492,
+          36.935
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.092,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-01_way_997689582",
+      "officialCode": "A-01",
+      "name": "Academic Building 01",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-01_way_997689582.glb",
+      "polygons": 270,
+      "vertices": 376,
+      "file_bytes": 35916,
+      "source_hash": "06cee19d8c3c3bc2",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 15.2,
+          "height_source": "architectural_estimate",
+          "floors": 4
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "brick",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 35916,
+        "glb_bounds_yup": {
+          "min": [
+            -24.019987106323242,
+            0.0,
+            -14.871000289916992
+          ],
+          "max": [
+            25.752254486083984,
+            16.75,
+            14.600049018859863
+          ]
+        },
+        "expected_dims_m": [
+          49.72,
+          15.2,
+          29.426
+        ],
+        "exported_dims_m": [
+          49.772,
+          16.75,
+          29.471
+        ],
+        "width_diff_m": 0.052,
+        "depth_diff_m": 0.045,
+        "height_diff_m": 1.55,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-02_way_997689584",
+      "officialCode": "A-02",
+      "name": "Academic Building 02",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-02_way_997689584.glb",
+      "polygons": 758,
+      "vertices": 1040,
+      "file_bytes": 89820,
+      "source_hash": "316ab0f1d82724d1",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 15.6,
+          "height_source": "architectural_estimate",
+          "floors": 4
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "brick",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 89820,
+        "glb_bounds_yup": {
+          "min": [
+            -38.612998962402344,
+            0.0,
+            -44.10599899291992
+          ],
+          "max": [
+            30.871000289916992,
+            17.149999618530273,
+            52.832000732421875
+          ]
+        },
+        "expected_dims_m": [
+          69.484,
+          15.6,
+          96.938
+        ],
+        "exported_dims_m": [
+          69.484,
+          17.15,
+          96.938
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 1.55,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-02_way_997689585",
+      "officialCode": "A-02",
+      "name": "Academic Building 02",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-02_way_997689585.glb",
+      "polygons": 206,
+      "vertices": 280,
+      "file_bytes": 27164,
+      "source_hash": "ada98892b9830809",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 15.6,
+          "height_source": "architectural_estimate",
+          "floors": 4
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "brick",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 27164,
+        "glb_bounds_yup": {
+          "min": [
+            -12.255999565124512,
+            0.0,
+            -9.835222244262695
+          ],
+          "max": [
+            10.24452018737793,
+            15.600000381469727,
+            9.89299488067627
+          ]
+        },
+        "expected_dims_m": [
+          22.476,
+          15.6,
+          19.658
+        ],
+        "exported_dims_m": [
+          22.501,
+          15.6,
+          19.728
+        ],
+        "width_diff_m": 0.025,
+        "depth_diff_m": 0.07,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-02_way_997689586",
+      "officialCode": "A-02",
+      "name": "Academic Building 02",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-02_way_997689586.glb",
+      "polygons": 182,
+      "vertices": 248,
+      "file_bytes": 25428,
+      "source_hash": "78502a7106b533ea",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 15.6,
+          "height_source": "architectural_estimate",
+          "floors": 4
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "brick",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 25428,
+        "glb_bounds_yup": {
+          "min": [
+            -10.449000358581543,
+            0.0,
+            -13.472898483276367
+          ],
+          "max": [
+            10.759846687316895,
+            17.149999618530273,
+            13.695262908935547
+          ]
+        },
+        "expected_dims_m": [
+          21.197,
+          15.6,
+          27.122
+        ],
+        "exported_dims_m": [
+          21.209,
+          17.15,
+          27.168
+        ],
+        "width_diff_m": 0.012,
+        "depth_diff_m": 0.046,
+        "height_diff_m": 1.55,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-02_way_997689587",
+      "officialCode": "A-02",
+      "name": "Academic Building 02",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-02_way_997689587.glb",
+      "polygons": 162,
+      "vertices": 216,
+      "file_bytes": 21920,
+      "source_hash": "b69ee18c7e8537dd",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 15.6,
+          "height_source": "architectural_estimate",
+          "floors": 4
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "brick",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 21920,
+        "glb_bounds_yup": {
+          "min": [
+            -6.40305757522583,
+            0.0,
+            -8.45046329498291
+          ],
+          "max": [
+            6.40305757522583,
+            15.600000381469727,
+            8.45046329498291
+          ]
+        },
+        "expected_dims_m": [
+          12.798,
+          15.6,
+          16.844
+        ],
+        "exported_dims_m": [
+          12.806,
+          15.6,
+          16.901
+        ],
+        "width_diff_m": 0.008,
+        "depth_diff_m": 0.057,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-03_way_997689588",
+      "officialCode": "A-03",
+      "name": "Academic Building 03",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-03_way_997689588.glb",
+      "polygons": 302,
+      "vertices": 416,
+      "file_bytes": 39132,
+      "source_hash": "990af45748de3d1b",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 14.8,
+          "height_source": "architectural_estimate",
+          "floors": 4
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "brick",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 39132,
+        "glb_bounds_yup": {
+          "min": [
+            -28.121999740600586,
+            0.0,
+            -22.733999252319336
+          ],
+          "max": [
+            33.415157318115234,
+            16.350000381469727,
+            24.610000610351562
+          ]
+        },
+        "expected_dims_m": [
+          61.535,
+          14.8,
+          47.344
+        ],
+        "exported_dims_m": [
+          61.537,
+          16.35,
+          47.344
+        ],
+        "width_diff_m": 0.002,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 1.55,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-03_way_997689589",
+      "officialCode": "A-03",
+      "name": "Academic Building 03",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-03_way_997689589.glb",
+      "polygons": 174,
+      "vertices": 232,
+      "file_bytes": 24104,
+      "source_hash": "fbb1056dc88fb9f8",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 14.8,
+          "height_source": "architectural_estimate",
+          "floors": 4
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "brick",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 24104,
+        "glb_bounds_yup": {
+          "min": [
+            -12.680999755859375,
+            0.0,
+            -12.404000282287598
+          ],
+          "max": [
+            12.680999755859375,
+            16.350000381469727,
+            12.404000282287598
+          ]
+        },
+        "expected_dims_m": [
+          25.362,
+          14.8,
+          24.808
+        ],
+        "exported_dims_m": [
+          25.362,
+          16.35,
+          24.808
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 1.55,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-03_way_997689590",
+      "officialCode": "A-03",
+      "name": "Academic Building 03",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-03_way_997689590.glb",
+      "polygons": 306,
+      "vertices": 424,
+      "file_bytes": 39808,
+      "source_hash": "92926e1e9fbad063",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 14.8,
+          "height_source": "architectural_estimate",
+          "floors": 4
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "brick",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 39808,
+        "glb_bounds_yup": {
+          "min": [
+            -20.982999801635742,
+            0.0,
+            -23.05007553100586
+          ],
+          "max": [
+            22.680999755859375,
+            16.350000381469727,
+            18.934999465942383
+          ]
+        },
+        "expected_dims_m": [
+          43.664,
+          14.8,
+          41.984
+        ],
+        "exported_dims_m": [
+          43.664,
+          16.35,
+          41.985
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.001,
+        "height_diff_m": 1.55,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-04_way_997689591",
+      "officialCode": "A-04",
+      "name": "Academic Building 04",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-04_way_997689591.glb",
+      "polygons": 162,
+      "vertices": 224,
+      "file_bytes": 23528,
+      "source_hash": "a182ad16b20b43c4",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 12.0,
+          "height_source": "architectural_estimate",
+          "floors": 3
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 23528,
+        "glb_bounds_yup": {
+          "min": [
+            -11.255000114440918,
+            0.0,
+            -20.34000015258789
+          ],
+          "max": [
+            13.154999732971191,
+            13.3100004196167,
+            17.624000549316406
+          ]
+        },
+        "expected_dims_m": [
+          24.41,
+          12.0,
+          37.964
+        ],
+        "exported_dims_m": [
+          24.41,
+          13.31,
+          37.964
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 1.31,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-05_way_997689592",
+      "officialCode": "A-05",
+      "name": "Therm",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-05_way_997689592.glb",
+      "polygons": 218,
+      "vertices": 304,
+      "file_bytes": 30080,
+      "source_hash": "41dca8638172ea26",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 12.0,
+          "height_source": "architectural_estimate",
+          "floors": 3
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 30080,
+        "glb_bounds_yup": {
+          "min": [
+            -14.668999671936035,
+            0.0,
+            -31.39900016784668
+          ],
+          "max": [
+            13.284595489501953,
+            13.3100004196167,
+            30.900562286376953
+          ]
+        },
+        "expected_dims_m": [
+          27.94,
+          12.0,
+          62.296
+        ],
+        "exported_dims_m": [
+          27.954,
+          13.31,
+          62.3
+        ],
+        "width_diff_m": 0.014,
+        "depth_diff_m": 0.004,
+        "height_diff_m": 1.31,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-06_way_997689593",
+      "officialCode": "A-06",
+      "name": "Gravity",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-06_way_997689593.glb",
+      "polygons": 110,
+      "vertices": 152,
+      "file_bytes": 17668,
+      "source_hash": "90ed8a5fe5cffd52",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 12.0,
+          "height_source": "architectural_estimate",
+          "floors": 3
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 17668,
+        "glb_bounds_yup": {
+          "min": [
+            -9.906999588012695,
+            0.0,
+            -14.498000144958496
+          ],
+          "max": [
+            10.135000228881836,
+            13.3100004196167,
+            14.040438652038574
+          ]
+        },
+        "expected_dims_m": [
+          20.042,
+          12.0,
+          28.529
+        ],
+        "exported_dims_m": [
+          20.042,
+          13.31,
+          28.538
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.009,
+        "height_diff_m": 1.31,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-07_way_997689606",
+      "officialCode": "A-07",
+      "name": "Academic Building 01-B",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-07_way_997689606.glb",
+      "polygons": 170,
+      "vertices": 240,
+      "file_bytes": 24884,
+      "source_hash": "7fea5bb293189a9c",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 12.0,
+          "height_source": "architectural_estimate",
+          "floors": 3
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 24884,
+        "glb_bounds_yup": {
+          "min": [
+            -13.1899995803833,
+            0.0,
+            -16.981002807617188
+          ],
+          "max": [
+            13.531999588012695,
+            13.3100004196167,
+            14.72700023651123
+          ]
+        },
+        "expected_dims_m": [
+          26.722,
+          12.0,
+          31.663
+        ],
+        "exported_dims_m": [
+          26.722,
+          13.31,
+          31.708
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.045,
+        "height_diff_m": 1.31,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-08_way_997689607",
+      "officialCode": "A-08",
+      "name": "Central Library",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-08_way_997689607.glb",
+      "polygons": 360,
+      "vertices": 508,
+      "file_bytes": 46744,
+      "source_hash": "565d186f73e1bc12",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 13.5,
+          "height_source": "architectural_estimate",
+          "floors": 3
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 46744,
+        "glb_bounds_yup": {
+          "min": [
+            -26.822784423828125,
+            0.0,
+            -44.58625411987305
+          ],
+          "max": [
+            19.736000061035156,
+            15.050000190734863,
+            47.74300003051758
+          ]
+        },
+        "expected_dims_m": [
+          46.548,
+          13.5,
+          92.264
+        ],
+        "exported_dims_m": [
+          46.559,
+          15.05,
+          92.329
+        ],
+        "width_diff_m": 0.011,
+        "depth_diff_m": 0.065,
+        "height_diff_m": 1.55,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "D-07_way_997689610",
+      "officialCode": "D-07",
+      "name": "Cafe Coffee Day",
+      "category": "amenity",
+      "modelUrl": "/models/buildings/D-07_way_997689610.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 5480,
+      "source_hash": "104c4daf53a41280",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 4.2,
+          "height_source": "architectural_estimate",
+          "floors": 1
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "amenity_green",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 5480,
+        "glb_bounds_yup": {
+          "min": [
+            -5.14300012588501,
+            0.0,
+            -5.563000202178955
+          ],
+          "max": [
+            5.14900016784668,
+            4.199999809265137,
+            5.566999912261963
+          ]
+        },
+        "expected_dims_m": [
+          10.292,
+          4.2,
+          11.13
+        ],
+        "exported_dims_m": [
+          10.292,
+          4.2,
+          11.13
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-09_way_997689611",
+      "officialCode": "A-09",
+      "name": "Administration Building",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-09_way_997689611.glb",
+      "polygons": 406,
+      "vertices": 568,
+      "file_bytes": 51556,
+      "source_hash": "b0a58e8ce799c35f",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 12.4,
+          "height_source": "architectural_estimate",
+          "floors": 3
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "brick",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 51556,
+        "glb_bounds_yup": {
+          "min": [
+            -29.400182723999023,
+            0.0,
+            -38.48615646362305
+          ],
+          "max": [
+            28.099609375,
+            13.781999588012695,
+            35.63783264160156
+          ]
+        },
+        "expected_dims_m": [
+          57.433,
+          12.4,
+          74.09
+        ],
+        "exported_dims_m": [
+          57.5,
+          13.782,
+          74.124
+        ],
+        "width_diff_m": 0.067,
+        "depth_diff_m": 0.034,
+        "height_diff_m": 1.382,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-10_way_997689612",
+      "officialCode": "A-10",
+      "name": "Lecture Hall Complex",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-10_way_997689612.glb",
+      "polygons": 432,
+      "vertices": 620,
+      "file_bytes": 55940,
+      "source_hash": "6465d151470f0ea4",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 14.5,
+          "height_source": "architectural_estimate",
+          "floors": 3
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 55940,
+        "glb_bounds_yup": {
+          "min": [
+            -43.54800033569336,
+            0.0,
+            -33.00699996948242
+          ],
+          "max": [
+            59.41999816894531,
+            16.049999237060547,
+            38.04899978637695
+          ]
+        },
+        "expected_dims_m": [
+          102.968,
+          14.5,
+          71.056
+        ],
+        "exported_dims_m": [
+          102.968,
+          16.05,
+          71.056
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 1.55,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "D-08_way_997689613",
+      "officialCode": "D-08",
+      "name": "LHC Cafeteria",
+      "category": "amenity",
+      "modelUrl": "/models/buildings/D-08_way_997689613.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 5544,
+      "source_hash": "d1edc87f10046c65",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 4.5,
+          "height_source": "architectural_estimate",
+          "floors": 1
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 5544,
+        "glb_bounds_yup": {
+          "min": [
+            -10.531999588012695,
+            0.0,
+            -11.684000015258789
+          ],
+          "max": [
+            10.531999588012695,
+            4.5,
+            11.684000015258789
+          ]
+        },
+        "expected_dims_m": [
+          21.064,
+          4.5,
+          23.368
+        ],
+        "exported_dims_m": [
+          21.064,
+          4.5,
+          23.368
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-11_way_997689615",
+      "officialCode": "A-11",
+      "name": "Fly Facility",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-11_way_997689615.glb",
+      "polygons": 66,
+      "vertices": 96,
+      "file_bytes": 12288,
+      "source_hash": "f8ec85b4d85c7138",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 7.0,
+          "height_source": "architectural_estimate",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 12288,
+        "glb_bounds_yup": {
+          "min": [
+            -9.663999557495117,
+            0.0,
+            -10.784000396728516
+          ],
+          "max": [
+            7.983273983001709,
+            7.0,
+            8.529844284057617
+          ]
+        },
+        "expected_dims_m": [
+          17.637,
+          7.0,
+          19.281
+        ],
+        "exported_dims_m": [
+          17.647,
+          7.0,
+          19.314
+        ],
+        "width_diff_m": 0.01,
+        "depth_diff_m": 0.033,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-12_way_997689616",
+      "officialCode": "A-12",
+      "name": "Animal Facility",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-12_way_997689616.glb",
+      "polygons": 146,
+      "vertices": 232,
+      "file_bytes": 24444,
+      "source_hash": "475b16ff514b3682",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 7.2,
+          "height_source": "architectural_estimate",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 24444,
+        "glb_bounds_yup": {
+          "min": [
+            -21.416000366210938,
+            0.0,
+            -17.511999130249023
+          ],
+          "max": [
+            17.398983001708984,
+            7.645999908447266,
+            19.322999954223633
+          ]
+        },
+        "expected_dims_m": [
+          38.804,
+          7.2,
+          36.835
+        ],
+        "exported_dims_m": [
+          38.815,
+          7.646,
+          36.835
+        ],
+        "width_diff_m": 0.011,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.446,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-13_way_997689617",
+      "officialCode": "A-13",
+      "name": "Solvent Store",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-13_way_997689617.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 5552,
+      "source_hash": "f1c29738cd137926",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 4.2,
+          "height_source": "architectural_estimate",
+          "floors": 1
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 5552,
+        "glb_bounds_yup": {
+          "min": [
+            -8.142999649047852,
+            0.0,
+            -11.418000221252441
+          ],
+          "max": [
+            8.142999649047852,
+            4.199999809265137,
+            11.418000221252441
+          ]
+        },
+        "expected_dims_m": [
+          16.286,
+          4.2,
+          22.836
+        ],
+        "exported_dims_m": [
+          16.286,
+          4.2,
+          22.836
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-14_way_997689618",
+      "officialCode": "A-14",
+      "name": "Liquid Nitrogen Plant",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-14_way_997689618.glb",
+      "polygons": 30,
+      "vertices": 40,
+      "file_bytes": 7648,
+      "source_hash": "0621761d2871e541",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 4.6,
+          "height_source": "architectural_estimate",
+          "floors": 1
+        },
+        "illustrative_procedural": [
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 7648,
+        "glb_bounds_yup": {
+          "min": [
+            -7.511000156402588,
+            0.0,
+            -16.64900016784668
+          ],
+          "max": [
+            7.506999969482422,
+            4.599999904632568,
+            16.652999877929688
+          ]
+        },
+        "expected_dims_m": [
+          15.018,
+          4.6,
+          33.302
+        ],
+        "exported_dims_m": [
+          15.018,
+          4.6,
+          33.302
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-15_way_997689619",
+      "officialCode": "A-15",
+      "name": "BSL-3",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-15_way_997689619.glb",
+      "polygons": 78,
+      "vertices": 104,
+      "file_bytes": 13696,
+      "source_hash": "c2fea849d27e5431",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 7.6,
+          "height_source": "architectural_estimate",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 13696,
+        "glb_bounds_yup": {
+          "min": [
+            -14.83899974822998,
+            0.0,
+            -19.183000564575195
+          ],
+          "max": [
+            14.83899974822998,
+            8.118000030517578,
+            19.18000030517578
+          ]
+        },
+        "expected_dims_m": [
+          29.678,
+          7.6,
+          38.363
+        ],
+        "exported_dims_m": [
+          29.678,
+          8.118,
+          38.363
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.518,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-16_way_997689620",
+      "officialCode": "A-16",
+      "name": "Rock Facility",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-16_way_997689620.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 5528,
+      "source_hash": "49ae1425bb76ffa6",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 4.5,
+          "height_source": "architectural_estimate",
+          "floors": 1
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 5528,
+        "glb_bounds_yup": {
+          "min": [
+            -9.352999687194824,
+            0.0,
+            -10.593999862670898
+          ],
+          "max": [
+            9.347999572753906,
+            4.5,
+            10.592000007629395
+          ]
+        },
+        "expected_dims_m": [
+          18.701,
+          4.5,
+          21.186
+        ],
+        "exported_dims_m": [
+          18.701,
+          4.5,
+          21.186
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-17_way_997689621",
+      "officialCode": "A-17",
+      "name": "Elements Extension",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-17_way_997689621.glb",
+      "polygons": 30,
+      "vertices": 40,
+      "file_bytes": 7660,
+      "source_hash": "c0036a103410cb63",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 0.45,
+          "height_source": "architectural_estimate",
+          "floors": 1
+        },
+        "illustrative_procedural": [
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 7660,
+        "glb_bounds_yup": {
+          "min": [
+            -9.491000175476074,
+            0.0,
+            -15.347999572753906
+          ],
+          "max": [
+            9.486000061035156,
+            2.700000047683716,
+            15.35099983215332
+          ]
+        },
+        "expected_dims_m": [
+          18.977,
+          0.45,
+          30.699
+        ],
+        "exported_dims_m": [
+          18.977,
+          2.7,
+          30.699
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 2.25,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "C-01_way_997714542",
+      "officialCode": "C-01",
+      "name": "Badminton Hall",
+      "category": "sports",
+      "modelUrl": "/models/buildings/C-01_way_997714542.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4784,
+      "source_hash": "ee56f413e0eaba70",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 8.6,
+          "height_source": "architectural_estimate",
+          "floors": 1
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "canopy_metal",
+          "wall_material": "concrete",
+          "roof_material": "canopy_metal"
+        }
+      },
+      "validation": {
+        "file_bytes": 4784,
+        "glb_bounds_yup": {
+          "min": [
+            -12.086999893188477,
+            0.0,
+            -10.812000274658203
+          ],
+          "max": [
+            11.791000366210938,
+            8.600000381469727,
+            11.093999862670898
+          ]
+        },
+        "expected_dims_m": [
+          23.878,
+          8.6,
+          21.906
+        ],
+        "exported_dims_m": [
+          23.878,
+          8.6,
+          21.906
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "B-09_way_997714543",
+      "officialCode": "B-09",
+      "name": "Flamingo (Hostel 9 & Mess 7)",
+      "category": "hostel",
+      "modelUrl": "/models/buildings/B-09_way_997714543.glb",
+      "polygons": 570,
+      "vertices": 816,
+      "file_bytes": 69516,
+      "source_hash": "5ab126e9b07ed9c7",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap way/997714543",
+          "height_meters": 13.2
+        },
+        "illustrative_procedural": [
+          "semicircle_hostel_arc",
+          "mess_7_facing_flat_side"
+        ],
+        "config": {
+          "roof_type": "flat_parapet_plus_mess_canopy",
+          "wall_material": "hostel_brick"
+        }
+      },
+      "validation": {
+        "file_bytes": 69516,
+        "glb_bounds_yup": {
+          "min": [
+            -40.111454010009766,
+            0.0,
+            -62.14152145385742
+          ],
+          "max": [
+            36.807518005371094,
+            13.199999809265137,
+            41.54807662963867
+          ]
+        },
+        "expected_dims_m": [
+          154.222,
+          13.2,
+          76.017
+        ],
+        "exported_dims_m": [
+          76.919,
+          13.2,
+          103.69
+        ],
+        "width_diff_m": 77.303,
+        "depth_diff_m": 27.673,
+        "height_diff_m": 0.0,
+        "scale_verified": false
+      }
+    },
+    {
+      "id": "B-05-a_way_997714545",
+      "officialCode": "B-05-a",
+      "name": "Mess - 5",
+      "category": "hostel",
+      "modelUrl": "/models/buildings/B-05-a_way_997714545.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4792,
+      "source_hash": "57fcf2d6bfd889ba",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 7.4,
+          "height_source": "architectural_estimate",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "hostel_brick",
+          "roof_material": "canopy_metal"
+        }
+      },
+      "validation": {
+        "file_bytes": 4792,
+        "glb_bounds_yup": {
+          "min": [
+            -21.820999145507812,
+            0.0,
+            -21.368999481201172
+          ],
+          "max": [
+            21.820999145507812,
+            7.760000228881836,
+            21.368999481201172
+          ]
+        },
+        "expected_dims_m": [
+          43.642,
+          7.4,
+          42.738
+        ],
+        "exported_dims_m": [
+          43.642,
+          7.76,
+          42.738
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.36,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "C-02_way_997714547",
+      "officialCode": "C-02",
+      "name": "Crescent",
+      "category": "sports",
+      "modelUrl": "/models/buildings/C-02_way_997714547.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4776,
+      "source_hash": "095bd6dab91906a8",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 5.2,
+          "height_source": "architectural_estimate",
+          "floors": 1
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "canopy_metal",
+          "wall_material": "concrete",
+          "roof_material": "canopy_metal"
+        }
+      },
+      "validation": {
+        "file_bytes": 4776,
+        "glb_bounds_yup": {
+          "min": [
+            -22.775999069213867,
+            0.0,
+            -9.581999778747559
+          ],
+          "max": [
+            22.768999099731445,
+            5.199999809265137,
+            9.57800006866455
+          ]
+        },
+        "expected_dims_m": [
+          45.545,
+          5.2,
+          19.16
+        ],
+        "exported_dims_m": [
+          45.545,
+          5.2,
+          19.16
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "C-03_way_997714548",
+      "officialCode": "C-03",
+      "name": "Open Stage",
+      "category": "sports",
+      "modelUrl": "/models/buildings/C-03_way_997714548.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4772,
+      "source_hash": "5676d2f380eb2374",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 5.4,
+          "height_source": "architectural_estimate",
+          "floors": 1
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "canopy_metal",
+          "wall_material": "concrete",
+          "roof_material": "canopy_metal"
+        }
+      },
+      "validation": {
+        "file_bytes": 4772,
+        "glb_bounds_yup": {
+          "min": [
+            -21.0310001373291,
+            0.0,
+            -11.92199993133545
+          ],
+          "max": [
+            21.025999069213867,
+            5.400000095367432,
+            11.92199993133545
+          ]
+        },
+        "expected_dims_m": [
+          42.057,
+          5.4,
+          23.844
+        ],
+        "exported_dims_m": [
+          42.057,
+          5.4,
+          23.844
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "D-01_way_997714554",
+      "officialCode": "D-01",
+      "name": "Institute Club & Creche",
+      "category": "amenity",
+      "modelUrl": "/models/buildings/D-01_way_997714554.glb",
+      "polygons": 174,
+      "vertices": 256,
+      "file_bytes": 26284,
+      "source_hash": "21cf7e24fd993b3d",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 7.6,
+          "height_source": "architectural_estimate",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 26284,
+        "glb_bounds_yup": {
+          "min": [
+            -16.29199981689453,
+            0.0,
+            -31.35516357421875
+          ],
+          "max": [
+            20.875892639160156,
+            8.267999649047852,
+            34.04600143432617
+          ]
+        },
+        "expected_dims_m": [
+          37.147,
+          7.6,
+          65.396
+        ],
+        "exported_dims_m": [
+          37.168,
+          8.268,
+          65.401
+        ],
+        "width_diff_m": 0.021,
+        "depth_diff_m": 0.005,
+        "height_diff_m": 0.668,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "D-02_way_997714555",
+      "officialCode": "D-02",
+      "name": "Community Centre",
+      "category": "amenity",
+      "modelUrl": "/models/buildings/D-02_way_997714555.glb",
+      "polygons": 162,
+      "vertices": 240,
+      "file_bytes": 24980,
+      "source_hash": "ab6dbe75e2457e1c",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 8.4,
+          "height_source": "architectural_estimate",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 24980,
+        "glb_bounds_yup": {
+          "min": [
+            -20.948999404907227,
+            0.0,
+            -18.593000411987305
+          ],
+          "max": [
+            24.913999557495117,
+            9.211999893188477,
+            22.993000030517578
+          ]
+        },
+        "expected_dims_m": [
+          45.863,
+          8.4,
+          41.586
+        ],
+        "exported_dims_m": [
+          45.863,
+          9.212,
+          41.586
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.812,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "way_997714556",
+      "officialCode": null,
+      "name": "Campus Structure (way/997714556)",
+      "category": "other",
+      "modelUrl": "/models/buildings/way_997714556.glb",
+      "polygons": 22,
+      "vertices": 32,
+      "file_bytes": 6124,
+      "source_hash": "2db17fa1f5eb247d",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 4.2,
+          "height_source": "architectural_estimate",
+          "floors": 1
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "service_slate",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 6124,
+        "glb_bounds_yup": {
+          "min": [
+            -7.0,
+            0.0,
+            -4.669000148773193
+          ],
+          "max": [
+            6.360000133514404,
+            4.199999809265137,
+            5.2769999504089355
+          ]
+        },
+        "expected_dims_m": [
+          13.36,
+          4.2,
+          9.946
+        ],
+        "exported_dims_m": [
+          13.36,
+          4.2,
+          9.946
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "D-03_way_997714558",
+      "officialCode": "D-03",
+      "name": "Shopping Centre",
+      "category": "amenity",
+      "modelUrl": "/models/buildings/D-03_way_997714558.glb",
+      "polygons": 178,
+      "vertices": 256,
+      "file_bytes": 26212,
+      "source_hash": "7fb1cec7e188bd3d",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 8.0,
+          "height_source": "architectural_estimate",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 26212,
+        "glb_bounds_yup": {
+          "min": [
+            -27.670000076293945,
+            0.0,
+            -15.373176574707031
+          ],
+          "max": [
+            27.503000259399414,
+            8.739999771118164,
+            21.424381256103516
+          ]
+        },
+        "expected_dims_m": [
+          55.173,
+          8.0,
+          36.747
+        ],
+        "exported_dims_m": [
+          55.173,
+          8.74,
+          36.798
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.051,
+        "height_diff_m": 0.74,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "way_997714559",
+      "officialCode": null,
+      "name": "Campus Structure (way/997714559)",
+      "category": "other",
+      "modelUrl": "/models/buildings/way_997714559.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 5496,
+      "source_hash": "bf31205971a99573",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 3.2,
+          "height_source": "architectural_estimate",
+          "floors": 1
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "service_slate",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 5496,
+        "glb_bounds_yup": {
+          "min": [
+            -11.920999526977539,
+            0.0,
+            -5.7789998054504395
+          ],
+          "max": [
+            11.925999641418457,
+            3.200000047683716,
+            5.7829999923706055
+          ]
+        },
+        "expected_dims_m": [
+          23.847,
+          3.2,
+          11.562
+        ],
+        "exported_dims_m": [
+          23.847,
+          3.2,
+          11.562
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "D-06_way_997714560",
+      "officialCode": "D-06",
+      "name": "Visitors' Hostel",
+      "category": "amenity",
+      "modelUrl": "/models/buildings/D-06_way_997714560.glb",
+      "polygons": 478,
+      "vertices": 696,
+      "file_bytes": 62216,
+      "source_hash": "2f8805154904341c",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 10.5,
+          "height_source": "architectural_estimate",
+          "floors": 3
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 62216,
+        "glb_bounds_yup": {
+          "min": [
+            -35.566001892089844,
+            0.0,
+            -61.82899856567383
+          ],
+          "max": [
+            40.6609992980957,
+            11.6899995803833,
+            63.61600112915039
+          ]
+        },
+        "expected_dims_m": [
+          76.227,
+          10.5,
+          125.445
+        ],
+        "exported_dims_m": [
+          76.227,
+          11.69,
+          125.445
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 1.19,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "B-08_way_1170502563",
+      "officialCode": "B-08",
+      "name": "Sky Lark",
+      "category": "hostel",
+      "modelUrl": "/models/buildings/B-08_way_1170502563.glb",
+      "polygons": 388,
+      "vertices": 528,
+      "file_bytes": 45680,
+      "source_hash": "db384b943b7a10f5",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap way/1170502563",
+          "height_meters": 19.8
+        },
+        "illustrative_procedural": [
+          "e_shaped_hostel_wings",
+          "floor_slab_bands"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "hostel_brick"
+        }
+      },
+      "validation": {
+        "file_bytes": 45680,
+        "glb_bounds_yup": {
+          "min": [
+            -57.495933532714844,
+            0.0,
+            -33.542938232421875
+          ],
+          "max": [
+            57.495933532714844,
+            19.799999237060547,
+            33.53306198120117
+          ]
+        },
+        "expected_dims_m": [
+          123.194,
+          19.8,
+          72.064
+        ],
+        "exported_dims_m": [
+          114.992,
+          19.8,
+          67.076
+        ],
+        "width_diff_m": 8.202,
+        "depth_diff_m": 4.988,
+        "height_diff_m": 0.0,
+        "scale_verified": false
+      }
+    },
+    {
+      "id": "B-06-a_way_1170502564",
+      "officialCode": "B-06-a",
+      "name": "Mess - 6",
+      "category": "hostel",
+      "modelUrl": "/models/buildings/B-06-a_way_1170502564.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4792,
+      "source_hash": "ddc9bfea4782ad10",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 7.4,
+          "height_source": "architectural_estimate",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "hostel_brick",
+          "roof_material": "canopy_metal"
+        }
+      },
+      "validation": {
+        "file_bytes": 4792,
+        "glb_bounds_yup": {
+          "min": [
+            -10.715999603271484,
+            0.0,
+            -14.82699966430664
+          ],
+          "max": [
+            10.717000007629395,
+            7.760000228881836,
+            14.831000328063965
+          ]
+        },
+        "expected_dims_m": [
+          21.433,
+          7.4,
+          29.658
+        ],
+        "exported_dims_m": [
+          21.433,
+          7.76,
+          29.658
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.36,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "E-07_way_1170502569",
+      "officialCode": "E-07",
+      "name": "Security Office",
+      "category": "service",
+      "modelUrl": "/models/buildings/E-07_way_1170502569.glb",
+      "polygons": 48,
+      "vertices": 84,
+      "file_bytes": 10616,
+      "source_hash": "c6eacfb8a326ad28",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 4.4,
+          "height_source": "architectural_estimate",
+          "floors": 1
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "service_slate",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 10616,
+        "glb_bounds_yup": {
+          "min": [
+            -6.125999927520752,
+            0.0,
+            -6.184582710266113
+          ],
+          "max": [
+            6.078999996185303,
+            4.400000095367432,
+            6.058000087738037
+          ]
+        },
+        "expected_dims_m": [
+          12.205,
+          4.4,
+          12.15
+        ],
+        "exported_dims_m": [
+          12.205,
+          4.4,
+          12.243
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.093,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-09_way_1170502570",
+      "officialCode": "F-09",
+      "name": "Apartment Towers",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-09_way_1170502570.glb",
+      "polygons": 1078,
+      "vertices": 1460,
+      "file_bytes": 123812,
+      "source_hash": "db79ced9ac600217",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 24.0,
+          "height_source": "architectural_estimate",
+          "floors": 8
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "balcony_ledges",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 123812,
+        "glb_bounds_yup": {
+          "min": [
+            -17.613666534423828,
+            0.0,
+            -20.2450008392334
+          ],
+          "max": [
+            18.595251083374023,
+            25.600000381469727,
+            20.200000762939453
+          ]
+        },
+        "expected_dims_m": [
+          36.103,
+          24.0,
+          40.445
+        ],
+        "exported_dims_m": [
+          36.209,
+          25.6,
+          40.445
+        ],
+        "width_diff_m": 0.106,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 1.6,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-09_way_1170502571",
+      "officialCode": "F-09",
+      "name": "Apartment Towers",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-09_way_1170502571.glb",
+      "polygons": 1078,
+      "vertices": 1460,
+      "file_bytes": 123812,
+      "source_hash": "6d1b76a6a0347cd1",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 24.0,
+          "height_source": "architectural_estimate",
+          "floors": 8
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "balcony_ledges",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 123812,
+        "glb_bounds_yup": {
+          "min": [
+            -17.612667083740234,
+            0.0,
+            -20.23699951171875
+          ],
+          "max": [
+            18.59625244140625,
+            25.600000381469727,
+            20.19700050354004
+          ]
+        },
+        "expected_dims_m": [
+          36.103,
+          24.0,
+          40.434
+        ],
+        "exported_dims_m": [
+          36.209,
+          25.6,
+          40.434
+        ],
+        "width_diff_m": 0.106,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 1.6,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-06_way_1170502574",
+      "officialCode": "F-06",
+      "name": "Apartment Tower - B",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-06_way_1170502574.glb",
+      "polygons": 1078,
+      "vertices": 1460,
+      "file_bytes": 123840,
+      "source_hash": "356b795ca2f91a9b",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 25.6,
+          "height_source": "architectural_estimate",
+          "floors": 8
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "balcony_ledges",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 123840,
+        "glb_bounds_yup": {
+          "min": [
+            -17.612667083740234,
+            0.0,
+            -20.23699951171875
+          ],
+          "max": [
+            18.59625244140625,
+            27.200000762939453,
+            20.19700050354004
+          ]
+        },
+        "expected_dims_m": [
+          36.103,
+          25.6,
+          40.434
+        ],
+        "exported_dims_m": [
+          36.209,
+          27.2,
+          40.434
+        ],
+        "width_diff_m": 0.106,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 1.6,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-08_way_1170502575",
+      "officialCode": "F-08",
+      "name": "Single Bed-Residential Accommodation",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-08_way_1170502575.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4756,
+      "source_hash": "a2570759afbc6bb2",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 12.8,
+          "height_source": "architectural_estimate",
+          "floors": 4
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "sandstone",
+          "roof_material": "tile_roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 4756,
+        "glb_bounds_yup": {
+          "min": [
+            -12.112000465393066,
+            0.0,
+            -10.336000442504883
+          ],
+          "max": [
+            12.11400032043457,
+            13.399999618530273,
+            10.340999603271484
+          ]
+        },
+        "expected_dims_m": [
+          24.226,
+          12.8,
+          20.677
+        ],
+        "exported_dims_m": [
+          24.226,
+          13.4,
+          20.677
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.6,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "E-01_way_1170502576",
+      "officialCode": "E-01",
+      "name": "Electrical Sub Station - 1",
+      "category": "service",
+      "modelUrl": "/models/buildings/E-01_way_1170502576.glb",
+      "polygons": 26,
+      "vertices": 40,
+      "file_bytes": 6912,
+      "source_hash": "157e6f1cd6d89fe7",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 4.8,
+          "height_source": "architectural_estimate",
+          "floors": 1
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "service_slate",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 6912,
+        "glb_bounds_yup": {
+          "min": [
+            -26.582000732421875,
+            0.0,
+            -12.388999938964844
+          ],
+          "max": [
+            26.033000946044922,
+            4.799999713897705,
+            11.133000373840332
+          ]
+        },
+        "expected_dims_m": [
+          52.615,
+          4.8,
+          23.522
+        ],
+        "exported_dims_m": [
+          52.615,
+          4.8,
+          23.522
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "E-2A_way_1170502577",
+      "officialCode": "E-2A",
+      "name": "Electrical Sub Station - 2A",
+      "category": "service",
+      "modelUrl": "/models/buildings/E-2A_way_1170502577.glb",
+      "polygons": 22,
+      "vertices": 32,
+      "file_bytes": 6004,
+      "source_hash": "4592aa3ba19872bb",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 4.8,
+          "height_source": "architectural_estimate",
+          "floors": 1
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "service_slate",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 6004,
+        "glb_bounds_yup": {
+          "min": [
+            -21.68600082397461,
+            0.0,
+            -8.805000305175781
+          ],
+          "max": [
+            15.50100040435791,
+            4.799999713897705,
+            10.720000267028809
+          ]
+        },
+        "expected_dims_m": [
+          37.187,
+          4.8,
+          19.525
+        ],
+        "exported_dims_m": [
+          37.187,
+          4.8,
+          19.525
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "E-02_way_1170502578",
+      "officialCode": "E-02",
+      "name": "Electrical Sub Station - 2",
+      "category": "service",
+      "modelUrl": "/models/buildings/E-02_way_1170502578.glb",
+      "polygons": 26,
+      "vertices": 40,
+      "file_bytes": 6872,
+      "source_hash": "76417b9560a050b9",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 4.8,
+          "height_source": "architectural_estimate",
+          "floors": 1
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "service_slate",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 6872,
+        "glb_bounds_yup": {
+          "min": [
+            -27.945999145507812,
+            0.0,
+            -13.432999610900879
+          ],
+          "max": [
+            26.111000061035156,
+            4.799999713897705,
+            11.375
+          ]
+        },
+        "expected_dims_m": [
+          54.057,
+          4.8,
+          24.808
+        ],
+        "exported_dims_m": [
+          54.057,
+          4.8,
+          24.808
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "E-06_way_1170502581",
+      "officialCode": "E-06",
+      "name": "Institute Works Department",
+      "category": "service",
+      "modelUrl": "/models/buildings/E-06_way_1170502581.glb",
+      "polygons": 26,
+      "vertices": 40,
+      "file_bytes": 6876,
+      "source_hash": "94be589b90e3bad4",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 7.0,
+          "height_source": "architectural_estimate",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "service_slate",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 6876,
+        "glb_bounds_yup": {
+          "min": [
+            -17.36400032043457,
+            0.0,
+            -18.18000030517578
+          ],
+          "max": [
+            13.420000076293945,
+            7.0,
+            17.20400047302246
+          ]
+        },
+        "expected_dims_m": [
+          30.784,
+          7.0,
+          35.384
+        ],
+        "exported_dims_m": [
+          30.784,
+          7.0,
+          35.384
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-01_way_422392664_u1",
+      "officialCode": "F-01",
+      "name": "Director's Residence",
+      "category": "other",
+      "modelUrl": "/models/buildings/F-01_way_422392664_u1.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 5528,
+      "source_hash": "9408984abbe8afc0",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 7.2,
+          "height_source": "default_estimated",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "service_slate",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 5528,
+        "glb_bounds_yup": {
+          "min": [
+            -11.208999633789062,
+            0.0,
+            -12.295000076293945
+          ],
+          "max": [
+            11.208999633789062,
+            7.199999809265137,
+            12.295000076293945
+          ]
+        },
+        "expected_dims_m": [
+          22.418,
+          7.2,
+          24.59
+        ],
+        "exported_dims_m": [
+          22.418,
+          7.2,
+          24.59
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.0,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-02_way_422392665_u1",
+      "officialCode": "F-02",
+      "name": "Duplex Houses - D-1 to D-5 (Unit 1)",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-02_way_422392665_u1.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4756,
+      "source_hash": "ed0b6299976e51b8",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 6.8,
+          "height_source": "default_estimated",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "sandstone",
+          "roof_material": "tile_roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 4756,
+        "glb_bounds_yup": {
+          "min": [
+            -6.535999774932861,
+            0.0,
+            -7.184000015258789
+          ],
+          "max": [
+            6.535999774932861,
+            7.019999980926514,
+            7.184000015258789
+          ]
+        },
+        "expected_dims_m": [
+          13.072,
+          6.8,
+          14.368
+        ],
+        "exported_dims_m": [
+          13.072,
+          7.02,
+          14.368
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.22,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-02_way_422392665_u2",
+      "officialCode": "F-02",
+      "name": "Duplex Houses - D-1 to D-5 (Unit 2)",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-02_way_422392665_u2.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4756,
+      "source_hash": "ed0b6299976e51b8",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 6.8,
+          "height_source": "default_estimated",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "sandstone",
+          "roof_material": "tile_roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 4756,
+        "glb_bounds_yup": {
+          "min": [
+            -6.535999774932861,
+            0.0,
+            -7.184000015258789
+          ],
+          "max": [
+            6.535999774932861,
+            7.019999980926514,
+            7.184000015258789
+          ]
+        },
+        "expected_dims_m": [
+          13.072,
+          6.8,
+          14.368
+        ],
+        "exported_dims_m": [
+          13.072,
+          7.02,
+          14.368
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.22,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-02_way_422392665_u3",
+      "officialCode": "F-02",
+      "name": "Duplex Houses - D-1 to D-5 (Unit 3)",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-02_way_422392665_u3.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4756,
+      "source_hash": "ed0b6299976e51b8",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 6.8,
+          "height_source": "default_estimated",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "sandstone",
+          "roof_material": "tile_roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 4756,
+        "glb_bounds_yup": {
+          "min": [
+            -6.535999774932861,
+            0.0,
+            -7.184000015258789
+          ],
+          "max": [
+            6.535999774932861,
+            7.019999980926514,
+            7.184000015258789
+          ]
+        },
+        "expected_dims_m": [
+          13.072,
+          6.8,
+          14.368
+        ],
+        "exported_dims_m": [
+          13.072,
+          7.02,
+          14.368
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.22,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-02_way_422392665_u4",
+      "officialCode": "F-02",
+      "name": "Duplex Houses - D-1 to D-5 (Unit 4)",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-02_way_422392665_u4.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4756,
+      "source_hash": "ed0b6299976e51b8",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 6.8,
+          "height_source": "default_estimated",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "sandstone",
+          "roof_material": "tile_roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 4756,
+        "glb_bounds_yup": {
+          "min": [
+            -6.535999774932861,
+            0.0,
+            -7.184000015258789
+          ],
+          "max": [
+            6.535999774932861,
+            7.019999980926514,
+            7.184000015258789
+          ]
+        },
+        "expected_dims_m": [
+          13.072,
+          6.8,
+          14.368
+        ],
+        "exported_dims_m": [
+          13.072,
+          7.02,
+          14.368
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.22,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-02_way_422392665_u5",
+      "officialCode": "F-02",
+      "name": "Duplex Houses - D-1 to D-5 (Unit 5)",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-02_way_422392665_u5.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4756,
+      "source_hash": "ed0b6299976e51b8",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 6.8,
+          "height_source": "default_estimated",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "sandstone",
+          "roof_material": "tile_roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 4756,
+        "glb_bounds_yup": {
+          "min": [
+            -6.535999774932861,
+            0.0,
+            -7.184000015258789
+          ],
+          "max": [
+            6.535999774932861,
+            7.019999980926514,
+            7.184000015258789
+          ]
+        },
+        "expected_dims_m": [
+          13.072,
+          6.8,
+          14.368
+        ],
+        "exported_dims_m": [
+          13.072,
+          7.02,
+          14.368
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.22,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-03_way_1170502572_u1",
+      "officialCode": "F-03",
+      "name": "Duplex Houses - D-6 to D-10 (Unit 1)",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-03_way_1170502572_u1.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4752,
+      "source_hash": "d61491e294a3ad12",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 6.8,
+          "height_source": "default_estimated",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "sandstone",
+          "roof_material": "tile_roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 4752,
+        "glb_bounds_yup": {
+          "min": [
+            -6.51200008392334,
+            0.0,
+            -6.942999839782715
+          ],
+          "max": [
+            6.51200008392334,
+            7.019999980926514,
+            6.942999839782715
+          ]
+        },
+        "expected_dims_m": [
+          13.024,
+          6.8,
+          13.886
+        ],
+        "exported_dims_m": [
+          13.024,
+          7.02,
+          13.886
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.22,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-03_way_1170502572_u2",
+      "officialCode": "F-03",
+      "name": "Duplex Houses - D-6 to D-10 (Unit 2)",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-03_way_1170502572_u2.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4752,
+      "source_hash": "d61491e294a3ad12",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 6.8,
+          "height_source": "default_estimated",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "sandstone",
+          "roof_material": "tile_roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 4752,
+        "glb_bounds_yup": {
+          "min": [
+            -6.51200008392334,
+            0.0,
+            -6.942999839782715
+          ],
+          "max": [
+            6.51200008392334,
+            7.019999980926514,
+            6.942999839782715
+          ]
+        },
+        "expected_dims_m": [
+          13.024,
+          6.8,
+          13.886
+        ],
+        "exported_dims_m": [
+          13.024,
+          7.02,
+          13.886
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.22,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-03_way_1170502572_u3",
+      "officialCode": "F-03",
+      "name": "Duplex Houses - D-6 to D-10 (Unit 3)",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-03_way_1170502572_u3.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4752,
+      "source_hash": "d61491e294a3ad12",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 6.8,
+          "height_source": "default_estimated",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "sandstone",
+          "roof_material": "tile_roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 4752,
+        "glb_bounds_yup": {
+          "min": [
+            -6.51200008392334,
+            0.0,
+            -6.942999839782715
+          ],
+          "max": [
+            6.51200008392334,
+            7.019999980926514,
+            6.942999839782715
+          ]
+        },
+        "expected_dims_m": [
+          13.024,
+          6.8,
+          13.886
+        ],
+        "exported_dims_m": [
+          13.024,
+          7.02,
+          13.886
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.22,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-03_way_1170502572_u4",
+      "officialCode": "F-03",
+      "name": "Duplex Houses - D-6 to D-10 (Unit 4)",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-03_way_1170502572_u4.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4752,
+      "source_hash": "d61491e294a3ad12",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 6.8,
+          "height_source": "default_estimated",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "sandstone",
+          "roof_material": "tile_roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 4752,
+        "glb_bounds_yup": {
+          "min": [
+            -6.51200008392334,
+            0.0,
+            -6.942999839782715
+          ],
+          "max": [
+            6.51200008392334,
+            7.019999980926514,
+            6.942999839782715
+          ]
+        },
+        "expected_dims_m": [
+          13.024,
+          6.8,
+          13.886
+        ],
+        "exported_dims_m": [
+          13.024,
+          7.02,
+          13.886
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.22,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-03_way_1170502572_u5",
+      "officialCode": "F-03",
+      "name": "Duplex Houses - D-6 to D-10 (Unit 5)",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-03_way_1170502572_u5.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4752,
+      "source_hash": "d61491e294a3ad12",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 6.8,
+          "height_source": "default_estimated",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "sandstone",
+          "roof_material": "tile_roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 4752,
+        "glb_bounds_yup": {
+          "min": [
+            -6.51200008392334,
+            0.0,
+            -6.942999839782715
+          ],
+          "max": [
+            6.51200008392334,
+            7.019999980926514,
+            6.942999839782715
+          ]
+        },
+        "expected_dims_m": [
+          13.024,
+          6.8,
+          13.886
+        ],
+        "exported_dims_m": [
+          13.024,
+          7.02,
+          13.886
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.22,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-04_way_1170502573_u1",
+      "officialCode": "F-04",
+      "name": "Duplex Houses - D-11 to D-12 (Unit 1)",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-04_way_1170502573_u1.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4756,
+      "source_hash": "6ed2671f58861f20",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 6.8,
+          "height_source": "default_estimated",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "sandstone",
+          "roof_material": "tile_roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 4756,
+        "glb_bounds_yup": {
+          "min": [
+            -6.883999824523926,
+            0.0,
+            -7.304999828338623
+          ],
+          "max": [
+            6.883999824523926,
+            7.019999980926514,
+            7.304999828338623
+          ]
+        },
+        "expected_dims_m": [
+          13.768,
+          6.8,
+          14.61
+        ],
+        "exported_dims_m": [
+          13.768,
+          7.02,
+          14.61
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.22,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "F-04_way_1170502573_u2",
+      "officialCode": "F-04",
+      "name": "Duplex Houses - D-11 to D-12 (Unit 2)",
+      "category": "residential",
+      "modelUrl": "/models/buildings/F-04_way_1170502573_u2.glb",
+      "polygons": 18,
+      "vertices": 24,
+      "file_bytes": 4756,
+      "source_hash": "6ed2671f58861f20",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 6.8,
+          "height_source": "default_estimated",
+          "floors": 2
+        },
+        "illustrative_procedural": [
+          "entrance_portal"
+        ],
+        "config": {
+          "roof_type": "pitched_tile",
+          "wall_material": "sandstone",
+          "roof_material": "tile_roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 4756,
+        "glb_bounds_yup": {
+          "min": [
+            -6.883999824523926,
+            0.0,
+            -7.304999828338623
+          ],
+          "max": [
+            6.883999824523926,
+            7.019999980926514,
+            7.304999828338623
+          ]
+        },
+        "expected_dims_m": [
+          13.768,
+          6.8,
+          14.61
+        ],
+        "exported_dims_m": [
+          13.768,
+          7.02,
+          14.61
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.22,
+        "scale_verified": true
+      }
+    },
+    {
+      "id": "A-19_way_1170502565",
+      "officialCode": "A-19",
+      "name": "Lecture Hall Complex 02",
+      "category": "academic",
+      "modelUrl": "/models/buildings/A-19_way_1170502565.glb",
+      "polygons": 174,
+      "vertices": 232,
+      "file_bytes": 24076,
+      "source_hash": "43e2c775c126541e",
+      "provenance": {
+        "proven": {
+          "footprint_source": "OpenStreetMap / Phase 2 GIS",
+          "height_meters": 12.8,
+          "height_source": "architectural_estimate",
+          "floors": 4
+        },
+        "illustrative_procedural": [
+          "floor_slab_bands",
+          "glazing_bands",
+          "entrance_portal",
+          "stairwell_penthouse",
+          "rooftop_solar_mep"
+        ],
+        "config": {
+          "roof_type": "flat_parapet",
+          "wall_material": "sandstone",
+          "roof_material": "roof"
+        }
+      },
+      "validation": {
+        "file_bytes": 24076,
+        "glb_bounds_yup": {
+          "min": [
+            -74.16699981689453,
+            0.0,
+            -80.1780014038086
+          ],
+          "max": [
+            74.17400360107422,
+            14.253999710083008,
+            80.18499755859375
+          ]
+        },
+        "expected_dims_m": [
+          148.341,
+          12.8,
+          160.363
+        ],
+        "exported_dims_m": [
+          148.341,
+          14.254,
+          160.363
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 1.454,
+        "scale_verified": true
+      }
+    }
+  ]
+}

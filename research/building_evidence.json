@@ -1,0 +1,1794 @@
+{
+  "project": "IISERB Digital Twin",
+  "target_date": "2026-12-22",
+  "generated_on": "2026-12-22",
+  "total_entries": 70,
+  "buildings": [
+    {
+      "unique_id": "A-01",
+      "official_name": "Academic Building 1 (Infinity)",
+      "aliases": "Infinity; AB-1; AB1",
+      "building_number": "A-01",
+      "category": "academic",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/tour",
+        "https://www.iiserb.ac.in/assets/pdf/campus_map.pdf",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2021-2026",
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.iiserb.ac.in/tour",
+        "https://www.iiserb.ac.in/gallery",
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Multi-storey academic and laboratory block housing Physics and Mathematics; exposed terracotta brick and sandstone palette with recessed glazing bays and vertical shading fins.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact floor count from as-built drawings; exact roof parapet/MEP layout; verified 2026 facade photos per elevation."
+    },
+    {
+      "unique_id": "A-02",
+      "official_name": "Academic Building 2 (Elements)",
+      "aliases": "Elements; AB-2; AB2",
+      "building_number": "A-02",
+      "category": "academic",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/tour",
+        "https://www.iiserb.ac.in/assets/pdf/campus_map.pdf",
+        "https://acad.iiserb.ac.in/convocation/2025/pdf/director-report-2025.pdf",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2025",
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.iiserb.ac.in/tour",
+        "https://www.iiserb.ac.in/gallery",
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": 4,
+      "architectural_description": "Multi-wing academic complex (4+ levels indicated by room numbering e.g. AB-2-401..404) housing Chemistry and Earth & Environmental Sciences; terracotta brick & sandstone facade.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact total floor count (G+3 vs G+4); wing-by-wing roof/HVAC layout."
+    },
+    {
+      "unique_id": "A-03",
+      "official_name": "Academic Building 3 (Cell)",
+      "aliases": "Cell; AB-3; AB3",
+      "building_number": "A-03",
+      "category": "academic",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/tour",
+        "https://www.iiserb.ac.in/assets/pdf/campus_map.pdf",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2021-2026",
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.iiserb.ac.in/tour",
+        "https://www.iiserb.ac.in/gallery",
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": 4,
+      "architectural_description": "Multi-wing academic building (4+ levels indicated by room numbering e.g. AB-3-401..403) housing Biological Sciences and UG labs; terracotta brick and concrete slab bands.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact total floor count and rooftop lab exhaust/HVAC geometry."
+    },
+    {
+      "unique_id": "A-04",
+      "official_name": "Academic Building 4D",
+      "aliases": "4D",
+      "building_number": "A-04",
+      "category": "academic",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/assets/pdf/campus_map.pdf",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Academic/engineering sciences block in the core academic spine.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exact floor count, facade elevation photos, and roof shape."
+    },
+    {
+      "unique_id": "A-05",
+      "official_name": "Academic Building 4 (Therm)",
+      "aliases": "Therm; AB-4; AB4; Academic Building IV",
+      "building_number": "A-05",
+      "category": "academic",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/convocation/2025/pdf/director-report-2025.pdf",
+        "https://www.iiserb.ac.in/iwd",
+        "https://www.iiserb.ac.in/assets/pdf/campus_map.pdf",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2025",
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": 5,
+      "architectural_description": "Multi-storey academic building (5+ levels evidenced by 4th/5th floor HSS & Economic Sciences offices and EECS/DSE/Chemical Engineering labs); VRV/VRF HVAC systems.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Confirm whether Therm (A-05) and AB-4 interior finishing project in Director's Report 2025 are identical; exact roof and facade photos."
+    },
+    {
+      "unique_id": "A-06",
+      "official_name": "Gravity (AB-1a)",
+      "aliases": "Gravity; AB-1a",
+      "building_number": "A-06",
+      "category": "academic",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/assets/pdf/campus_map.pdf",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Academic block housing Physics and Mathematics spaces adjacent to AB-1.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exact floor count, facade details, and entrance orientation."
+    },
+    {
+      "unique_id": "A-07",
+      "official_name": "Binary (AB-1b)",
+      "aliases": "Binary; AB-1b",
+      "building_number": "A-07",
+      "category": "academic",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/assets/pdf/campus_map.pdf",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Academic block associated with Engineering Sciences adjacent to AB-1.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exact floor count, facade details, and entrance orientation."
+    },
+    {
+      "unique_id": "A-08",
+      "official_name": "Central Library (Lumen)",
+      "aliases": "Lumen; Central Library",
+      "building_number": "A-08",
+      "category": "academic",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://library.iiserb.ac.in/services/virtual-tour",
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://www.iiserb.ac.in/assets/pdf/campus_map.pdf",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2025",
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://library.iiserb.ac.in/services/virtual-tour",
+        "https://www.iiserb.ac.in/tour",
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Landmark Central Library featuring high-ceiling reading halls, large glazing for daylighting, stone/terracotta forecourt, and connecting walkways.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact floor count and roof overhang dimensions."
+    },
+    {
+      "unique_id": "A-09",
+      "official_name": "Plasma (Main / Administrative Academic Block)",
+      "aliases": "Plasma; Main Building",
+      "building_number": "A-09",
+      "category": "academic",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/tour",
+        "https://www.iiserb.ac.in/assets/pdf/campus_map.pdf",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.iiserb.ac.in/tour",
+        "https://www.iiserb.ac.in/gallery",
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Main academic-administrative block housing DoAA, DoSA, and Economic Sciences; terracotta brick & sandstone architectural language.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact floor count and interior courtyard/roof geometry."
+    },
+    {
+      "unique_id": "A-10",
+      "official_name": "Lecture Hall Complex (Ensemble)",
+      "aliases": "Ensemble; LHC; Lecture Hall Complex & Auditorium",
+      "building_number": "A-10",
+      "category": "academic",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/lhc/",
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://www.iiserb.ac.in/assets/pdf/campus_map.pdf",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2025",
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.iiserb.ac.in/lhc/",
+        "https://www.iiserb.ac.in/tour",
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Monumental instructional complex with tiered lecture theatres (60 to 300+ seats), ~500-seat Auditorium, covered walkways, brick-clad structural fins, and large shaded glazing.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact height of auditorium fly-tower/roof and floor count."
+    },
+    {
+      "unique_id": "A-11",
+      "official_name": "Fly Facility",
+      "aliases": "Drosophila Facility",
+      "building_number": "A-11",
+      "category": "academic",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": null,
+      "architectural_description": "Specialized biological research support facility.",
+      "position_confidence": "high",
+      "identity_confidence": "medium",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Current 2026 operational confirmation, floor count, and exterior photos."
+    },
+    {
+      "unique_id": "A-12",
+      "official_name": "Animal Facility",
+      "aliases": "Animal House",
+      "building_number": "A-12",
+      "category": "academic",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": null,
+      "architectural_description": "Specialized research animal facility.",
+      "position_confidence": "high",
+      "identity_confidence": "medium",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Current 2026 exterior photos, floor count, and roof/HVAC equipment details."
+    },
+    {
+      "unique_id": "A-13",
+      "official_name": "Solvent Store",
+      "aliases": null,
+      "building_number": "A-13",
+      "category": "academic",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": null,
+      "architectural_description": "Single-purpose chemical/solvent storage utility structure.",
+      "position_confidence": "high",
+      "identity_confidence": "medium",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Floor count, roof type, and exterior photos."
+    },
+    {
+      "unique_id": "A-14",
+      "official_name": "Liquid Nitrogen Plant",
+      "aliases": "LN2 Plant",
+      "building_number": "A-14",
+      "category": "academic",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": null,
+      "architectural_description": "Cryogenic liquid nitrogen generation facility.",
+      "position_confidence": "high",
+      "identity_confidence": "medium",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exterior photos, equipment yard layout, and roof height."
+    },
+    {
+      "unique_id": "A-15",
+      "official_name": "BSL-3 Laboratory",
+      "aliases": "BSL-3",
+      "building_number": "A-15",
+      "category": "academic",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": null,
+      "architectural_description": "Biosafety Level 3 containment research facility.",
+      "position_confidence": "high",
+      "identity_confidence": "medium",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exterior photos, floor count, and rooftop containment HVAC layout."
+    },
+    {
+      "unique_id": "A-16",
+      "official_name": "Rock Facility",
+      "aliases": null,
+      "building_number": "A-16",
+      "category": "academic",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": null,
+      "architectural_description": "Earth sciences rock/core storage and processing facility.",
+      "position_confidence": "high",
+      "identity_confidence": "medium",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exterior photos, floor count, and roof type."
+    },
+    {
+      "unique_id": "A-17",
+      "official_name": "Academic Building 2 Extension (Elements Extension)",
+      "aliases": "Elements Extension; AB-2 Extension",
+      "building_number": "A-17",
+      "category": "academic",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/convocation/2025/pdf/director-report-2025.pdf",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2025",
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": null,
+      "architectural_description": "Extension wing to AB-2 (Elements) with HVAC systems noted in Director's Report 2025.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Floor count, facade photos, and exact structural connection to A-02."
+    },
+    {
+      "unique_id": "A-18",
+      "official_name": "Air Monitoring Station",
+      "aliases": null,
+      "building_number": "A-18",
+      "category": "academic",
+      "status": "uncertain",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": null,
+      "architectural_description": null,
+      "position_confidence": "low",
+      "identity_confidence": "medium",
+      "geometry_confidence": "low",
+      "appearance_confidence": "low",
+      "missing_information": "Not mapped in OpenStreetMap; requires current 2026 location verification and confirmation of whether structure exists."
+    },
+    {
+      "unique_id": "B-01",
+      "official_name": "Hostel 1 (Hawk)",
+      "aliases": "Hawk; Hostel-1",
+      "building_number": "B-01",
+      "category": "hostel",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/dosa/hostel",
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.iiserb.ac.in/tour",
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Courtyard-type boys' hostel with entrance ramp, elevators, open corridors, and exposed terracotta brick facade.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact floor count and rooftop solar/water tank layout."
+    },
+    {
+      "unique_id": "B-01-a",
+      "official_name": "Mess 1",
+      "aliases": "Mess - 1; Dining Hall 1",
+      "building_number": "B-01-a",
+      "category": "hostel",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/dosa/hostel",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Student dining hall adjacent to Hostel 1.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exact roof shape (pitched vs flat) and floor count."
+    },
+    {
+      "unique_id": "B-02",
+      "official_name": "Hostel 2 (Eagle)",
+      "aliases": "Eagle; Hostel-2",
+      "building_number": "B-02",
+      "category": "hostel",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/dosa/hostel",
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.iiserb.ac.in/tour",
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Courtyard-type girls' hostel with entrance ramp, elevators, and exposed brick facade.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact floor count and rooftop details."
+    },
+    {
+      "unique_id": "B-02-a",
+      "official_name": "Mess 2",
+      "aliases": "Mess - 2; Dining Hall 2",
+      "building_number": "B-02-a",
+      "category": "hostel",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/dosa/hostel",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Student dining hall adjacent to Hostel 2.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exact roof shape and facade photos."
+    },
+    {
+      "unique_id": "B-03",
+      "official_name": "Hostel 3 (Silver Bill)",
+      "aliases": "Silver Bill; Hostel-3",
+      "building_number": "B-03",
+      "category": "hostel",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/dosa/hostel",
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Courtyard-type girls' hostel with entrance ramp, elevators, and brick facade.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact floor count and rooftop details."
+    },
+    {
+      "unique_id": "B-03-a",
+      "official_name": "Mess 3",
+      "aliases": "Mess - 3; Dining Hall 3",
+      "building_number": "B-03-a",
+      "category": "hostel",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/dosa/hostel",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Student dining hall adjacent to Hostel 3.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exact roof shape and facade photos."
+    },
+    {
+      "unique_id": "B-04",
+      "official_name": "Hostel 4 / Brain Space",
+      "aliases": "Hostel-4; Brain Space",
+      "building_number": "B-04",
+      "category": "hostel",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/convocation/2025/pdf/director-report-2025.pdf",
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://www.iiserb.ac.in/dosa/hostel",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2025",
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": 5,
+      "architectural_description": "Courtyard hostel structure; underwent IWD Vertical Extension from above ground floor roof up to 5th floor (~250 students capacity addition); also houses Brain Space student study zone.",
+      "position_confidence": "high",
+      "identity_confidence": "medium",
+      "geometry_confidence": "high",
+      "appearance_confidence": "low",
+      "missing_information": "Reconcile dosa/hostel page omission (lists 7 hostels excluding H-4) with active Hostel-4 warden page & completed 5-floor vertical extension."
+    },
+    {
+      "unique_id": "B-04-a",
+      "official_name": "Mess 4",
+      "aliases": "Mess - 4; Dining Hall 4",
+      "building_number": "B-04-a",
+      "category": "hostel",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/dosa/hostel",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Dining hall adjacent to Hostel 4.",
+      "position_confidence": "high",
+      "identity_confidence": "medium",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Current operational usage in 2026 and roof/facade photos."
+    },
+    {
+      "unique_id": "B-05",
+      "official_name": "Hostel 5 (Crane)",
+      "aliases": "Crane; Hostel-5",
+      "building_number": "B-05",
+      "category": "hostel",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/dosa/hostel",
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Courtyard-type girls' hostel with entrance ramp, elevators, and exposed brick facade.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact floor count and rooftop details."
+    },
+    {
+      "unique_id": "B-05-a",
+      "official_name": "Mess 5",
+      "aliases": "Mess - 5; Dining Hall 5",
+      "building_number": "B-05-a",
+      "category": "hostel",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/dosa/hostel",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Student dining hall adjacent to Hostel 5.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exact roof shape and facade photos."
+    },
+    {
+      "unique_id": "B-06",
+      "official_name": "Hostel 6 (Swan)",
+      "aliases": "Swan; Hostel-6",
+      "building_number": "B-06",
+      "category": "hostel",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/dosa/hostel",
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Courtyard-type boys' hostel with entrance ramp, elevators, and brick facade.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact floor count and rooftop details."
+    },
+    {
+      "unique_id": "B-06-a",
+      "official_name": "Mess 6",
+      "aliases": "Mess - 6; Dining Hall 6",
+      "building_number": "B-06-a",
+      "category": "hostel",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/dosa/hostel",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Student dining hall adjacent to Hostel 6.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exact roof shape and facade photos."
+    },
+    {
+      "unique_id": "B-07",
+      "official_name": "Hostel 7 (Sunbird)",
+      "aliases": "Sunbird; Hostel-7",
+      "building_number": "B-07",
+      "category": "hostel",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/dosa/hostel",
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Courtyard-type boys' hostel with entrance ramp, elevators, and brick facade.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact floor count and rooftop details."
+    },
+    {
+      "unique_id": "B-08",
+      "official_name": "Hostel 8 (Sky Lark)",
+      "aliases": "Sky Lark; Skylark; Hostel-8; 700-student Hostel",
+      "building_number": "B-08",
+      "category": "hostel",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/dosa/hostel",
+        "https://acad.iiserb.ac.in/convocation/2025/pdf/director-report-2025.pdf",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2025",
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Modern high-capacity boys' hostel with integrated dining hall (~700 capacity) and surrounding landscaping completed per Director's Report.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact floor count and facade elevation photos."
+    },
+    {
+      "unique_id": "B-09",
+      "official_name": "Hostel 9 / Phase III Hostel (Flamingo, 1050-Student Hostel & Dining Hall)",
+      "aliases": "Flamingo; Phase III Hostel; 1050 Hostel; Hostel 9",
+      "building_number": "B-09",
+      "category": "hostel",
+      "status": "under_construction",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/convocation/2025/pdf/director-report-2025.pdf",
+        "https://eprocure.gov.in",
+        "https://aed.co.in",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2025",
+        "2026-02",
+        "2026-03"
+      ],
+      "image_reference_urls": [
+        "https://aed.co.in"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Large-scale multi-block student hostel & dining hall for 1020–1050 students (CPWD / Arch-En Design / KPC Projects). Electrical substation-to-LT-panel connection tender closed March 2026.",
+      "position_confidence": "medium",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Confirm whether full student occupancy/handover completed between Apr–Dec 2026; verify exact footprint vs OSM way/997714543."
+    },
+    {
+      "unique_id": "C-01",
+      "official_name": "Badminton Hall (Indoor)",
+      "aliases": "Badminton Hall",
+      "building_number": "C-01",
+      "category": "sports",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": 1,
+      "architectural_description": "High-bay indoor badminton hall.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exact roof truss height and exterior cladding photos."
+    },
+    {
+      "unique_id": "C-02",
+      "official_name": "Crescent (Students Activities Centre)",
+      "aliases": "Crescent; SAC",
+      "building_number": "C-02",
+      "category": "sports",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Curved student activity & recreation complex.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Floor count and exterior elevation photos."
+    },
+    {
+      "unique_id": "C-03",
+      "official_name": "Open Stage",
+      "aliases": "Amphitheatre",
+      "building_number": "C-03",
+      "category": "sports",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": 1,
+      "architectural_description": "Open-air stage structure.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Stage canopy geometry and seating steps."
+    },
+    {
+      "unique_id": "C-04",
+      "official_name": "Tennis & Badminton Courts",
+      "aliases": "Tennis Court & Badminton Court",
+      "building_number": "C-04",
+      "category": "sports",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": 0,
+      "architectural_description": "Outdoor synthetic/concrete courts with perimeter fencing.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Floodlight pole positions."
+    },
+    {
+      "unique_id": "C-05",
+      "official_name": "Cricket Ground",
+      "aliases": null,
+      "building_number": "C-05",
+      "category": "sports",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": 0,
+      "architectural_description": "Full-size outdoor turf cricket ground.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Pavilion/sightscreen dimensions."
+    },
+    {
+      "unique_id": "C-06",
+      "official_name": "Athletic Track & Football Ground",
+      "aliases": "Athletic Track; Football Ground",
+      "building_number": "C-06",
+      "category": "sports",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": 0,
+      "architectural_description": "400m athletic track enclosing football field.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Track surface lane count and spectator stand details."
+    },
+    {
+      "unique_id": "C-07",
+      "official_name": "Sports Complex",
+      "aliases": null,
+      "building_number": "C-07",
+      "category": "sports",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Main sports complex zone with indoor/outdoor courts and gymnasium.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exact building footprint vs court boundaries."
+    },
+    {
+      "unique_id": "C-08",
+      "official_name": "Basketball Court (C-08)",
+      "aliases": null,
+      "building_number": "C-08",
+      "category": "sports",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": 0,
+      "architectural_description": "Outdoor basketball court.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Floodlight pole positions."
+    },
+    {
+      "unique_id": "C-09",
+      "official_name": "Basketball Court (C-09)",
+      "aliases": null,
+      "building_number": "C-09",
+      "category": "sports",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": 0,
+      "architectural_description": "Outdoor basketball court.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Floodlight pole positions."
+    },
+    {
+      "unique_id": "D-01",
+      "official_name": "Institute Club & Creche",
+      "aliases": null,
+      "building_number": "D-01",
+      "category": "amenity",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": null,
+      "architectural_description": "Faculty/staff club and childcare creche building.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Floor count and exterior photos."
+    },
+    {
+      "unique_id": "D-02",
+      "official_name": "Community Centre",
+      "aliases": null,
+      "building_number": "D-02",
+      "category": "amenity",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": 2,
+      "architectural_description": "Two-storeyed community building (partly used for guest overflow).",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exterior facade photos and roof type."
+    },
+    {
+      "unique_id": "D-03",
+      "official_name": "Shopping Centre",
+      "aliases": "Shopping Complex",
+      "building_number": "D-03",
+      "category": "amenity",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": 2,
+      "architectural_description": "Two-level commercial amenity block: SBI bank, Post Office, pharmacy, grocery, bakery, restaurant on Ground Floor; salons on First Floor.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exterior facade photos and overhang/courtyard details."
+    },
+    {
+      "unique_id": "D-04",
+      "official_name": "Health Centre",
+      "aliases": "New Health Centre",
+      "building_number": "D-04",
+      "category": "amenity",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/convocation/2025/pdf/director-report-2025.pdf",
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2025",
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": 1,
+      "architectural_description": "Ground-level medical facility with 24/7 emergency bay, consultation rooms, and pharmacy; new dedicated Health Centre building noted in Director's Report 2025.",
+      "position_confidence": "medium",
+      "identity_confidence": "high",
+      "geometry_confidence": "low",
+      "appearance_confidence": "low",
+      "missing_information": "Verify exact OSM footprint of new Health Centre building (missing from earlier campus_buildings.json; possibly way/997714556 or way/997714559)."
+    },
+    {
+      "unique_id": "D-05",
+      "official_name": "Ideation Hut",
+      "aliases": null,
+      "building_number": "D-05",
+      "category": "amenity",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": 1,
+      "architectural_description": "Small pavilion/hut structure for student ideation.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exterior photos and roof shape."
+    },
+    {
+      "unique_id": "D-06",
+      "official_name": "Visitors' Hostel",
+      "aliases": "VH; Guest House",
+      "building_number": "D-06",
+      "category": "amenity",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/convocation/2025/pdf/director-report-2025.pdf",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2025",
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.iiserb.ac.in/tour",
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": 3,
+      "architectural_description": "Three-storied hospitality complex near Main Gate with rooms, suites, AC dining halls, seminar/board rooms, indoor auditorium, and landscaped pond area.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact facade elevation photos and pond boundary."
+    },
+    {
+      "unique_id": "D-07",
+      "official_name": "Cafe Coffee Day",
+      "aliases": "CCD",
+      "building_number": "D-07",
+      "category": "amenity",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": 1,
+      "architectural_description": "Campus cafe kiosk/pavilion.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exterior photo and current operator verification."
+    },
+    {
+      "unique_id": "D-08",
+      "official_name": "LHC Cafeteria",
+      "aliases": "LHC Canteen",
+      "building_number": "D-08",
+      "category": "amenity",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://dosa.iiserb.ac.in/campus_facilities",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": 1,
+      "architectural_description": "Cafeteria adjacent to Lecture Hall Complex.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exterior photo and seating canopy details."
+    },
+    {
+      "unique_id": "E-01",
+      "official_name": "Electrical Sub Station - 1",
+      "aliases": "ESS-1",
+      "building_number": "E-01",
+      "category": "service",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": 1,
+      "architectural_description": "Campus electrical substation building.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exterior photos and transformer yard fence."
+    },
+    {
+      "unique_id": "E-02",
+      "official_name": "Electrical Sub Station - 2",
+      "aliases": "ESS-2",
+      "building_number": "E-02",
+      "category": "service",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": 1,
+      "architectural_description": "Campus electrical substation building.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exterior photos."
+    },
+    {
+      "unique_id": "E-2A",
+      "official_name": "Electrical Sub Station - 2A",
+      "aliases": "ESS-2A",
+      "building_number": "E-2A",
+      "category": "service",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": 1,
+      "architectural_description": "Auxiliary electrical substation building.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exterior photos."
+    },
+    {
+      "unique_id": "E-03",
+      "official_name": "Sewage Treatment Plant (300 KLD STP)",
+      "aliases": "STP; 300 KLD STP",
+      "building_number": "E-03",
+      "category": "service",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/convocation/2025/pdf/director-report-2025.pdf",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2025"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": 1,
+      "architectural_description": "Sewage Treatment Plant (new 300 KLD STP noted in Director's Report 2025).",
+      "position_confidence": "low",
+      "identity_confidence": "high",
+      "geometry_confidence": "low",
+      "appearance_confidence": "low",
+      "missing_information": "Exact coordinates/footprint not yet mapped in OSM; requires Phase 2 GIS verification."
+    },
+    {
+      "unique_id": "E-04",
+      "official_name": "Under Ground Water Tank - 1",
+      "aliases": "UGWT-1",
+      "building_number": "E-04",
+      "category": "service",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": 1,
+      "architectural_description": "Underground water storage and pump house structure.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Above-ground pump house height and photos."
+    },
+    {
+      "unique_id": "E-05",
+      "official_name": "Under Ground Water Tank - 2",
+      "aliases": "UGWT-2",
+      "building_number": "E-05",
+      "category": "service",
+      "status": "uncertain",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": null,
+      "architectural_description": null,
+      "position_confidence": "low",
+      "identity_confidence": "medium",
+      "geometry_confidence": "low",
+      "appearance_confidence": "low",
+      "missing_information": "Not mapped in OSM; unverified whether constructed as of Dec 2026."
+    },
+    {
+      "unique_id": "E-06",
+      "official_name": "Institute Works Department",
+      "aliases": "IWD",
+      "building_number": "E-06",
+      "category": "service",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/iwd",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": null,
+      "architectural_description": "Institute Works Department engineering & maintenance office.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Floor count and exterior photos."
+    },
+    {
+      "unique_id": "E-07",
+      "official_name": "Security Office & Main Gate",
+      "aliases": "Security Office; Main Gate",
+      "building_number": "E-07",
+      "category": "service",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.iiserb.ac.in/tour",
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": 1,
+      "architectural_description": "Main campus entry portal and security checkpoint near Bhauri bypass.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact gate canopy geometry and guardhouse dimensions."
+    },
+    {
+      "unique_id": "F-01",
+      "official_name": "Director's Residence",
+      "aliases": null,
+      "building_number": "F-01",
+      "category": "residential",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": null,
+      "architectural_description": "Official residence of the Institute Director.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Floor count and exterior architecture details."
+    },
+    {
+      "unique_id": "F-02",
+      "official_name": "Duplex Houses (D-1 to D-5)",
+      "aliases": "Duplex D-1 to D-5",
+      "building_number": "F-02",
+      "category": "residential",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": 2,
+      "architectural_description": "Five two-storey faculty duplex residences.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "low",
+      "missing_information": "Roof type (pitched vs flat) and facade photos."
+    },
+    {
+      "unique_id": "F-03",
+      "official_name": "Duplex Houses (D-6 to D-10)",
+      "aliases": "Duplex D-6 to D-10",
+      "building_number": "F-03",
+      "category": "residential",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": 2,
+      "architectural_description": "Five two-storey faculty duplex residences.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "low",
+      "missing_information": "Roof type and facade photos."
+    },
+    {
+      "unique_id": "F-04",
+      "official_name": "Duplex Houses (D-11 to D-12 + 3 New Duplexes)",
+      "aliases": "Duplex D-11 to D-12",
+      "building_number": "F-04",
+      "category": "residential",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/convocation/2025/pdf/director-report-2025.pdf",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2025",
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": 2,
+      "architectural_description": "Faculty duplex residences; Director's Report 2025 notes 3 additional duplex houses under construction/added.",
+      "position_confidence": "medium",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Locate footprints of the 3 additional duplex houses in Phase 2 GIS."
+    },
+    {
+      "unique_id": "F-05",
+      "official_name": "Apartment Tower - A",
+      "aliases": "Tower A",
+      "building_number": "F-05",
+      "category": "residential",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Multi-storey faculty/staff residential apartment tower.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact floor count and facade color/balcony pattern."
+    },
+    {
+      "unique_id": "F-06",
+      "official_name": "Apartment Tower - B",
+      "aliases": "Tower B",
+      "building_number": "F-06",
+      "category": "residential",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Multi-storey faculty/staff residential apartment tower.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact floor count."
+    },
+    {
+      "unique_id": "F-07",
+      "official_name": "Apartment Tower - E",
+      "aliases": "Tower E",
+      "building_number": "F-07",
+      "category": "residential",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": null,
+      "architectural_description": "Multi-storey faculty/staff residential apartment tower.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Exact floor count."
+    },
+    {
+      "unique_id": "F-08",
+      "official_name": "Single Bed-Residential Accommodation",
+      "aliases": "Single Bed Quarters",
+      "building_number": "F-08",
+      "category": "residential",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": null,
+      "architectural_description": "Single-bedroom residential accommodation block.",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Exact floor count and exterior photos."
+    },
+    {
+      "unique_id": "F-09",
+      "official_name": "New Residential Apartment Towers (64 Apartments + Ongoing Towers)",
+      "aliases": "Apartment Towers; 64 Residential Apartments",
+      "building_number": "F-09",
+      "category": "residential",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://acad.iiserb.ac.in/convocation/2025/pdf/director-report-2025.pdf",
+        "https://acad.iiserb.ac.in/orientation/PDF/campus_layout.pdf"
+      ],
+      "evidence_dates": [
+        "2024",
+        "2025"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": null,
+      "architectural_description": "Two+ multi-storey apartment blocks (64 faculty residential apartments completed per Director's Report; additional residential towers ongoing).",
+      "position_confidence": "medium",
+      "identity_confidence": "high",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Separate completed 64-apartment towers from ongoing residential towers in Phase 2 GIS; confirm floor counts."
+    },
+    {
+      "unique_id": "UNK-997714556",
+      "official_name": "Unidentified Campus Structure (OSM way/997714556)",
+      "aliases": null,
+      "building_number": null,
+      "category": "uncertain",
+      "status": "uncertain",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.openstreetmap.org/way/997714556"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": null,
+      "architectural_description": null,
+      "position_confidence": "high",
+      "identity_confidence": "low",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Identity unknown (possibly Health Centre D-04 or utility block); requires Phase 2/4 cross-check."
+    },
+    {
+      "unique_id": "UNK-997714559",
+      "official_name": "Unidentified Campus Structure (OSM way/997714559)",
+      "aliases": null,
+      "building_number": null,
+      "category": "uncertain",
+      "status": "uncertain",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.openstreetmap.org/way/997714559"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": null,
+      "number_of_floors": null,
+      "architectural_description": null,
+      "position_confidence": "high",
+      "identity_confidence": "low",
+      "geometry_confidence": "medium",
+      "appearance_confidence": "low",
+      "missing_information": "Identity unknown; requires Phase 2/4 cross-check."
+    },
+    {
+      "unique_id": "ENV-NIRALAYA",
+      "official_name": "Niralaya Pond & Landscape Zone",
+      "aliases": "Neeralaya; Niralaya",
+      "building_number": null,
+      "category": "hydrology",
+      "status": "existing",
+      "status_as_of": "2026-12-22",
+      "source_urls": [
+        "https://www.iiserb.ac.in/",
+        "https://www.iiserb.ac.in/iwd"
+      ],
+      "evidence_dates": [
+        "2026-12-22"
+      ],
+      "image_reference_urls": [
+        "https://www.youtube.com/watch?v=bmHGIbeG3KI"
+      ],
+      "number_of_floors": 0,
+      "architectural_description": "Rainwater harvesting pond and landscaped student recreation area (erroneously tagged as hostel in legacy places.json).",
+      "position_confidence": "high",
+      "identity_confidence": "high",
+      "geometry_confidence": "high",
+      "appearance_confidence": "medium",
+      "missing_information": "Shoreline elevation profile and surrounding walkway benches."
+    }
+  ]
+}

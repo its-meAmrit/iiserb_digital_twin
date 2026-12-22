@@ -1,0 +1,48 @@
+{
+  "project": "IISERB Digital Twin",
+  "phase": "Phase 6 - Campus Environment & Vegetation",
+  "generatedAt": "2026-12-22T06:24:37.504386+00:00",
+  "blenderVersion": "4.0.2",
+  "assets": [
+    {
+      "id": "campus_terrain",
+      "classification": "confirmed",
+      "sourceNote": "Copernicus DEM GLO-90 (~90m posting)",
+      "modelUrl": "/models/environment/campus_terrain.glb",
+      "polygons": 400,
+      "fileBytes": 39208
+    },
+    {
+      "id": "tree_broadleaf_lod0",
+      "classification": "illustrative",
+      "sourceNote": "Procedural low-poly instanced vegetation",
+      "modelUrl": "/models/environment/tree_broadleaf_lod0.glb",
+      "polygons": 28,
+      "fileBytes": 4448
+    },
+    {
+      "id": "tree_broadleaf_lod1",
+      "classification": "illustrative",
+      "sourceNote": "Procedural detailed multi-crown vegetation",
+      "modelUrl": "/models/environment/tree_broadleaf_lod1.glb",
+      "polygons": 332,
+      "fileBytes": 28532
+    },
+    {
+      "id": "tree_palm_lod0",
+      "classification": "illustrative",
+      "sourceNote": "Procedural avenue palm",
+      "modelUrl": "/models/environment/tree_palm_lod0.glb",
+      "polygons": 45,
+      "fileBytes": 6928
+    },
+    {
+      "id": "campus_bench_lod1",
+      "classification": "illustrative",
+      "sourceNote": "Procedural outdoor seating",
+      "modelUrl": "/models/environment/campus_bench_lod1.glb",
+      "polygons": 24,
+      "fileBytes": 4196
+    }
+  ]
+}

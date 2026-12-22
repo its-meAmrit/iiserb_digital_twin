@@ -1,0 +1,239 @@
+{
+  "project": "IISERB Digital Twin",
+  "phase": "Phase 5 - High-Fidelity LOD2 Landmarks",
+  "generatedAt": "2026-12-22T06:13:43.312291+00:00",
+  "blenderVersion": "4.0.2",
+  "count": 5,
+  "landmarks": [
+    {
+      "id": "A-01_way_997689582",
+      "officialCode": "A-01",
+      "name": "Academic Building 01",
+      "lod": "LOD2",
+      "sourceBlend": "models/source_blend/A-01_way_997689582_lod2.blend",
+      "modelUrl": "/models/landmarks/A-01_way_997689582_lod2.glb",
+      "polygons": 666,
+      "vertices": 904,
+      "file_bytes": 79248,
+      "validation": {
+        "file_bytes": 79248,
+        "glb_bounds_yup": {
+          "min": [
+            -24.083965301513672,
+            0.0,
+            -14.910669326782227
+          ],
+          "max": [
+            25.822731018066406,
+            16.149999618530273,
+            14.66100788116455
+          ]
+        },
+        "expected_dims_m": [
+          49.72,
+          15.2,
+          29.426
+        ],
+        "exported_dims_m": [
+          49.907,
+          16.15,
+          29.572
+        ],
+        "width_diff_m": 0.187,
+        "depth_diff_m": 0.146,
+        "height_diff_m": 0.95,
+        "scale_verified": true
+      },
+      "renders": [
+        "research/architecture/renders/A-01_front.png",
+        "research/architecture/renders/A-01_rear.png",
+        "research/architecture/renders/A-01_side.png",
+        "research/architecture/renders/A-01_iso.png"
+      ]
+    },
+    {
+      "id": "A-08_way_997689607",
+      "officialCode": "A-08",
+      "name": "Central Library",
+      "lod": "LOD2",
+      "sourceBlend": "models/source_blend/A-08_way_997689607_lod2.blend",
+      "modelUrl": "/models/landmarks/A-08_way_997689607_lod2.glb",
+      "polygons": 1014,
+      "vertices": 1380,
+      "file_bytes": 117288,
+      "validation": {
+        "file_bytes": 117288,
+        "glb_bounds_yup": {
+          "min": [
+            -26.895103454589844,
+            0.0,
+            -44.64104080200195
+          ],
+          "max": [
+            19.736000061035156,
+            14.475000381469727,
+            47.80463790893555
+          ]
+        },
+        "expected_dims_m": [
+          46.548,
+          13.5,
+          92.264
+        ],
+        "exported_dims_m": [
+          46.631,
+          14.475,
+          92.446
+        ],
+        "width_diff_m": 0.083,
+        "depth_diff_m": 0.182,
+        "height_diff_m": 0.975,
+        "scale_verified": true
+      },
+      "renders": [
+        "research/architecture/renders/A-08_front.png",
+        "research/architecture/renders/A-08_rear.png",
+        "research/architecture/renders/A-08_side.png",
+        "research/architecture/renders/A-08_iso.png"
+      ]
+    },
+    {
+      "id": "A-09_way_997689611",
+      "officialCode": "A-09",
+      "name": "Administration Building",
+      "lod": "LOD2",
+      "sourceBlend": "models/source_blend/A-09_way_997689611_lod2.blend",
+      "modelUrl": "/models/landmarks/A-09_way_997689611_lod2.glb",
+      "polygons": 1078,
+      "vertices": 1464,
+      "file_bytes": 124872,
+      "validation": {
+        "file_bytes": 124872,
+        "glb_bounds_yup": {
+          "min": [
+            -29.466079711914062,
+            0.0,
+            -38.55509948730469
+          ],
+          "max": [
+            28.163372039794922,
+            13.199999809265137,
+            35.709529876708984
+          ]
+        },
+        "expected_dims_m": [
+          57.433,
+          12.4,
+          74.09
+        ],
+        "exported_dims_m": [
+          57.629,
+          13.2,
+          74.265
+        ],
+        "width_diff_m": 0.196,
+        "depth_diff_m": 0.175,
+        "height_diff_m": 0.8,
+        "scale_verified": true
+      },
+      "renders": [
+        "research/architecture/renders/A-09_front.png",
+        "research/architecture/renders/A-09_rear.png",
+        "research/architecture/renders/A-09_side.png",
+        "research/architecture/renders/A-09_iso.png"
+      ]
+    },
+    {
+      "id": "A-10_way_997689612",
+      "officialCode": "A-10",
+      "name": "Lecture Hall Complex",
+      "lod": "LOD2",
+      "sourceBlend": "models/source_blend/A-10_way_997689612_lod2.blend",
+      "modelUrl": "/models/landmarks/A-10_way_997689612_lod2.glb",
+      "polygons": 1422,
+      "vertices": 1940,
+      "file_bytes": 162788,
+      "validation": {
+        "file_bytes": 162788,
+        "glb_bounds_yup": {
+          "min": [
+            -43.59901428222656,
+            0.0,
+            -33.07969284057617
+          ],
+          "max": [
+            59.41999816894531,
+            15.300000190734863,
+            38.04899978637695
+          ]
+        },
+        "expected_dims_m": [
+          102.968,
+          14.5,
+          71.056
+        ],
+        "exported_dims_m": [
+          103.019,
+          15.3,
+          71.129
+        ],
+        "width_diff_m": 0.051,
+        "depth_diff_m": 0.073,
+        "height_diff_m": 0.8,
+        "scale_verified": true
+      },
+      "renders": [
+        "research/architecture/renders/A-10_front.png",
+        "research/architecture/renders/A-10_rear.png",
+        "research/architecture/renders/A-10_side.png",
+        "research/architecture/renders/A-10_iso.png"
+      ]
+    },
+    {
+      "id": "D-06_way_997714560",
+      "officialCode": "D-06",
+      "name": "Visitors' Hostel",
+      "lod": "LOD2",
+      "sourceBlend": "models/source_blend/D-06_way_997714560_lod2.blend",
+      "modelUrl": "/models/landmarks/D-06_way_997714560_lod2.glb",
+      "polygons": 910,
+      "vertices": 1272,
+      "file_bytes": 108796,
+      "validation": {
+        "file_bytes": 108796,
+        "glb_bounds_yup": {
+          "min": [
+            -35.566001892089844,
+            0.0,
+            -61.82899856567383
+          ],
+          "max": [
+            40.715065002441406,
+            10.850000381469727,
+            63.72843933105469
+          ]
+        },
+        "expected_dims_m": [
+          76.227,
+          10.5,
+          125.445
+        ],
+        "exported_dims_m": [
+          76.281,
+          10.85,
+          125.557
+        ],
+        "width_diff_m": 0.054,
+        "depth_diff_m": 0.112,
+        "height_diff_m": 0.35,
+        "scale_verified": true
+      },
+      "renders": [
+        "research/architecture/renders/D-06_front.png",
+        "research/architecture/renders/D-06_rear.png",
+        "research/architecture/renders/D-06_side.png",
+        "research/architecture/renders/D-06_iso.png"
+      ]
+    }
+  ]
+}

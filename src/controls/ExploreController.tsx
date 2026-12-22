@@ -1,0 +1,212 @@
+import { useEffect, useRef, useState } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import * as THREE from 'three';
+
+export type ExploreMode = 'orbit' | 'walk' | 'drive';
+
+interface ExploreControllerProps {
+  mode: ExploreMode;
+  sampleTerrain: (x: number, z: number) => number;
+  nightMode?: boolean;
+  onSpeedChange?: (kmh: number) => void;
+}
+
+// Start on main campus approach road near Visitors' Hostel / Main Gate
+const START_X = 95;
+const START_Z = 470;
+const START_YAW = 0.55; // Facing NW into campus
+
+export function ExploreController({
+  mode,
+  sampleTerrain,
+  nightMode = false,
+  onSpeedChange,
+}: ExploreControllerProps) {
+  const { camera, gl } = useThree();
+  const carRef = useRef<THREE.Group>(null);
+
+  const posRef = useRef(new THREE.Vector3(START_X, sampleTerrain(START_X, START_Z), START_Z));
+  const yawRef = useRef(START_YAW);
+  const pitchRef = useRef(-0.06);
+  const speedRef = useRef(0);
+  const keysRef = useRef<Record<string, boolean>>({});
+  const dragRef = useRef<{ active: boolean; x: number; y: number }>({ active: false, x: 0, y: 0 });
+  const [carVisible, setCarVisible] = useState(false);
+
+  useEffect(() => {
+    setCarVisible(mode === 'drive');
+    if (mode === 'orbit') {
+      speedRef.current = 0;
+      onSpeedChange?.(0);
+      return;
+    }
+
+    // Initialize position on terrain near current camera target or main gate
+    const sx = START_X;
+    const sz = START_Z;
+    posRef.current.set(sx, sampleTerrain(sx, sz), sz);
+    yawRef.current = START_YAW;
+    pitchRef.current = mode === 'walk' ? -0.04 : -0.14;
+    speedRef.current = 0;
+  }, [mode, sampleTerrain, onSpeedChange]);
+
+  useEffect(() => {
+    if (mode === 'orbit') return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      keysRef.current[e.code] = true;
+    };
+    const onKeyUp = (e: KeyboardEvent) => {
+      keysRef.current[e.code] = false;
+    };
+
+    const dom = gl.domElement;
+    const onPointerDown = (e: PointerEvent) => {
+      dragRef.current = { active: true, x: e.clientX, y: e.clientY };
+    };
+    const onPointerMove = (e: PointerEvent) => {
+      if (!dragRef.current.active) return;
+      const dx = e.clientX - dragRef.current.x;
+      const dy = e.clientY - dragRef.current.y;
+      dragRef.current.x = e.clientX;
+      dragRef.current.y = e.clientY;
+      yawRef.current -= dx * 0.0045;
+      pitchRef.current = Math.max(-0.55, Math.min(0.45, pitchRef.current - dy * 0.0035));
+    };
+    const onPointerUp = () => {
+      dragRef.current.active = false;
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    dom.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      dom.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      keysRef.current = {};
+    };
+  }, [mode, gl]);
+
+  useFrame((_, delta) => {
+    if (mode === 'orbit') return;
+    const dt = Math.min(delta, 0.05);
+    const keys = keysRef.current;
+
+    const forward = (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0) - (keys['KeyS'] || keys['ArrowDown'] ? 1 : 0);
+    const turn = (keys['KeyA'] || keys['ArrowLeft'] ? 1 : 0) - (keys['KeyD'] || keys['ArrowRight'] ? 1 : 0);
+    const sprint = keys['ShiftLeft'] || keys['ShiftRight'];
+    const brake = keys['Space'];
+
+    if (mode === 'walk') {
+      yawRef.current += turn * 1.9 * dt;
+      const moveSpeed = (sprint ? 11.0 : 5.8) * forward;
+      const dirX = -Math.sin(yawRef.current);
+      const dirZ = -Math.cos(yawRef.current);
+
+      posRef.current.x = THREE.MathUtils.clamp(posRef.current.x + dirX * moveSpeed * dt, -750, 750);
+      posRef.current.z = THREE.MathUtils.clamp(posRef.current.z + dirZ * moveSpeed * dt, -950, 950);
+      const groundY = sampleTerrain(posRef.current.x, posRef.current.z);
+      posRef.current.y = groundY;
+
+      camera.position.set(posRef.current.x, groundY + 1.75, posRef.current.z);
+      const lookX = posRef.current.x + dirX * 15 * Math.cos(pitchRef.current);
+      const lookY = groundY + 1.75 + 15 * Math.sin(pitchRef.current);
+      const lookZ = posRef.current.z + dirZ * 15 * Math.cos(pitchRef.current);
+      camera.lookAt(lookX, lookY, lookZ);
+    } else if (mode === 'drive') {
+      const accel = 16.0;
+      const maxSpeed = sprint ? 24.0 : 17.5;
+      if (brake) {
+        speedRef.current *= Math.max(0, 1 - 6.0 * dt);
+      } else if (forward !== 0) {
+        speedRef.current = THREE.MathUtils.clamp(
+          speedRef.current + forward * accel * dt,
+          -7.0,
+          maxSpeed
+        );
+      } else {
+        speedRef.current *= Math.max(0, 1 - 2.2 * dt);
+      }
+
+      if (Math.abs(speedRef.current) > 0.25) {
+        const steerFactor = Math.sign(speedRef.current) * Math.min(1, Math.abs(speedRef.current) / 4.5);
+        yawRef.current += turn * 1.85 * steerFactor * dt;
+      }
+
+      const dirX = -Math.sin(yawRef.current);
+      const dirZ = -Math.cos(yawRef.current);
+
+      posRef.current.x = THREE.MathUtils.clamp(posRef.current.x + dirX * speedRef.current * dt, -750, 750);
+      posRef.current.z = THREE.MathUtils.clamp(posRef.current.z + dirZ * speedRef.current * dt, -950, 950);
+      const groundY = sampleTerrain(posRef.current.x, posRef.current.z);
+      posRef.current.y = groundY;
+
+      if (carRef.current) {
+        carRef.current.position.set(posRef.current.x, groundY + 0.35, posRef.current.z);
+        carRef.current.rotation.set(0, yawRef.current, 0);
+      }
+
+      // Smooth chase camera behind car
+      const chaseDist = 11.5;
+      const chaseHeight = 4.6;
+      const desiredCam = new THREE.Vector3(
+        posRef.current.x - dirX * chaseDist,
+        groundY + chaseHeight,
+        posRef.current.z - dirZ * chaseDist
+      );
+      camera.position.lerp(desiredCam, 1 - Math.exp(-8 * dt));
+      camera.lookAt(
+        posRef.current.x + dirX * 10,
+        groundY + 1.6 + pitchRef.current * 4,
+        posRef.current.z + dirZ * 10
+      );
+
+      onSpeedChange?.(Math.round(Math.abs(speedRef.current) * 3.6));
+    }
+  });
+
+  if (!carVisible) return null;
+
+  return (
+    <group ref={carRef} name="virtual-campus-car">
+      {/* Car body */}
+      <mesh position={[0, 0.45, 0]} castShadow>
+        <boxGeometry args={[1.85, 0.72, 4.1]} />
+        <meshStandardMaterial color="#e11d48" roughness={0.35} metalness={0.4} />
+      </mesh>
+      {/* Cabin */}
+      <mesh position={[0, 1.0, 0.15]} castShadow>
+        <boxGeometry args={[1.55, 0.56, 2.0]} />
+        <meshStandardMaterial color="#1e293b" roughness={0.2} metalness={0.5} />
+      </mesh>
+      {/* Headlights */}
+      <mesh position={[-0.62, 0.48, -2.06]}>
+        <boxGeometry args={[0.35, 0.18, 0.05]} />
+        <meshBasicMaterial color={nightMode ? '#fef08a' : '#f8fafc'} />
+      </mesh>
+      <mesh position={[0.62, 0.48, -2.06]}>
+        <boxGeometry args={[0.35, 0.18, 0.05]} />
+        <meshBasicMaterial color={nightMode ? '#fef08a' : '#f8fafc'} />
+      </mesh>
+      {/* 4 Wheels */}
+      {[
+        [-0.92, 0.2, -1.25],
+        [0.92, 0.2, -1.25],
+        [-0.92, 0.2, 1.25],
+        [0.92, 0.2, 1.25],
+      ].map(([wx, wy, wz], idx) => (
+        <mesh key={idx} position={[wx, wy, wz]} rotation={[0, 0, Math.PI / 2]} castShadow>
+          <cylinderGeometry args={[0.36, 0.36, 0.26, 14]} />
+          <meshStandardMaterial color="#0f172a" roughness={0.85} />
+        </mesh>
+      ))}
+    </group>
+  );
+}

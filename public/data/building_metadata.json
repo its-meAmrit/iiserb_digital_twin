@@ -1,0 +1,118 @@
+{
+  "project": "IISERB Digital Twin",
+  "phase": "Phase 2 - GIS Model",
+  "generated_at": "2026-12-22T05:35:39.513099+00:00",
+  "target_date": "2026-12-22",
+  "coordinate_system": {
+    "geographic_crs": "EPSG:4326 (WGS84, [lon, lat] GeoJSON order)",
+    "projected_crs": "EPSG:32643 (WGS 84 / UTM zone 43N, meters)",
+    "local_origin_wgs84": {
+      "lon": 77.27447,
+      "lat": 23.28814
+    },
+    "local_origin_epsg32643": [
+      732635.761,
+      2577243.554
+    ]
+  },
+  "attribution": {
+    "OpenStreetMap": "© OpenStreetMap contributors (ODbL 1.0) — https://www.openstreetmap.org/copyright",
+    "Copernicus_DEM": "Copernicus DEM GLO-90 via Open-Meteo Elevation API (CC BY 4.0)",
+    "Overture_Maps": "Not ingested in offline pipeline (connector slot reserved)",
+    "Google_Open_Buildings": "Not ingested in offline pipeline (connector slot reserved)"
+  },
+  "summary": {
+    "campus_boundary_area_ha": 80.8,
+    "campus_boundary_area_acres": 199.66,
+    "total_building_footprints": 167,
+    "verified_buildings": 46,
+    "needs_review_buildings": 11,
+    "unresolved_buildings": 110,
+    "unnamed_footprints": 110,
+    "overlap_conflicts": 0,
+    "roads_count": 132,
+    "walkways_count": 8,
+    "grounds_count": 18,
+    "unmapped_phase1_buildings": 11
+  },
+  "overlap_pairs": [],
+  "unmapped_phase1_buildings": [
+    {
+      "unique_id": "A-18",
+      "official_name": "Air Monitoring Station",
+      "category": "academic",
+      "status": "uncertain",
+      "missing_information": "Not mapped in OpenStreetMap; requires current 2026 location verification and confirmation of whether structure exists."
+    },
+    {
+      "unique_id": "D-04",
+      "official_name": "Health Centre",
+      "category": "amenity",
+      "status": "existing",
+      "missing_information": "Verify exact OSM footprint of new Health Centre building (missing from earlier campus_buildings.json; possibly way/997714556 or way/997714559)."
+    },
+    {
+      "unique_id": "E-03",
+      "official_name": "Sewage Treatment Plant (300 KLD STP)",
+      "category": "service",
+      "status": "existing",
+      "missing_information": "Exact coordinates/footprint not yet mapped in OSM; requires Phase 2 GIS verification."
+    },
+    {
+      "unique_id": "E-05",
+      "official_name": "Under Ground Water Tank - 2",
+      "category": "service",
+      "status": "uncertain",
+      "missing_information": "Not mapped in OSM; unverified whether constructed as of Dec 2026."
+    },
+    {
+      "unique_id": "F-01",
+      "official_name": "Director's Residence",
+      "category": "residential",
+      "status": "existing",
+      "missing_information": "Floor count and exterior architecture details."
+    },
+    {
+      "unique_id": "F-02",
+      "official_name": "Duplex Houses (D-1 to D-5)",
+      "category": "residential",
+      "status": "existing",
+      "missing_information": "Roof type (pitched vs flat) and facade photos."
+    },
+    {
+      "unique_id": "F-03",
+      "official_name": "Duplex Houses (D-6 to D-10)",
+      "category": "residential",
+      "status": "existing",
+      "missing_information": "Roof type and facade photos."
+    },
+    {
+      "unique_id": "F-04",
+      "official_name": "Duplex Houses (D-11 to D-12 + 3 New Duplexes)",
+      "category": "residential",
+      "status": "existing",
+      "missing_information": "Locate footprints of the 3 additional duplex houses in Phase 2 GIS."
+    },
+    {
+      "unique_id": "F-08",
+      "official_name": "Single Bed-Residential Accommodation",
+      "category": "residential",
+      "status": "existing",
+      "missing_information": "Exact floor count and exterior photos."
+    },
+    {
+      "unique_id": "UNK-997714556",
+      "official_name": "Unidentified Campus Structure (OSM way/997714556)",
+      "category": "uncertain",
+      "status": "uncertain",
+      "missing_information": "Identity unknown (possibly Health Centre D-04 or utility block); requires Phase 2/4 cross-check."
+    },
+    {
+      "unique_id": "UNK-997714559",
+      "official_name": "Unidentified Campus Structure (OSM way/997714559)",
+      "category": "uncertain",
+      "status": "uncertain",
+      "missing_information": "Identity unknown; requires Phase 2/4 cross-check."
+    }
+  ]
+}
