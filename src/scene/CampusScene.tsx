@@ -79,8 +79,8 @@ export function CampusScene({
       onPointerMissed={() => onSelectBuilding(null)}
       className="h-full w-full"
     >
-      <color attach="background" args={[isEvening ? '#1e293b' : '#e6e8e3']} />
-      <fog attach="fog" args={[isEvening ? '#1e293b' : '#e6e8e3', 950, 2600]} />
+      <color attach="background" args={[isEvening ? '#101216' : '#e6e8e3']} />
+      <fog attach="fog" args={[isEvening ? '#101216' : '#e6e8e3', 950, 2600]} />
 
       {/* Architectural daylighting or evening dusk lighting */}
       <ambientLight intensity={isEvening ? 0.25 : 0.42} color={isEvening ? '#94a3b8' : '#f5f3ef'} />

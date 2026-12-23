@@ -198,7 +198,7 @@ export function App() {
   }, [buildings, routeStartId, routeEndId, walkGraphIndex, issueCameraCommand]);
 
   return (
-    <main className={`relative h-screen w-screen overflow-hidden ${lightingMode === 'evening' ? 'night-ui bg-[#0f172a]' : 'bg-[#e6e8e3]'}`}>
+    <main className={`relative h-screen w-screen overflow-hidden ${lightingMode === 'evening' ? 'night-ui bg-[#101216]' : 'bg-[#e6e8e3]'}`}>
       {/* Top Bar (with integrated camera & view controls) */}
       <TopBar
         onOpenSearchMenu={() => setSidebarOpen(true)}
