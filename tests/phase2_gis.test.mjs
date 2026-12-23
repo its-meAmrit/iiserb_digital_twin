@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -47,4 +48,21 @@ test('buildings.geojson has unique IDs, valid lon/lat ordering, and metric EPSG:
     assert.ok(e > 700000 && e < 750000, `Unexpected UTM 43N easting: ${e}`);
     assert.ok(n > 2500000 && n < 2600000, `Unexpected UTM 43N northing: ${n}`);
   }
+});
+
+test('no outside-campus buildings exist in buildings.geojson or campus_buildings.json', () => {
+  const py = `
+import json
+from shapely.geometry import shape, Point
+bnd = shape(json.load(open('public/data/campus_boundary.geojson', encoding='utf-8'))['features'][0]['geometry']).buffer(0)
+gj = json.load(open('public/data/buildings.geojson', encoding='utf-8'))['features']
+outside_gj = [f['id'] for f in gj if not bnd.intersects(shape(f['geometry']).buffer(0))]
+cb = json.load(open('public/data/campus_buildings.json', encoding='utf-8'))['buildings']
+outside_cb = [b['id'] for b in cb if not bnd.covers(Point(b['centroidWGS84'][0], b['centroidWGS84'][1]))]
+print(json.dumps({'outside_gj': outside_gj, 'outside_cb': outside_cb}))
+`;
+  const out = execFileSync('python', ['-c', py], { cwd: ROOT, encoding: 'utf8' });
+  const res = JSON.parse(out);
+  assert.deepEqual(res.outside_gj, [], `External buildings found in buildings.geojson: ${res.outside_gj}`);
+  assert.deepEqual(res.outside_cb, [], `External buildings found in campus_buildings.json: ${res.outside_cb}`);
 });

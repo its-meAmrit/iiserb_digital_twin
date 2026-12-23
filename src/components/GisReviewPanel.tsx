@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -10,10 +10,19 @@ import {
   RotateCcw,
   Save,
   Search,
+  Upload,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
 import { wgs84ToLocal } from '../utils/coordinates';
+import {
+  applyGisEditsToGeoJson,
+  clearStoredGisEdits,
+  loadStoredGisEdits,
+  mergeReviewedGeoJson,
+  saveStoredGisEdits,
+  validateGeoJsonImport,
+} from '../utils/gisSync';
 
 type VerificationFilter = 'all' | 'verified' | 'needs_review' | 'unresolved' | 'conflicts' | 'under_construction';
 
@@ -44,8 +53,6 @@ interface MetadataSummary {
   }>;
   attribution: Record<string, string>;
 }
-
-const STORAGE_KEY = 'iiserb_gis_edits_v1';
 
 function ringToSvgPath(ring: number[][]): string {
   if (!ring || ring.length === 0) return '';
@@ -128,6 +135,8 @@ export function GisReviewPanel() {
   // Edit form state
   const [editDraft, setEditDraft] = useState<Record<string, any> | null>(null);
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
+  const [overwriteVerifiedOnImport, setOverwriteVerifiedOnImport] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // New building form state
   const [newStruct, setNewStruct] = useState({
@@ -170,29 +179,11 @@ export function GisReviewPanel() {
         ]);
         if (cancelled) return;
 
-        // Apply any saved local edits
-        let loadedBuildings: GeoJsonFeature[] = bldJson.features ?? [];
-        const savedRaw = localStorage.getItem(STORAGE_KEY);
-        if (savedRaw) {
-          try {
-            const saved = JSON.parse(savedRaw) as {
-              edits?: Record<string, Record<string, any>>;
-              added?: GeoJsonFeature[];
-            };
-            if (saved.edits) {
-              loadedBuildings = loadedBuildings.map((f) =>
-                saved.edits?.[f.id]
-                  ? { ...f, properties: { ...f.properties, ...saved.edits[f.id] } }
-                  : f
-              );
-            }
-            if (saved.added && Array.isArray(saved.added)) {
-              loadedBuildings = [...loadedBuildings, ...saved.added];
-            }
-          } catch {
-            // ignore corrupt localStorage
-          }
-        }
+        // Apply any saved local edits via canonical gisSync helper
+        const loadedBuildings = applyGisEditsToGeoJson(
+          (bldJson.features ?? []) as GeoJsonFeature[],
+          loadStoredGisEdits()
+        );
 
         setBoundary(bJson);
         setBuildings(loadedBuildings);
@@ -272,13 +263,11 @@ export function GisReviewPanel() {
       prev.map((f) => (f.id === selectedFeature.id ? { ...f, properties: { ...f.properties, ...patch } } : f))
     );
 
-    const savedRaw = localStorage.getItem(STORAGE_KEY);
-    const saved = savedRaw ? JSON.parse(savedRaw) : { edits: {}, added: [] };
-    saved.edits = saved.edits || {};
+    const saved = loadStoredGisEdits();
     saved.edits[selectedFeature.id] = { ...(saved.edits[selectedFeature.id] || {}), ...patch };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-    setSaveNotice('Saved to local review session');
-    setTimeout(() => setSaveNotice(null), 2500);
+    saveStoredGisEdits(saved);
+    setSaveNotice('Saved & synced to 3D Campus');
+    setTimeout(() => setSaveNotice(null), 2800);
   }, [selectedFeature, editDraft]);
 
   const handleAddStructure = useCallback(
@@ -330,11 +319,12 @@ export function GisReviewPanel() {
       };
 
       setBuildings((prev) => [...prev, feat]);
-      const savedRaw = localStorage.getItem(STORAGE_KEY);
-      const saved = savedRaw ? JSON.parse(savedRaw) : { edits: {}, added: [] };
-      saved.added = [...(saved.added || []), feat];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      const saved = loadStoredGisEdits();
+      saved.added = [...saved.added, feat];
+      saveStoredGisEdits(saved);
 
+      setSaveNotice('Added structure & synced to 3D Campus');
+      setTimeout(() => setSaveNotice(null), 2800);
       setSelectedId(id);
       setShowAddForm(false);
     },
@@ -357,8 +347,56 @@ export function GisReviewPanel() {
     URL.revokeObjectURL(url);
   }, [buildings]);
 
+  const handleImportGeoJson = useCallback(
+    async (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const raw = JSON.parse(text);
+        const validation = validateGeoJsonImport(raw);
+        if (validation.errors.length > 0 && validation.validFeatures.length === 0) {
+          setSaveNotice(`Import rejected: ${validation.errors[0]}`);
+          setTimeout(() => setSaveNotice(null), 4500);
+          return;
+        }
+        const mergeRes = mergeReviewedGeoJson(
+          buildings,
+          validation.validFeatures,
+          overwriteVerifiedOnImport
+        );
+        setBuildings(mergeRes.merged as GeoJsonFeature[]);
+
+        // Persist diff into localStorage and notify 3D scene
+        const saved = loadStoredGisEdits();
+        const existingIds = new Set(buildings.map((b) => b.id));
+        const byId = new Map(mergeRes.merged.map((m) => [m.id, m]));
+        for (const id of mergeRes.changedIds) {
+          const m = byId.get(id);
+          if (!m) continue;
+          if (!existingIds.has(id)) {
+            saved.added.push(m);
+          } else {
+            saved.edits[id] = { ...(saved.edits[id] || {}), ...m.properties, edited_manually: true };
+          }
+        }
+        saveStoredGisEdits(saved);
+
+        setSaveNotice(
+          `Imported: +${mergeRes.addedCount} added, ${mergeRes.updatedCount} updated, ${mergeRes.skippedVerifiedCount} verified kept`
+        );
+        setTimeout(() => setSaveNotice(null), 4500);
+      } catch (err) {
+        setSaveNotice(err instanceof Error ? `Import error: ${err.message}` : 'Invalid GeoJSON file');
+        setTimeout(() => setSaveNotice(null), 4000);
+      }
+    },
+    [buildings, overwriteVerifiedOnImport]
+  );
+
   const handleResetEdits = useCallback(() => {
-    localStorage.removeItem(STORAGE_KEY);
+    clearStoredGisEdits();
     window.location.reload();
   }, []);
 
@@ -408,6 +446,21 @@ export function GisReviewPanel() {
               >
                 <Plus className="h-3 w-3" /> Add
               </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".geojson,.json,application/geo+json,application/json"
+                onChange={handleImportGeoJson}
+                className="hidden"
+              />
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                title="Import & merge reviewed GeoJSON (preserves verified buildings by default)"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+              >
+                <Upload className="h-3 w-3" /> Import
+              </button>
               <button
                 type="button"
                 onClick={handleExportGeoJson}
@@ -426,6 +479,22 @@ export function GisReviewPanel() {
               </button>
             </div>
           </div>
+
+          <label className="flex items-center gap-1.5 text-[10px] text-slate-500 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={overwriteVerifiedOnImport}
+              onChange={(e) => setOverwriteVerifiedOnImport(e.target.checked)}
+              className="h-3 w-3 rounded border-slate-300"
+            />
+            <span>Allow GeoJSON import to overwrite already-verified records</span>
+          </label>
+
+          {saveNotice && (
+            <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-[11px] font-medium text-emerald-800">
+              {saveNotice}
+            </div>
+          )}
 
           <div className="relative">
             <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />

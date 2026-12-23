@@ -10,10 +10,12 @@ test('Phase 5 landmark evidence sheets, source blends, and validation doc exist'
     'docs/ARCHITECTURE_VALIDATION.md',
     'research/architecture/PRIORITY_QUEUE.md',
     'research/architecture/A-01_Infinity_evidence.md',
+    'research/architecture/A-02_Elements_evidence.md',
     'research/architecture/A-08_Lumen_evidence.md',
     'research/architecture/A-09_Plasma_evidence.md',
     'research/architecture/A-10_Ensemble_evidence.md',
     'research/architecture/D-06_VisitorsHostel_evidence.md',
+    'research/architecture/B-01_to_B-08_Hostels_evidence.md',
     'public/models/landmarks/landmark_manifest.json',
   ];
   for (const f of required) {
@@ -21,12 +23,12 @@ test('Phase 5 landmark evidence sheets, source blends, and validation doc exist'
   }
 });
 
-test('landmark_manifest.json has 5 scale-verified LOD2 landmarks with .blend, .glb, and 4 renders each', () => {
+test('landmark_manifest.json has 14 scale-verified LOD2 landmarks with .blend, .glb, and 4 renders each', () => {
   const manifest = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'public', 'models', 'landmarks', 'landmark_manifest.json'), 'utf8')
   );
-  assert.equal(manifest.count, 5);
-  assert.equal(manifest.landmarks.length, 5);
+  assert.equal(manifest.count, 14);
+  assert.equal(manifest.landmarks.length, 14);
   for (const lm of manifest.landmarks) {
     assert.equal(lm.lod, 'LOD2');
     assert.ok(lm.validation?.scale_verified, `Scale verification failed for ${lm.id}`);

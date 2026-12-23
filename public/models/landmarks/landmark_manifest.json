@@ -1,10 +1,332 @@
 {
   "project": "IISERB Digital Twin",
   "phase": "Phase 5 - High-Fidelity LOD2 Landmarks",
-  "generatedAt": "2026-12-22T06:13:43.312291+00:00",
+  "generatedAt": "2026-12-23T06:04:06.936651+00:00",
   "blenderVersion": "4.0.2",
-  "count": 5,
+  "count": 14,
   "landmarks": [
+    {
+      "id": "B-04_relation_6168358",
+      "officialCode": "B-04",
+      "name": "Brain Space",
+      "lod": "LOD2",
+      "sourceBlend": "models/source_blend/B-04_relation_6168358_lod2.blend",
+      "modelUrl": "/models/landmarks/B-04_relation_6168358_lod2.glb",
+      "polygons": 1158,
+      "vertices": 1576,
+      "file_bytes": 134112,
+      "validation": {
+        "file_bytes": 134112,
+        "glb_bounds_yup": {
+          "min": [
+            -30.10300064086914,
+            0.0,
+            -29.17099952697754
+          ],
+          "max": [
+            29.88800048828125,
+            14.75,
+            30.552051544189453
+          ]
+        },
+        "expected_dims_m": [
+          59.991,
+          13.2,
+          59.715
+        ],
+        "exported_dims_m": [
+          59.991,
+          14.75,
+          59.723
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.008,
+        "height_diff_m": 1.55,
+        "scale_verified": true
+      },
+      "renders": [
+        "research/architecture/renders/B-04_front.png",
+        "research/architecture/renders/B-04_rear.png",
+        "research/architecture/renders/B-04_side.png",
+        "research/architecture/renders/B-04_iso.png"
+      ]
+    },
+    {
+      "id": "B-05_relation_6168359",
+      "officialCode": "B-05",
+      "name": "Crane",
+      "lod": "LOD2",
+      "sourceBlend": "models/source_blend/B-05_relation_6168359_lod2.blend",
+      "modelUrl": "/models/landmarks/B-05_relation_6168359_lod2.glb",
+      "polygons": 1406,
+      "vertices": 1912,
+      "file_bytes": 161392,
+      "validation": {
+        "file_bytes": 161392,
+        "glb_bounds_yup": {
+          "min": [
+            -33.22200012207031,
+            0.0,
+            -31.650999069213867
+          ],
+          "max": [
+            28.9689998626709,
+            13.949999809265137,
+            29.30500030517578
+          ]
+        },
+        "expected_dims_m": [
+          62.191,
+          13.2,
+          60.956
+        ],
+        "exported_dims_m": [
+          62.191,
+          13.95,
+          60.956
+        ],
+        "width_diff_m": 0.0,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.75,
+        "scale_verified": true
+      },
+      "renders": [
+        "research/architecture/renders/B-05_front.png",
+        "research/architecture/renders/B-05_rear.png",
+        "research/architecture/renders/B-05_side.png",
+        "research/architecture/renders/B-05_iso.png"
+      ]
+    },
+    {
+      "id": "B-01_relation_6168362",
+      "officialCode": "B-01",
+      "name": "Hawk",
+      "lod": "LOD2",
+      "sourceBlend": "models/source_blend/B-01_relation_6168362_lod2.blend",
+      "modelUrl": "/models/landmarks/B-01_relation_6168362_lod2.glb",
+      "polygons": 1456,
+      "vertices": 1972,
+      "file_bytes": 166432,
+      "validation": {
+        "file_bytes": 166432,
+        "glb_bounds_yup": {
+          "min": [
+            -42.874107360839844,
+            0.0,
+            -37.70674133300781
+          ],
+          "max": [
+            41.21638870239258,
+            13.949999809265137,
+            38.644405364990234
+          ]
+        },
+        "expected_dims_m": [
+          83.51,
+          13.2,
+          76.14
+        ],
+        "exported_dims_m": [
+          84.09,
+          13.95,
+          76.351
+        ],
+        "width_diff_m": 0.58,
+        "depth_diff_m": 0.211,
+        "height_diff_m": 0.75,
+        "scale_verified": true
+      },
+      "renders": [
+        "research/architecture/renders/B-01_front.png",
+        "research/architecture/renders/B-01_rear.png",
+        "research/architecture/renders/B-01_side.png",
+        "research/architecture/renders/B-01_iso.png"
+      ]
+    },
+    {
+      "id": "B-02_relation_13384408",
+      "officialCode": "B-02",
+      "name": "Eagle",
+      "lod": "LOD2",
+      "sourceBlend": "models/source_blend/B-02_relation_13384408_lod2.blend",
+      "modelUrl": "/models/landmarks/B-02_relation_13384408_lod2.glb",
+      "polygons": 1510,
+      "vertices": 2056,
+      "file_bytes": 173112,
+      "validation": {
+        "file_bytes": 173112,
+        "glb_bounds_yup": {
+          "min": [
+            -31.339000701904297,
+            0.0,
+            -31.170000076293945
+          ],
+          "max": [
+            29.73663902282715,
+            13.949999809265137,
+            31.23699951171875
+          ]
+        },
+        "expected_dims_m": [
+          61.065,
+          13.2,
+          62.407
+        ],
+        "exported_dims_m": [
+          61.076,
+          13.95,
+          62.407
+        ],
+        "width_diff_m": 0.011,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.75,
+        "scale_verified": true
+      },
+      "renders": [
+        "research/architecture/renders/B-02_front.png",
+        "research/architecture/renders/B-02_rear.png",
+        "research/architecture/renders/B-02_side.png",
+        "research/architecture/renders/B-02_iso.png"
+      ]
+    },
+    {
+      "id": "B-03_relation_13384409",
+      "officialCode": "B-03",
+      "name": "Silver Bill",
+      "lod": "LOD2",
+      "sourceBlend": "models/source_blend/B-03_relation_13384409_lod2.blend",
+      "modelUrl": "/models/landmarks/B-03_relation_13384409_lod2.glb",
+      "polygons": 1414,
+      "vertices": 1928,
+      "file_bytes": 162728,
+      "validation": {
+        "file_bytes": 162728,
+        "glb_bounds_yup": {
+          "min": [
+            -31.768999099731445,
+            0.0,
+            -30.69300079345703
+          ],
+          "max": [
+            29.306678771972656,
+            13.949999809265137,
+            31.71299934387207
+          ]
+        },
+        "expected_dims_m": [
+          61.065,
+          13.2,
+          62.406
+        ],
+        "exported_dims_m": [
+          61.076,
+          13.95,
+          62.406
+        ],
+        "width_diff_m": 0.011,
+        "depth_diff_m": 0.0,
+        "height_diff_m": 0.75,
+        "scale_verified": true
+      },
+      "renders": [
+        "research/architecture/renders/B-03_front.png",
+        "research/architecture/renders/B-03_rear.png",
+        "research/architecture/renders/B-03_side.png",
+        "research/architecture/renders/B-03_iso.png"
+      ]
+    },
+    {
+      "id": "B-06_relation_13384410",
+      "officialCode": "B-06",
+      "name": "Swan",
+      "lod": "LOD2",
+      "sourceBlend": "models/source_blend/B-06_relation_13384410_lod2.blend",
+      "modelUrl": "/models/landmarks/B-06_relation_13384410_lod2.glb",
+      "polygons": 1406,
+      "vertices": 1912,
+      "file_bytes": 161404,
+      "validation": {
+        "file_bytes": 161404,
+        "glb_bounds_yup": {
+          "min": [
+            -27.273588180541992,
+            0.0,
+            -25.945680618286133
+          ],
+          "max": [
+            25.03301429748535,
+            13.949999809265137,
+            32.71135330200195
+          ]
+        },
+        "expected_dims_m": [
+          51.735,
+          13.2,
+          58.176
+        ],
+        "exported_dims_m": [
+          52.307,
+          13.95,
+          58.657
+        ],
+        "width_diff_m": 0.572,
+        "depth_diff_m": 0.481,
+        "height_diff_m": 0.75,
+        "scale_verified": true
+      },
+      "renders": [
+        "research/architecture/renders/B-06_front.png",
+        "research/architecture/renders/B-06_rear.png",
+        "research/architecture/renders/B-06_side.png",
+        "research/architecture/renders/B-06_iso.png"
+      ]
+    },
+    {
+      "id": "B-07_relation_13384411",
+      "officialCode": "B-07",
+      "name": "Sunbird",
+      "lod": "LOD2",
+      "sourceBlend": "models/source_blend/B-07_relation_13384411_lod2.blend",
+      "modelUrl": "/models/landmarks/B-07_relation_13384411_lod2.glb",
+      "polygons": 1358,
+      "vertices": 1848,
+      "file_bytes": 156216,
+      "validation": {
+        "file_bytes": 156216,
+        "glb_bounds_yup": {
+          "min": [
+            -26.8525390625,
+            0.0,
+            -26.23850440979004
+          ],
+          "max": [
+            25.61199951171875,
+            13.949999809265137,
+            32.79128646850586
+          ]
+        },
+        "expected_dims_m": [
+          52.175,
+          13.2,
+          58.542
+        ],
+        "exported_dims_m": [
+          52.465,
+          13.95,
+          59.03
+        ],
+        "width_diff_m": 0.29,
+        "depth_diff_m": 0.488,
+        "height_diff_m": 0.75,
+        "scale_verified": true
+      },
+      "renders": [
+        "research/architecture/renders/B-07_front.png",
+        "research/architecture/renders/B-07_rear.png",
+        "research/architecture/renders/B-07_side.png",
+        "research/architecture/renders/B-07_iso.png"
+      ]
+    },
     {
       "id": "A-01_way_997689582",
       "officialCode": "A-01",
@@ -12,21 +334,21 @@
       "lod": "LOD2",
       "sourceBlend": "models/source_blend/A-01_way_997689582_lod2.blend",
       "modelUrl": "/models/landmarks/A-01_way_997689582_lod2.glb",
-      "polygons": 666,
-      "vertices": 904,
-      "file_bytes": 79248,
+      "polygons": 672,
+      "vertices": 912,
+      "file_bytes": 79880,
       "validation": {
-        "file_bytes": 79248,
+        "file_bytes": 79880,
         "glb_bounds_yup": {
           "min": [
-            -24.083965301513672,
+            -24.093875885009766,
             0.0,
-            -14.910669326782227
+            -14.92056941986084
           ],
           "max": [
-            25.822731018066406,
+            25.832630157470703,
             16.149999618530273,
-            14.66100788116455
+            14.670917510986328
           ]
         },
         "expected_dims_m": [
@@ -35,12 +357,12 @@
           29.426
         ],
         "exported_dims_m": [
-          49.907,
+          49.927,
           16.15,
-          29.572
+          29.591
         ],
-        "width_diff_m": 0.187,
-        "depth_diff_m": 0.146,
+        "width_diff_m": 0.207,
+        "depth_diff_m": 0.165,
         "height_diff_m": 0.95,
         "scale_verified": true
       },
@@ -52,27 +374,73 @@
       ]
     },
     {
+      "id": "A-02_way_997689584",
+      "officialCode": "A-02",
+      "name": "Academic Building 02",
+      "lod": "LOD2",
+      "sourceBlend": "models/source_blend/A-02_way_997689584_lod2.blend",
+      "modelUrl": "/models/landmarks/A-02_way_997689584_lod2.glb",
+      "polygons": 1622,
+      "vertices": 2192,
+      "file_bytes": 183864,
+      "validation": {
+        "file_bytes": 183864,
+        "glb_bounds_yup": {
+          "min": [
+            -38.846214294433594,
+            0.0,
+            -44.3278694152832
+          ],
+          "max": [
+            31.131397247314453,
+            16.649999618530273,
+            53.043701171875
+          ]
+        },
+        "expected_dims_m": [
+          69.484,
+          15.6,
+          96.938
+        ],
+        "exported_dims_m": [
+          69.978,
+          16.65,
+          97.372
+        ],
+        "width_diff_m": 0.494,
+        "depth_diff_m": 0.434,
+        "height_diff_m": 1.05,
+        "scale_verified": true
+      },
+      "renders": [
+        "research/architecture/renders/A-02_front.png",
+        "research/architecture/renders/A-02_rear.png",
+        "research/architecture/renders/A-02_side.png",
+        "research/architecture/renders/A-02_iso.png"
+      ]
+    },
+    {
       "id": "A-08_way_997689607",
       "officialCode": "A-08",
       "name": "Central Library",
       "lod": "LOD2",
       "sourceBlend": "models/source_blend/A-08_way_997689607_lod2.blend",
       "modelUrl": "/models/landmarks/A-08_way_997689607_lod2.glb",
-      "polygons": 1014,
-      "vertices": 1380,
-      "file_bytes": 117288,
+      "polygons": 1056,
+      "vertices": 1436,
+      "file_bytes": 121812,
       "validation": {
-        "file_bytes": 117288,
+        "file_bytes": 121812,
         "glb_bounds_yup": {
           "min": [
-            -26.895103454589844,
+            -26.905006408691406,
             0.0,
-            -44.64104080200195
+            -44.651023864746094
           ],
           "max": [
             19.736000061035156,
             14.475000381469727,
-            47.80463790893555
+            47.81454086303711
           ]
         },
         "expected_dims_m": [
@@ -81,12 +449,12 @@
           92.264
         ],
         "exported_dims_m": [
-          46.631,
+          46.641,
           14.475,
-          92.446
+          92.466
         ],
-        "width_diff_m": 0.083,
-        "depth_diff_m": 0.182,
+        "width_diff_m": 0.093,
+        "depth_diff_m": 0.202,
         "height_diff_m": 0.975,
         "scale_verified": true
       },
@@ -104,21 +472,21 @@
       "lod": "LOD2",
       "sourceBlend": "models/source_blend/A-09_way_997689611_lod2.blend",
       "modelUrl": "/models/landmarks/A-09_way_997689611_lod2.glb",
-      "polygons": 1078,
-      "vertices": 1464,
-      "file_bytes": 124872,
+      "polygons": 1114,
+      "vertices": 1512,
+      "file_bytes": 128744,
       "validation": {
-        "file_bytes": 124872,
+        "file_bytes": 128744,
         "glb_bounds_yup": {
           "min": [
-            -29.466079711914062,
+            -29.475988388061523,
             0.0,
-            -38.55509948730469
+            -38.56501007080078
           ],
           "max": [
-            28.163372039794922,
+            28.173280715942383,
             13.199999809265137,
-            35.709529876708984
+            35.71944046020508
           ]
         },
         "expected_dims_m": [
@@ -127,12 +495,12 @@
           74.09
         ],
         "exported_dims_m": [
-          57.629,
+          57.649,
           13.2,
-          74.265
+          74.284
         ],
-        "width_diff_m": 0.196,
-        "depth_diff_m": 0.175,
+        "width_diff_m": 0.216,
+        "depth_diff_m": 0.194,
         "height_diff_m": 0.8,
         "scale_verified": true
       },
@@ -150,21 +518,21 @@
       "lod": "LOD2",
       "sourceBlend": "models/source_blend/A-10_way_997689612_lod2.blend",
       "modelUrl": "/models/landmarks/A-10_way_997689612_lod2.glb",
-      "polygons": 1422,
-      "vertices": 1940,
-      "file_bytes": 162788,
+      "polygons": 1470,
+      "vertices": 2004,
+      "file_bytes": 167924,
       "validation": {
-        "file_bytes": 162788,
+        "file_bytes": 167924,
         "glb_bounds_yup": {
           "min": [
-            -43.59901428222656,
+            -43.60892105102539,
             0.0,
-            -33.07969284057617
+            -33.0896110534668
           ],
           "max": [
             59.41999816894531,
-            15.300000190734863,
-            38.04899978637695
+            15.875,
+            38.17280960083008
           ]
         },
         "expected_dims_m": [
@@ -173,13 +541,13 @@
           71.056
         ],
         "exported_dims_m": [
-          103.019,
-          15.3,
-          71.129
+          103.029,
+          15.875,
+          71.262
         ],
-        "width_diff_m": 0.051,
-        "depth_diff_m": 0.073,
-        "height_diff_m": 0.8,
+        "width_diff_m": 0.061,
+        "depth_diff_m": 0.206,
+        "height_diff_m": 1.375,
         "scale_verified": true
       },
       "renders": [
@@ -196,21 +564,21 @@
       "lod": "LOD2",
       "sourceBlend": "models/source_blend/D-06_way_997714560_lod2.blend",
       "modelUrl": "/models/landmarks/D-06_way_997714560_lod2.glb",
-      "polygons": 910,
-      "vertices": 1272,
-      "file_bytes": 108796,
+      "polygons": 1030,
+      "vertices": 1432,
+      "file_bytes": 121736,
       "validation": {
-        "file_bytes": 108796,
+        "file_bytes": 121736,
         "glb_bounds_yup": {
           "min": [
-            -35.566001892089844,
+            -35.7317008972168,
             0.0,
-            -61.82899856567383
+            -61.86789321899414
           ],
           "max": [
-            40.715065002441406,
+            40.89069366455078,
             10.850000381469727,
-            63.72843933105469
+            63.91706085205078
           ]
         },
         "expected_dims_m": [
@@ -219,12 +587,12 @@
           125.445
         ],
         "exported_dims_m": [
-          76.281,
+          76.622,
           10.85,
-          125.557
+          125.785
         ],
-        "width_diff_m": 0.054,
-        "depth_diff_m": 0.112,
+        "width_diff_m": 0.395,
+        "depth_diff_m": 0.34,
         "height_diff_m": 0.35,
         "scale_verified": true
       },
@@ -233,6 +601,52 @@
         "research/architecture/renders/D-06_rear.png",
         "research/architecture/renders/D-06_side.png",
         "research/architecture/renders/D-06_iso.png"
+      ]
+    },
+    {
+      "id": "B-08_way_1170502563",
+      "officialCode": "B-08",
+      "name": "Sky Lark",
+      "lod": "LOD2",
+      "sourceBlend": "models/source_blend/B-08_way_1170502563_lod2.blend",
+      "modelUrl": "/models/landmarks/B-08_way_1170502563_lod2.glb",
+      "polygons": 922,
+      "vertices": 1240,
+      "file_bytes": 106604,
+      "validation": {
+        "file_bytes": 106604,
+        "glb_bounds_yup": {
+          "min": [
+            -57.633689880371094,
+            0.0,
+            -33.788665771484375
+          ],
+          "max": [
+            57.633689880371094,
+            20.549999237060547,
+            33.53306198120117
+          ]
+        },
+        "expected_dims_m": [
+          114.992,
+          19.8,
+          67.066
+        ],
+        "exported_dims_m": [
+          115.267,
+          20.55,
+          67.322
+        ],
+        "width_diff_m": 0.276,
+        "depth_diff_m": 0.256,
+        "height_diff_m": 0.75,
+        "scale_verified": true
+      },
+      "renders": [
+        "research/architecture/renders/B-08_front.png",
+        "research/architecture/renders/B-08_rear.png",
+        "research/architecture/renders/B-08_side.png",
+        "research/architecture/renders/B-08_iso.png"
       ]
     }
   ]

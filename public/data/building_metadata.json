@@ -16,7 +16,7 @@
     ]
   },
   "attribution": {
-    "OpenStreetMap": "© OpenStreetMap contributors (ODbL 1.0) — https://www.openstreetmap.org/copyright",
+    "OpenStreetMap": "\u00a9 OpenStreetMap contributors (ODbL 1.0) \u2014 https://www.openstreetmap.org/copyright",
     "Copernicus_DEM": "Copernicus DEM GLO-90 via Open-Meteo Elevation API (CC BY 4.0)",
     "Overture_Maps": "Not ingested in offline pipeline (connector slot reserved)",
     "Google_Open_Buildings": "Not ingested in offline pipeline (connector slot reserved)"
@@ -24,16 +24,21 @@
   "summary": {
     "campus_boundary_area_ha": 80.8,
     "campus_boundary_area_acres": 199.66,
-    "total_building_footprints": 167,
+    "total_building_footprints": 60,
     "verified_buildings": 46,
-    "needs_review_buildings": 11,
-    "unresolved_buildings": 110,
-    "unnamed_footprints": 110,
+    "needs_review_buildings": 12,
+    "unresolved_buildings": 2,
+    "unnamed_footprints": 2,
     "overlap_conflicts": 0,
-    "roads_count": 132,
+    "roads_count": 69,
     "walkways_count": 8,
     "grounds_count": 18,
-    "unmapped_phase1_buildings": 11
+    "unmapped_phase1_buildings": 11,
+    "outside_boundary_excluded": 108,
+    "boundary_crossing_review": 0,
+    "verified_count": 46,
+    "needs_review_count": 12,
+    "unresolved_count": 2
   },
   "overlap_pairs": [],
   "unmapped_phase1_buildings": [

@@ -1,4 +1,4 @@
-import { Car, Globe, Info, Search, SlidersHorizontal, X } from 'lucide-react';
+import { Car, Footprints, Globe, Info, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import type { ExploreMode } from '../controls/ExploreController';
 import { CreditsModal } from './CreditsModal';
@@ -73,6 +73,7 @@ export function TopBar({
                 {(
                   [
                     ['orbit', 'Orbit', Globe],
+                    ['walk', 'Walk', Footprints],
                     ['drive', 'Drive', Car],
                   ] as const
                 ).map(([m, lbl, Icon]) => (

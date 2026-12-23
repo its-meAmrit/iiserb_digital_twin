@@ -183,14 +183,15 @@ def main() -> None:
         lon_c, lat_c = float(cent_wgs.x), float(cent_wgs.y)
         east_m, north_m = wgs84_to_local(lon_c, lat_c)
         utm_e, utm_n = wgs84_to_utm43n(lon_c, lat_c)
-        inside_campus = bool(boundary_geom_wgs.intersects(geom_wgs))
-        if not inside_campus:
+        is_inside = bool(boundary_geom_wgs.covers(geom_wgs))
+        is_crossing = bool(not is_inside and boundary_geom_wgs.intersects(geom_wgs))
+        if not is_inside and not is_crossing:
             outside_boundary_count += 1
-
-        # Only include buildings inside or within 150m of campus boundary (skip distant Bhauri village houses)
-        dist_to_campus_m = 0.0 if inside_campus else float(boundary_local.distance(poly_loc))
-        if dist_to_campus_m > 150.0:
             continue
+
+        boundary_status = "inside" if is_inside else "crossing"
+        inside_campus = True
+        dist_to_campus_m = 0.0
 
         matched = osm_to_official.get(osm_key)
         official_id = matched["official_id"] if matched else None
@@ -251,6 +252,9 @@ def main() -> None:
             height_m = matched["heightMeters"]
             height_source = matched.get("heightSource") or "architectural_estimate"
 
+        if is_crossing:
+            verification_status = "needs_review"
+
         props = {
             "id": osm_key,
             "official_id": official_id,
@@ -260,6 +264,7 @@ def main() -> None:
             "category": category,
             "status": status,
             "verification_status": verification_status,
+            "boundary_status": boundary_status,
             "inside_campus_boundary": inside_campus,
             "distance_to_boundary_m": round(dist_to_campus_m, 2),
             "area_m2": round(float(poly_loc.area), 2),
@@ -350,7 +355,7 @@ def main() -> None:
         if len(coords) < 2:
             continue
         line_loc = LineString([wgs84_to_local(lon, lat) for lon, lat in coords])
-        if not boundary_local.intersects(line_loc) and boundary_local.distance(line_loc) > 150.0:
+        if not boundary_local.intersects(line_loc):
             continue
         feat = {
             "type": "Feature",

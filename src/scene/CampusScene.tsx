@@ -192,6 +192,9 @@ export function CampusScene({
       <ExploreController
         mode={exploreMode}
         sampleTerrain={sampleTerrain}
+        buildings={buildings}
+        roads={environment.roads}
+        campusBoundaryPoints={campusBoundaryPoints}
         nightMode={isEvening}
         onSpeedChange={onExploreSpeedChange}
       />

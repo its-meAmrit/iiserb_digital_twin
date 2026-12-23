@@ -9,6 +9,12 @@ import type {
   WalkGraphDataset,
 } from '../types/campus';
 import { createTerrainSampler, wgs84ToLocal } from '../utils/coordinates';
+import {
+  applyGisEditsToGeoJson,
+  GIS_EDITS_EVENT,
+  GIS_EDITS_STORAGE_KEY,
+  loadStoredGisEdits,
+} from '../utils/gisSync';
 import { buildWalkGraphIndex, type WalkGraphIndex } from '../utils/routing';
 
 export interface SourceManifest {
@@ -93,8 +99,22 @@ export function useCampusData(): UseCampusDataResult {
   const [walkGraph, setWalkGraph] = useState<WalkGraphDataset | null>(null);
   const [manifest, setManifest] = useState<SourceManifest | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
+  const [gisEditTick, setGisEditTick] = useState(0);
 
   const reload = useCallback(() => setReloadTick((n) => n + 1), []);
+
+  useEffect(() => {
+    const onGisUpdated = () => setGisEditTick((n) => n + 1);
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === GIS_EDITS_STORAGE_KEY) setGisEditTick((n) => n + 1);
+    };
+    window.addEventListener(GIS_EDITS_EVENT, onGisUpdated);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener(GIS_EDITS_EVENT, onGisUpdated);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -148,17 +168,17 @@ export function useCampusData(): UseCampusDataResult {
     const legacy = buildingsDataset?.buildings ?? [];
     if (!geojsonBuildings?.features?.length) return legacy;
 
-    const legacyByOsm = new Map<string, CampusBuildingData>();
-    for (const b of legacy) {
-      if (b.osmId) legacyByOsm.set(b.osmId, b);
-    }
+    const syncedGeoFeatures = applyGisEditsToGeoJson(
+      geojsonBuildings.features,
+      loadStoredGisEdits()
+    );
 
     const originElev = buildingsDataset?.campusOrigin?.elevationMeters ?? 531.0;
     const merged: CampusBuildingData[] = [];
 
-    // First include all legacy entries enriched with Phase 2 status/confidence
+    // Canonical GeoJSON lookup by feature id
     const geoById = new Map<string, GeoJsonFeature>();
-    for (const f of geojsonBuildings.features) {
+    for (const f of syncedGeoFeatures) {
       geoById.set(f.id, f);
     }
 
@@ -167,9 +187,34 @@ export function useCampusData(): UseCampusDataResult {
       const gf = b.osmId ? geoById.get(b.osmId) : undefined;
       const gp = gf?.properties;
       if (b.osmId) includedOsmIds.add(b.osmId);
+
+      const isManualEdit = Boolean(gp?.edited_manually);
+      const nextLevels =
+        isManualEdit && typeof gp?.floors === 'number' ? gp.floors : b.levels;
+      const nextHeightMeters =
+        isManualEdit && typeof gp?.height_m === 'number' && gp.height_m > 0
+          ? gp.height_m
+          : isManualEdit && typeof gp?.floors === 'number' && gp.floors > 0
+          ? gp.floors * 3.2
+          : b.heightMeters;
+      const heightChanged = Math.abs(nextHeightMeters - b.heightMeters) > 0.05;
+
       merged.push({
         ...b,
-        modelUrl: landmarkUrls[b.id] ?? b.modelUrl,
+        name: isManualEdit && gp?.name ? gp.name : b.name,
+        officialCode:
+          isManualEdit && gp?.official_id !== undefined
+            ? gp.official_id
+            : b.officialCode,
+        category:
+          isManualEdit && gp?.category ? mapCategory(gp.category) : b.category,
+        levels: nextLevels,
+        heightMeters: nextHeightMeters,
+        heightNote: heightChanged
+          ? `GIS edited height: ${nextHeightMeters.toFixed(1)} m`
+          : b.heightNote,
+        notes: isManualEdit && gp?.notes !== undefined ? gp.notes : b.notes,
+        modelUrl: heightChanged ? '' : (landmarkUrls[b.id] ?? b.modelUrl),
         aliases: gp?.aliases ?? null,
         sourceUrls: b.osmId ? [`https://www.openstreetmap.org/${b.osmId}`] : [],
         status: gp?.status ?? 'existing',
@@ -181,10 +226,11 @@ export function useCampusData(): UseCampusDataResult {
       });
     }
 
-    // Append remaining Phase 2 footprints (unresolved / adjacent / newly included)
-    for (const f of geojsonBuildings.features) {
+    // Append remaining Phase 2 + newly added GIS footprints (inside/crossing campus boundary only)
+    for (const f of syncedGeoFeatures) {
       if (includedOsmIds.has(f.id)) continue;
       const p = f.properties ?? {};
+      if (p.boundary_status === 'outside' || p.inside_campus_boundary === false) continue;
       const coords =
         f.geometry?.type === 'Polygon'
           ? (f.geometry.coordinates as number[][][])
@@ -262,7 +308,7 @@ export function useCampusData(): UseCampusDataResult {
     }
 
     return merged;
-  }, [buildingsDataset, geojsonBuildings, landmarkUrls, sampleTerrain]);
+  }, [buildingsDataset, geojsonBuildings, landmarkUrls, sampleTerrain, gisEditTick]);
 
   const campusBoundaryPoints = useMemo<[number, number, number][]>(() => {
     const feat = geojsonBoundary?.features?.[0];

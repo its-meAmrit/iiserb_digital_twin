@@ -226,7 +226,7 @@ export function App() {
         exploreMode={exploreMode}
         onChangeExploreMode={(m) => {
           setExploreMode(m);
-          if (m === 'drive' && typeof window !== 'undefined' && window.innerWidth < 768) {
+          if (m !== 'orbit' && typeof window !== 'undefined' && window.innerWidth < 768) {
             setSelectedBuilding(null);
             setSidebarOpen(false);
           }
@@ -377,15 +377,17 @@ export function App() {
         />
       )}
 
-      {/* Virtual Drive HUD + Mobile Touch Drive Pad */}
-      {exploreMode === 'drive' && (
+      {/* Virtual Drive / First-Person Walk HUD + Mobile Touch Pad */}
+      {exploreMode !== 'orbit' && (
         <>
           <div className="fixed bottom-3 left-2.5 z-30 flex items-center gap-2.5 rounded-2xl border border-slate-200/85 bg-white/90 px-3 py-2 text-xs text-slate-800 shadow-lg backdrop-blur-md sm:bottom-11 sm:left-4 sm:gap-3 sm:px-3.5">
             <span className="font-semibold text-amber-700">
-              Drive · {driveSpeedKmh} km/h
+              {exploreMode === 'walk' ? `Walk · ${driveSpeedKmh} km/h` : `Drive · ${driveSpeedKmh} km/h`}
             </span>
             <span className="hidden text-[11px] text-slate-500 sm:inline">
-              WASD / Arrows: Drive · Shift: Boost · Space: Brake · Drag: Look
+              {exploreMode === 'walk'
+                ? 'WASD / Arrows: Walk · Shift: Jog · Drag: Look'
+                : 'WASD / Arrows: Drive · Shift: Boost · Space: Brake · Drag: Look'}
             </span>
             <button
               type="button"
@@ -402,13 +404,13 @@ export function App() {
             </button>
           </div>
 
-          {/* Mobile Touch Controls for Virtual Drive */}
+          {/* Mobile Touch Controls for Virtual Drive & Walk */}
           <div className="fixed bottom-3 right-2.5 z-30 flex items-end gap-2 select-none md:hidden">
             <div className="grid grid-cols-3 gap-1 rounded-2xl border border-slate-200/85 bg-white/90 p-1.5 shadow-lg backdrop-blur-md">
               <div />
               <button
                 type="button"
-                aria-label="Drive forward"
+                aria-label="Move forward"
                 onPointerDown={() => { driveTouchState.forward = 1; }}
                 onPointerUp={() => { driveTouchState.forward = 0; }}
                 onPointerLeave={() => { driveTouchState.forward = 0; }}
@@ -420,7 +422,7 @@ export function App() {
               <div />
               <button
                 type="button"
-                aria-label="Steer left"
+                aria-label="Turn left"
                 onPointerDown={() => { driveTouchState.turn = 1; }}
                 onPointerUp={() => { driveTouchState.turn = 0; }}
                 onPointerLeave={() => { driveTouchState.turn = 0; }}
@@ -431,7 +433,7 @@ export function App() {
               </button>
               <button
                 type="button"
-                aria-label="Reverse"
+                aria-label="Move backward"
                 onPointerDown={() => { driveTouchState.forward = -1; }}
                 onPointerUp={() => { driveTouchState.forward = 0; }}
                 onPointerLeave={() => { driveTouchState.forward = 0; }}
@@ -442,7 +444,7 @@ export function App() {
               </button>
               <button
                 type="button"
-                aria-label="Steer right"
+                aria-label="Turn right"
                 onPointerDown={() => { driveTouchState.turn = -1; }}
                 onPointerUp={() => { driveTouchState.turn = 0; }}
                 onPointerLeave={() => { driveTouchState.turn = 0; }}
@@ -452,17 +454,19 @@ export function App() {
                 ▶
               </button>
             </div>
-            <button
-              type="button"
-              aria-label="Brake"
-              onPointerDown={() => { driveTouchState.brake = true; }}
-              onPointerUp={() => { driveTouchState.brake = false; }}
-              onPointerLeave={() => { driveTouchState.brake = false; }}
-              onPointerCancel={() => { driveTouchState.brake = false; }}
-              className="flex h-11 items-center justify-center rounded-xl border border-[#e3e6eb] bg-white/90 px-3 text-[11px] font-semibold text-[#d71a2b] shadow-lg backdrop-blur-md active:bg-[#d71a2b] active:text-white"
-            >
-              Brake
-            </button>
+            {exploreMode === 'drive' && (
+              <button
+                type="button"
+                aria-label="Brake"
+                onPointerDown={() => { driveTouchState.brake = true; }}
+                onPointerUp={() => { driveTouchState.brake = false; }}
+                onPointerLeave={() => { driveTouchState.brake = false; }}
+                onPointerCancel={() => { driveTouchState.brake = false; }}
+                className="flex h-11 items-center justify-center rounded-xl border border-[#e3e6eb] bg-white/90 px-3 text-[11px] font-semibold text-[#d71a2b] shadow-lg backdrop-blur-md active:bg-[#d71a2b] active:text-white"
+              >
+                Brake
+              </button>
+            )}
           </div>
         </>
       )}
