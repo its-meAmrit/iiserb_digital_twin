@@ -26,6 +26,87 @@ const PRIMARY_ROAD_TYPES = new Set([
   'service',
 ]);
 
+function sampleSmoothRoadPolyline(pts: number[][]): [number, number][] {
+  const clean: [number, number][] = [];
+  for (const p of pts) {
+    if (
+      clean.length === 0 ||
+      Math.hypot(p[0] - clean[clean.length - 1][0], p[1] - clean[clean.length - 1][1]) >= 0.35
+    ) {
+      clean.push([p[0], p[1]]);
+    }
+  }
+  if (clean.length < 2) return clean;
+  if (clean.length === 2) {
+    const [e1, n1] = clean[0];
+    const [e2, n2] = clean[1];
+    const len = Math.hypot(e2 - e1, n2 - n1);
+    const steps = Math.max(1, Math.ceil(len / 8));
+    const out: [number, number][] = [];
+    for (let s = 0; s <= steps; s++) {
+      const t = s / steps;
+      out.push([e1 + (e2 - e1) * t, n1 + (n2 - n1) * t]);
+    }
+    return out;
+  }
+
+  let totalLen = 0;
+  for (let i = 0; i < clean.length - 1; i++) {
+    totalLen += Math.hypot(clean[i + 1][0] - clean[i][0], clean[i + 1][1] - clean[i][1]);
+  }
+  const vecs = clean.map(([e, n]) => new THREE.Vector2(e, n));
+  const curve = new THREE.SplineCurve(vecs);
+  (curve as unknown as { curveType?: string }).curveType = 'centripetal';
+  const divisions = Math.max(clean.length * 3, Math.min(240, Math.ceil(totalLen / 4.5)));
+  const spaced = curve.getSpacedPoints(divisions);
+  return spaced.map((v) => [v.x, v.y]);
+}
+
+function computeMiterNormals(threePts: [number, number, number][]): [number, number, number][] {
+  const n = threePts.length;
+  const norms: [number, number, number][] = [];
+  for (let i = 0; i < n; i++) {
+    let tx = 0;
+    let tz = 0;
+    if (i > 0) {
+      const dx = threePts[i][0] - threePts[i - 1][0];
+      const dz = threePts[i][2] - threePts[i - 1][2];
+      const l = Math.hypot(dx, dz) || 1;
+      tx += dx / l;
+      tz += dz / l;
+    }
+    if (i < n - 1) {
+      const dx = threePts[i + 1][0] - threePts[i][0];
+      const dz = threePts[i + 1][2] - threePts[i][2];
+      const l = Math.hypot(dx, dz) || 1;
+      tx += dx / l;
+      tz += dz / l;
+    }
+    const tl = Math.hypot(tx, tz) || 1;
+    tx /= tl;
+    tz /= tl;
+    // Perpendicular in XZ plane
+    let nx = -tz;
+    let nz = tx;
+    // Clamp miter scale on sharp turns
+    if (i > 0 && i < n - 1) {
+      const dx1 = threePts[i][0] - threePts[i - 1][0];
+      const dz1 = threePts[i][2] - threePts[i - 1][2];
+      const l1 = Math.hypot(dx1, dz1) || 1;
+      const segNx = -dz1 / l1;
+      const segNz = dx1 / l1;
+      const dot = nx * segNx + nz * segNz;
+      if (dot > 0.4) {
+        const scale = Math.min(1.5, 1 / dot);
+        nx *= scale;
+        nz *= scale;
+      }
+    }
+    norms.push([nx, 0, nz]);
+  }
+  return norms;
+}
+
 function buildSidewalkAndCenterlineGeometry(
   roads: CampusRoadData[],
   sampleTerrain: (x: number, z: number) => number
@@ -42,65 +123,60 @@ function buildSidewalkAndCenterlineGeometry(
 
   for (const road of roads) {
     if (!PRIMARY_ROAD_TYPES.has(road.highway)) continue;
-    const pts = road.pointsLocal;
-    if (pts.length < 2) continue;
+    const smoothPts = sampleSmoothRoadPolyline(road.pointsLocal);
+    if (smoothPts.length < 2) continue;
+
+    const threePts = smoothPts.map(([e, n]) => {
+      const p = localToThreeJs(e, n, 0);
+      return [p[0], sampleTerrain(p[0], p[2]), p[2]] as [number, number, number];
+    });
+    const mNorms = computeMiterNormals(threePts);
+
     const roadHalfW = Math.max(road.widthMeters, 5.2) * 0.5;
     const walkW = 1.5;
 
-    for (let i = 0; i < pts.length - 1; i++) {
-      const [e1, n1] = pts[i];
-      const [e2, n2] = pts[i + 1];
-      const segLen = Math.hypot(e2 - e1, n2 - n1);
-      if (segLen < 0.5) continue;
-
-      const steps = Math.max(1, Math.ceil(segLen / 10));
-      for (let s = 0; s < steps; s++) {
-        const t1 = s / steps;
-        const t2 = (s + 1) / steps;
-        const p1 = localToThreeJs(e1 + (e2 - e1) * t1, n1 + (n2 - n1) * t1, 0);
-        const p2 = localToThreeJs(e1 + (e2 - e1) * t2, n1 + (n2 - n1) * t2, 0);
-        const dx = p2[0] - p1[0];
-        const dz = p2[2] - p1[2];
-        const len = Math.hypot(dx, dz);
-        if (len < 0.1) continue;
-        const nx = -dz / len;
-        const nz = dx / len;
-        const y1 = sampleTerrain(p1[0], p1[2]);
-        const y2 = sampleTerrain(p2[0], p2[2]);
-
-        // Left & right raised roadside footpaths
-        for (const side of [-1, 1]) {
-          const inner = roadHalfW * side;
-          const outer = (roadHalfW + walkW) * side;
-          swPos.push(
-            p1[0] + nx * inner, y1 + 0.58, p1[2] + nz * inner,
-            p1[0] + nx * outer, y1 + 0.58, p1[2] + nz * outer,
-            p2[0] + nx * inner, y2 + 0.58, p2[2] + nz * inner,
-            p2[0] + nx * outer, y2 + 0.58, p2[2] + nz * outer
-          );
-          for (let k = 0; k < 4; k++) swNorm.push(0, 1, 0);
+    // Continuous left & right raised footpaths along smoothed curve
+    for (const side of [-1, 1]) {
+      const inner = roadHalfW * side;
+      const outer = (roadHalfW + walkW) * side;
+      const baseOff = swOff;
+      for (let i = 0; i < threePts.length; i++) {
+        const [px, py, pz] = threePts[i];
+        const [nx, , nz] = mNorms[i];
+        swPos.push(
+          px + nx * inner, py + 0.58, pz + nz * inner,
+          px + nx * outer, py + 0.58, pz + nz * outer
+        );
+        swNorm.push(0, 1, 0, 0, 1, 0);
+        if (i < threePts.length - 1) {
+          const a = baseOff + i * 2;
           if (side === 1) {
-            swIdx.push(swOff, swOff + 2, swOff + 1, swOff + 1, swOff + 2, swOff + 3);
+            swIdx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
           } else {
-            swIdx.push(swOff, swOff + 1, swOff + 2, swOff + 1, swOff + 3, swOff + 2);
+            swIdx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
           }
-          swOff += 4;
-        }
-
-        // Dashed centerline on alternating steps
-        if (s % 2 === 0 && len > 2.5) {
-          const cw = 0.14;
-          clPos.push(
-            p1[0] + nx * cw, y1 + 0.56, p1[2] + nz * cw,
-            p1[0] - nx * cw, y1 + 0.56, p1[2] - nz * cw,
-            p2[0] + nx * cw, y2 + 0.56, p2[2] + nz * cw,
-            p2[0] - nx * cw, y2 + 0.56, p2[2] - nz * cw
-          );
-          for (let k = 0; k < 4; k++) clNorm.push(0, 1, 0);
-          clIdx.push(clOff, clOff + 2, clOff + 1, clOff + 1, clOff + 2, clOff + 3);
-          clOff += 4;
         }
       }
+      swOff += threePts.length * 2;
+    }
+
+    // Smooth dashed centerline
+    const cw = 0.14;
+    for (let i = 0; i < threePts.length - 1; i += 2) {
+      const [p1x, p1y, p1z] = threePts[i];
+      const [p2x, p2y, p2z] = threePts[i + 1];
+      if (Math.hypot(p2x - p1x, p2z - p1z) < 1.2) continue;
+      const [n1x, , n1z] = mNorms[i];
+      const [n2x, , n2z] = mNorms[i + 1];
+      clPos.push(
+        p1x + n1x * cw, p1y + 0.56, p1z + n1z * cw,
+        p1x - n1x * cw, p1y + 0.56, p1z - n1z * cw,
+        p2x + n2x * cw, p2y + 0.56, p2z + n2z * cw,
+        p2x - n2x * cw, p2y + 0.56, p2z - n2z * cw
+      );
+      for (let k = 0; k < 4; k++) clNorm.push(0, 1, 0);
+      clIdx.push(clOff, clOff + 2, clOff + 1, clOff + 1, clOff + 2, clOff + 3);
+      clOff += 4;
     }
   }
 
@@ -128,63 +204,36 @@ function buildRoadRibbonGeometry(
   let vertOffset = 0;
 
   for (const road of roads) {
-    const primaryRoad = [
-      'trunk',
-      'trunk_link',
-      'primary',
-      'secondary',
-      'tertiary',
-      'residential',
-      'unclassified',
-      'service',
-    ].includes(road.highway);
+    const primaryRoad = PRIMARY_ROAD_TYPES.has(road.highway);
     if (primaryRoad !== isPrimary) continue;
 
-    const pts = road.pointsLocal;
-    if (pts.length < 2) continue;
+    const smoothPts = sampleSmoothRoadPolyline(road.pointsLocal);
+    if (smoothPts.length < 2) continue;
+
     const halfW = (isPrimary ? Math.max(road.widthMeters, 5.2) : Math.min(road.widthMeters, 2.8)) * 0.5;
     const yLift = isPrimary ? 0.52 : 0.38;
 
-    for (let i = 0; i < pts.length - 1; i++) {
-      const [e1, n1] = pts[i];
-      const [e2, n2] = pts[i + 1];
-      const segLen = Math.hypot(e2 - e1, n2 - n1);
-      if (segLen < 0.1) continue;
+    const threePts = smoothPts.map(([e, n]) => {
+      const p = localToThreeJs(e, n, 0);
+      return [p[0], sampleTerrain(p[0], p[2]) + yLift, p[2]] as [number, number, number];
+    });
+    const mNorms = computeMiterNormals(threePts);
 
-      // Subdivide long road segments every ~10m so roads hug the DEM terrain without clipping under slopes
-      const steps = Math.max(1, Math.ceil(segLen / 10));
-      for (let s = 0; s < steps; s++) {
-        const t1 = s / steps;
-        const t2 = (s + 1) / steps;
-        const p1 = localToThreeJs(e1 + (e2 - e1) * t1, n1 + (n2 - n1) * t1, 0);
-        const p2 = localToThreeJs(e1 + (e2 - e1) * t2, n1 + (n2 - n1) * t2, 0);
-
-        const dx = p2[0] - p1[0];
-        const dz = p2[2] - p1[2];
-        const len = Math.hypot(dx, dz);
-        if (len < 0.05) continue;
-
-        const nx = -dz / len;
-        const nz = dx / len;
-
-        const y1 = sampleTerrain(p1[0], p1[2]) + yLift;
-        const y2 = sampleTerrain(p2[0], p2[2]) + yLift;
-
-        positions.push(
-          p1[0] + nx * halfW, y1, p1[2] + nz * halfW,
-          p1[0] - nx * halfW, y1, p1[2] - nz * halfW,
-          p2[0] + nx * halfW, y2, p2[2] + nz * halfW,
-          p2[0] - nx * halfW, y2, p2[2] - nz * halfW
-        );
-        for (let k = 0; k < 4; k++) normals.push(0, 1, 0);
-
-        indices.push(
-          vertOffset, vertOffset + 2, vertOffset + 1,
-          vertOffset + 1, vertOffset + 2, vertOffset + 3
-        );
-        vertOffset += 4;
+    const baseOff = vertOffset;
+    for (let i = 0; i < threePts.length; i++) {
+      const [px, py, pz] = threePts[i];
+      const [nx, , nz] = mNorms[i];
+      positions.push(
+        px + nx * halfW, py, pz + nz * halfW,
+        px - nx * halfW, py, pz - nz * halfW
+      );
+      normals.push(0, 1, 0, 0, 1, 0);
+      if (i < threePts.length - 1) {
+        const a = baseOff + i * 2;
+        indices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
       }
     }
+    vertOffset += threePts.length * 2;
   }
 
   const geom = new THREE.BufferGeometry();
