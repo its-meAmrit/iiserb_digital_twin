@@ -72,20 +72,50 @@ export function TopBar({
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const settingsBtnRef = useRef<HTMLButtonElement>(null);
+  const menuPanelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!settingsOpen) return;
+    // Move focus into the first visible menu item when opened
+    const raf = requestAnimationFrame(() => {
+      const items = Array.from(
+        menuPanelRef.current?.querySelectorAll<HTMLElement>('button:not([disabled])') ?? []
+      ).filter((el) => el.offsetParent !== null);
+      items[0]?.focus();
+    });
+
     const onDown = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
         setSettingsOpen(false);
       }
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSettingsOpen(false);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setSettingsOpen(false);
+        settingsBtnRef.current?.focus();
+        return;
+      }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') {
+        const items = Array.from(
+          menuPanelRef.current?.querySelectorAll<HTMLElement>('button:not([disabled])') ?? []
+        ).filter((el) => el.offsetParent !== null);
+        if (items.length === 0) return;
+        const activeIdx = items.indexOf(document.activeElement as HTMLElement);
+        if (activeIdx === -1 && !menuPanelRef.current?.contains(document.activeElement)) return;
+        e.preventDefault();
+        let nextIdx = 0;
+        if (e.key === 'ArrowDown') nextIdx = (activeIdx + 1) % items.length;
+        else if (e.key === 'ArrowUp') nextIdx = (activeIdx - 1 + items.length) % items.length;
+        else if (e.key === 'End') nextIdx = items.length - 1;
+        items[nextIdx]?.focus();
+      }
     };
     document.addEventListener('mousedown', onDown);
     window.addEventListener('keydown', onKey);
     return () => {
+      cancelAnimationFrame(raf);
       document.removeEventListener('mousedown', onDown);
       window.removeEventListener('keydown', onKey);
     };
@@ -93,13 +123,23 @@ export function TopBar({
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-2 px-2.5 pt-2 sm:px-4 sm:py-2.5">
-        {/* Primary Left: Brand + Search + Explore Mode */}
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-1.5 px-2 pt-2 sm:gap-2 sm:px-4 sm:py-2.5">
+        {/* Primary Left: Brand Identity + Search + Explore Mode */}
         <div className="pointer-events-auto flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
-          {/* Public Brand Pill (xl+) */}
-          <div className="hidden xl:flex shrink-0 items-center gap-2 rounded-xl border border-[#e3e6eb] bg-white/92 px-3 h-9 shadow-sm backdrop-blur-md">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#d71a2b]" />
-            <span className="text-xs font-semibold tracking-tight text-[#0f1722]">
+          {/* Compact IISERB 3D Brand Identity (< xl) & Full Brand (xl+) */}
+          <div
+            aria-label="IISER Bhopal — 3D Campus Explorer"
+            title="IISER Bhopal — 3D Campus Explorer"
+            className="flex shrink-0 items-center gap-1.5 rounded-xl border border-[#e3e6eb] bg-white/94 px-2 h-11 md:h-9 xl:px-3 shadow-sm backdrop-blur-md"
+          >
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#d71a2b]" />
+            <span className="text-[11px] font-bold tracking-tight text-[#0f1722] md:hidden">
+              IB
+            </span>
+            <span className="hidden text-xs font-semibold tracking-tight text-[#0f1722] md:inline xl:hidden">
+              IISERB 3D
+            </span>
+            <span className="hidden text-xs font-semibold tracking-tight text-[#0f1722] xl:inline">
               IISER Bhopal — 3D Campus Explorer
             </span>
           </div>
@@ -118,28 +158,28 @@ export function TopBar({
                   onSearchChange(e.target.value);
                 }}
                 aria-label="Search campus buildings, codes, or aliases"
-                placeholder="Search campus..."
-                className="h-11 md:h-9 w-full rounded-xl border border-[#e3e6eb] bg-white/92 pl-8 pr-8 text-xs text-slate-800 placeholder-slate-400 shadow-sm backdrop-blur-md outline-none transition focus:border-[#0f4a7e] focus:bg-white"
+                placeholder="Search..."
+                className="h-11 md:h-9 w-full rounded-xl border border-[#e3e6eb] bg-white/94 pl-8 pr-8 text-xs text-slate-800 placeholder-slate-400 shadow-sm backdrop-blur-md outline-none transition focus:border-[#0f4a7e] focus:bg-white sm:placeholder:content-['Search_campus...']"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => onSearchChange('')}
                   aria-label="Clear search"
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 flex h-9 w-9 md:h-7 md:w-7 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
               )}
             </div>
           ) : (
-            <div className="flex items-center gap-2 rounded-xl border border-[#e3e6eb] bg-white/92 px-3 h-11 md:h-9 shadow-sm backdrop-blur-md">
+            <div className="flex items-center gap-2 rounded-xl border border-[#e3e6eb] bg-white/94 px-2.5 h-11 md:h-9 shadow-sm backdrop-blur-md">
               <MapIcon className="h-3.5 w-3.5 text-[#d71a2b]" />
-              <span className="text-xs font-semibold text-[#0f1722]">2D GIS Editor</span>
+              <span className="text-xs font-semibold text-[#0f1722] hidden xs:inline sm:inline">2D GIS Editor</span>
               <button
                 type="button"
                 onClick={() => onChangeWorkspaceMode('3d')}
-                className="ml-2 min-h-[36px] md:min-h-[28px] rounded-lg bg-[#0f4a7e] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-[#0d3e6a] cursor-pointer"
+                className="min-h-[36px] md:min-h-[28px] rounded-lg bg-[#0f4a7e] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#0d3e6a] cursor-pointer"
               >
                 Back to 3D
               </button>
@@ -151,7 +191,7 @@ export function TopBar({
             <div
               role="group"
               aria-label="Navigation mode"
-              className="flex shrink-0 items-center rounded-xl border border-[#e3e6eb] bg-white/92 p-0.5 text-[11px] font-medium shadow-sm backdrop-blur-md"
+              className="flex shrink-0 items-center rounded-xl border border-[#e3e6eb] bg-white/94 p-0.5 text-xs font-medium shadow-sm backdrop-blur-md"
             >
               {(
                 [
@@ -169,14 +209,14 @@ export function TopBar({
                     aria-label={`${lbl} mode`}
                     aria-pressed={active}
                     title={`${lbl} mode`}
-                    className={`flex h-11 min-w-[44px] md:h-8 md:min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 transition cursor-pointer ${
+                    className={`flex h-10 min-w-[40px] sm:h-10 sm:min-w-[44px] md:h-8 md:min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 transition cursor-pointer ${
                       active
                         ? 'bg-[#0f4a7e] text-white'
                         : 'text-[#0f1722] hover:bg-[#e8f0f8] hover:text-[#0f4a7e]'
                     }`}
                   >
                     <Icon className="h-4 w-4 md:h-3.5 md:w-3.5" />
-                    <span className="hidden sm:inline">{lbl}</span>
+                    <span className="hidden sm:inline text-[11px]">{lbl}</span>
                   </button>
                 );
               })}
@@ -191,24 +231,28 @@ export function TopBar({
           )}
 
           <button
+            ref={settingsBtnRef}
             type="button"
             onClick={() => setSettingsOpen((v) => !v)}
             aria-label="Open view, layers, and settings menu"
+            aria-controls="campus-settings-menu"
             aria-expanded={settingsOpen}
             aria-haspopup="menu"
             className={`flex h-11 min-w-[44px] md:h-9 md:min-w-0 items-center justify-center gap-1.5 rounded-xl border px-2.5 text-xs font-medium shadow-sm backdrop-blur-md transition cursor-pointer ${
               settingsOpen
                 ? 'border-[#0f4a7e] bg-[#0f4a7e] text-white'
-                : 'border-[#e3e6eb] bg-white/92 text-[#0f1722] hover:bg-white'
+                : 'border-[#e3e6eb] bg-white/94 text-[#0f1722] hover:bg-white'
             }`}
           >
             <Settings className="h-4 w-4 md:h-3.5 md:w-3.5" />
             <span className="hidden sm:inline">Settings</span>
           </button>
 
-          {/* Unified Secondary Settings Menu (Consistent across all viewports) */}
+          {/* Unified Secondary Settings Menu (Keyboard + ARIA accessible) */}
           {settingsOpen && (
             <div
+              id="campus-settings-menu"
+              ref={menuPanelRef}
               role="menu"
               aria-label="Campus view and layer settings"
               className="campus-scroll absolute right-0 top-full mt-2 w-[min(92vw,320px)] max-h-[78dvh] overflow-y-auto rounded-2xl border border-[#e3e6eb] bg-white/96 p-3 shadow-xl backdrop-blur-md space-y-3"
@@ -225,7 +269,7 @@ export function TopBar({
 
               {/* Construction / Map Layers */}
               {workspaceMode === '3d' && (
-                <div>
+                <div role="group" aria-label="Campus layer filter">
                   <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                     Campus Layer Filter
                   </p>
@@ -240,9 +284,10 @@ export function TopBar({
                       <button
                         key={m}
                         type="button"
+                        role="menuitemradio"
+                        aria-checked={mapMode === m}
                         onClick={() => onChangeMapMode(m)}
-                        aria-pressed={mapMode === m}
-                        className={`min-h-[36px] rounded-lg px-2 py-1 text-[11px] font-medium transition cursor-pointer ${
+                        className={`min-h-[40px] md:min-h-[36px] rounded-lg px-2 py-1 text-[11px] font-medium transition cursor-pointer ${
                           mapMode === m
                             ? 'bg-[#0f4a7e] text-white shadow-xs'
                             : 'text-slate-700 hover:bg-white/70'
@@ -257,15 +302,17 @@ export function TopBar({
 
               {/* Rendering & Visual Options */}
               {workspaceMode === '3d' && (
-                <div>
+                <div role="group" aria-label="Display and rendering options">
                   <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                     Display & Rendering
                   </p>
                   <div className="grid grid-cols-2 gap-1.5 text-xs">
                     <button
                       type="button"
+                      role="menuitemcheckbox"
+                      aria-checked={lightingMode === 'evening'}
                       onClick={onToggleLighting}
-                      className="flex min-h-[40px] items-center gap-2 rounded-xl border border-[#e3e6eb] bg-white px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                      className="flex min-h-[44px] md:min-h-[40px] items-center gap-2 rounded-xl border border-[#e3e6eb] bg-white px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
                     >
                       {lightingMode === 'day' ? (
                         <Sun className="h-3.5 w-3.5 text-amber-500" />
@@ -277,8 +324,10 @@ export function TopBar({
 
                     <button
                       type="button"
+                      role="menuitemcheckbox"
+                      aria-checked={showLabels}
                       onClick={onToggleLabels}
-                      className={`flex min-h-[40px] items-center gap-2 rounded-xl border px-2.5 py-1.5 font-medium cursor-pointer ${
+                      className={`flex min-h-[44px] md:min-h-[40px] items-center gap-2 rounded-xl border px-2.5 py-1.5 font-medium cursor-pointer ${
                         showLabels
                           ? 'border-[#0f4a7e]/40 bg-[#e8f0f8] text-[#0f4a7e]'
                           : 'border-[#e3e6eb] bg-white text-slate-600'
@@ -290,8 +339,10 @@ export function TopBar({
 
                     <button
                       type="button"
+                      role="menuitemcheckbox"
+                      aria-checked={shadowsEnabled}
                       onClick={onToggleShadows}
-                      className={`flex min-h-[40px] items-center gap-2 rounded-xl border px-2.5 py-1.5 font-medium cursor-pointer ${
+                      className={`flex min-h-[44px] md:min-h-[40px] items-center gap-2 rounded-xl border px-2.5 py-1.5 font-medium cursor-pointer ${
                         shadowsEnabled
                           ? 'border-[#0f4a7e]/40 bg-[#e8f0f8] text-[#0f4a7e]'
                           : 'border-[#e3e6eb] bg-white text-slate-600'
@@ -303,8 +354,10 @@ export function TopBar({
 
                     <button
                       type="button"
+                      role="menuitemcheckbox"
+                      aria-checked={qualityPreset === 'high'}
                       onClick={onToggleQuality}
-                      className="flex min-h-[40px] items-center gap-2 rounded-xl border border-[#e3e6eb] bg-white px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                      className="flex min-h-[44px] md:min-h-[40px] items-center gap-2 rounded-xl border border-[#e3e6eb] bg-white px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
                     >
                       <Sparkles className="h-3.5 w-3.5 text-amber-600" />
                       <span>Quality: {qualityPreset === 'high' ? 'High' : 'Standard'}</span>
@@ -312,8 +365,10 @@ export function TopBar({
 
                     <button
                       type="button"
+                      role="menuitemcheckbox"
+                      aria-checked={useGlbModels}
                       onClick={onToggleGlbModels}
-                      className={`flex min-h-[40px] items-center gap-2 rounded-xl border px-2.5 py-1.5 font-medium cursor-pointer ${
+                      className={`flex min-h-[44px] md:min-h-[40px] items-center gap-2 rounded-xl border px-2.5 py-1.5 font-medium cursor-pointer ${
                         useGlbModels
                           ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
                           : 'border-[#e3e6eb] bg-white text-slate-700'
@@ -325,8 +380,10 @@ export function TopBar({
 
                     <button
                       type="button"
+                      role="menuitemcheckbox"
+                      aria-checked={isFullscreen}
                       onClick={onToggleFullscreen}
-                      className="flex min-h-[40px] items-center gap-2 rounded-xl border border-[#e3e6eb] bg-white px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                      className="flex min-h-[44px] md:min-h-[40px] items-center gap-2 rounded-xl border border-[#e3e6eb] bg-white px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
                     >
                       {isFullscreen ? (
                         <Minimize2 className="h-3.5 w-3.5" />
@@ -343,22 +400,24 @@ export function TopBar({
               <div className="flex items-center gap-1.5 border-t border-slate-200/70 pt-2.5">
                 <button
                   type="button"
+                  role="menuitem"
                   onClick={() => {
                     onChangeWorkspaceMode(workspaceMode === '3d' ? 'gis' : '3d');
                     setSettingsOpen(false);
                   }}
-                  className="flex flex-1 min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#e3e6eb] bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-100 cursor-pointer"
+                  className="flex flex-1 min-h-[44px] md:min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#e3e6eb] bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-100 cursor-pointer"
                 >
                   <MapIcon className="h-3.5 w-3.5 text-[#d71a2b]" />
                   <span>{workspaceMode === '3d' ? '2D GIS Editor' : '3D Campus'}</span>
                 </button>
                 <button
                   type="button"
+                  role="menuitem"
                   onClick={() => {
                     setSettingsOpen(false);
                     setCreditsOpen(true);
                   }}
-                  className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#e3e6eb] bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
+                  className="flex min-h-[44px] md:min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#e3e6eb] bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
                 >
                   <Info className="h-3.5 w-3.5" />
                   <span>Credits</span>

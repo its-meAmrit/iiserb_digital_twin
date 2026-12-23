@@ -331,7 +331,10 @@ export function App() {
       )}
 
       {/* Hover Tooltip (positioned cleanly below 1-row TopBar) */}
-      {hoveredBuilding && hoveredBuilding.id !== selectedBuilding?.id && !pickRouteRole && (
+      {hoveredBuilding &&
+        hoveredBuilding.id !== selectedBuilding?.id &&
+        !pickRouteRole &&
+        !(activeRoute && !sidebarOpen && exploreMode === 'orbit') && (
         <div className="pointer-events-none fixed left-1/2 top-[62px] z-20 max-w-[88vw] -translate-x-1/2 truncate rounded-full border border-[#e3e6eb] bg-white/94 px-3 py-1 text-xs font-medium text-slate-800 shadow-sm backdrop-blur-md sm:top-16">
           <span>{hoveredBuilding.name}</span>
           <span className="ml-2 text-[11px] text-slate-500">
@@ -358,19 +361,19 @@ export function App() {
 
       {/* Compact Persistent Route Summary Pill (when sidebar is collapsed) */}
       {activeRoute && !sidebarOpen && exploreMode === 'orbit' && (
-        <div className="fixed left-2.5 top-[62px] z-20 flex max-w-[calc(100vw-1.25rem)] items-center gap-2 rounded-xl border border-[#e3e6eb] bg-white/94 px-3 py-1.5 text-xs shadow-md backdrop-blur-md sm:left-4 sm:top-16">
+        <div className="fixed left-2.5 right-2.5 top-[62px] z-20 flex items-center justify-between gap-2 rounded-xl border border-[#e3e6eb] bg-white/95 px-3 py-1.5 text-xs shadow-md backdrop-blur-md sm:left-4 sm:right-auto sm:top-16 sm:max-w-md">
           <button
             type="button"
             onClick={() => {
               setSidebarTab('route');
               setSidebarOpen(true);
             }}
-            className="min-w-0 flex-1 text-left cursor-pointer"
+            className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden text-left cursor-pointer"
           >
-            <span className="font-semibold text-[#0f4a7e]">
+            <span className="shrink-0 whitespace-nowrap font-semibold text-[#0f4a7e]">
               {activeRoute.distanceMeters} m · ~{activeRoute.estimatedWalkMinutes} min
             </span>
-            <span className="ml-2 truncate text-[11px] text-slate-600">
+            <span className="min-w-0 flex-1 truncate text-[11px] text-slate-600">
               {activeRoute.fromLabel} → {activeRoute.toLabel}
             </span>
           </button>
@@ -381,7 +384,7 @@ export function App() {
               setRouteError(null);
             }}
             aria-label="Clear active route"
-            className="rounded-lg px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-100 cursor-pointer"
+            className="shrink-0 rounded-lg px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-100 cursor-pointer"
           >
             Clear
           </button>
@@ -483,8 +486,8 @@ export function App() {
             </button>
           </div>
 
-          {/* Mobile Touch Controls for Virtual Drive & Walk (44x44px touch targets) */}
-          <div className="fixed bottom-3 right-2.5 z-30 flex items-end gap-2 select-none md:hidden">
+          {/* Mobile Touch Controls for Virtual Drive & Walk (44x44px touch targets; hidden if BuildingDetailCard is open on mobile) */}
+          <div className={selectedBuilding ? 'hidden' : 'fixed bottom-3 right-2.5 z-30 flex items-end gap-2 select-none md:hidden'}>
             <div className="grid grid-cols-3 gap-1 rounded-2xl border border-[#e3e6eb] bg-white/94 p-1.5 shadow-lg backdrop-blur-md">
               <div />
               <button
