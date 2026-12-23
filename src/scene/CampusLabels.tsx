@@ -55,8 +55,7 @@ export function CampusLabels({
             key={b.id}
             position={[b.threePosition[0], yPos, b.threePosition[2]]}
             center
-            distanceFactor={260}
-            zIndexRange={[10, 0]}
+            zIndexRange={[5, 0]}
           >
             <button
               type="button"
@@ -65,19 +64,19 @@ export function CampusLabels({
                 onSelect(b);
               }}
               style={{ display: isVisible ? 'flex' : 'none' }}
-              className={`group items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-medium shadow-sm transition-all select-none cursor-pointer ${
+              className={`group max-w-[170px] items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-medium shadow-sm transition-all select-none cursor-pointer ${
                 isSelected
-                  ? 'border-amber-500 bg-slate-900 text-white scale-105 shadow-md'
+                  ? 'border-[#0f4a7e] bg-[#0f4a7e] text-white shadow-md'
                   : isHovered
-                  ? 'border-sky-500 bg-white/95 text-slate-900 scale-105 shadow-md'
-                  : 'border-slate-300/80 bg-white/85 text-slate-800 backdrop-blur-xs hover:bg-white'
+                  ? 'border-[#0f4a7e]/60 bg-white/95 text-[#0f1722] shadow-md'
+                  : 'border-[#e3e6eb] bg-white/90 text-[#0f1722] hover:bg-white'
               }`}
             >
               <span
                 className="inline-block h-2 w-2 rounded-full shrink-0"
                 style={{ backgroundColor: meta.color }}
               />
-              <span>{b.name}</span>
+              <span className="truncate">{b.name}</span>
             </button>
           </Html>
         );

@@ -127,6 +127,7 @@ export function GisReviewPanel() {
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showAddForm, setShowAddForm] = useState(false);
+  const [mobilePane, setMobilePane] = useState<'list' | 'map' | 'inspector'>('map');
 
   // Pan & Zoom in SVG local meters
   const [viewBox, setViewBox] = useState({ x: -850, y: -950, w: 1900, h: 1900 });
@@ -430,9 +431,38 @@ export function GisReviewPanel() {
   }
 
   return (
-    <div className="flex h-full w-full flex-col bg-slate-100 pt-20 md:flex-row">
+    <div className="flex h-full w-full flex-col bg-slate-100 pt-16 lg:flex-row">
+      {/* Mobile & Tablet (< lg) Pane Switcher */}
+      <div className="flex items-center gap-1 border-b border-slate-200 bg-white px-3 py-2 lg:hidden">
+        {(
+          [
+            ['list', `Buildings (${filteredBuildings.length})`],
+            ['map', '2D Map'],
+            ['inspector', showAddForm ? 'Add Structure' : 'Inspector'],
+          ] as const
+        ).map(([paneId, label]) => (
+          <button
+            key={paneId}
+            type="button"
+            disabled={paneId === 'inspector' && !selectedFeature && !showAddForm}
+            onClick={() => setMobilePane(paneId)}
+            className={`min-h-[44px] flex-1 rounded-lg px-2 py-1 text-xs font-medium transition cursor-pointer disabled:opacity-40 ${
+              mobilePane === paneId
+                ? 'bg-[#0f4a7e] text-white'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       {/* Left: Controls & Building List */}
-      <aside className="flex w-full flex-col border-b border-slate-200 bg-white md:h-full md:w-80 md:border-b-0 md:border-r lg:w-96">
+      <aside
+        className={`${
+          mobilePane === 'list' ? 'flex flex-1 min-h-0' : 'hidden'
+        } w-full flex-col border-b border-slate-200 bg-white lg:flex lg:h-full lg:w-88 lg:flex-initial lg:border-b-0 lg:border-r xl:w-96`}
+      >
         <div className="border-b border-slate-200 p-3 space-y-2.5">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-700">
@@ -441,7 +471,10 @@ export function GisReviewPanel() {
             <div className="flex items-center gap-1">
               <button
                 type="button"
-                onClick={() => setShowAddForm((v) => !v)}
+                onClick={() => {
+                  setShowAddForm((v) => !v);
+                  setMobilePane('inspector');
+                }}
                 className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2 py-1 text-[11px] font-medium text-white hover:bg-slate-800 cursor-pointer"
               >
                 <Plus className="h-3 w-3" /> Add
@@ -602,7 +635,11 @@ export function GisReviewPanel() {
       </aside>
 
       {/* Center: Interactive 2D SVG Map */}
-      <div className="relative flex-1 overflow-hidden bg-[#f4f2ed]">
+      <div
+        className={`${
+          mobilePane === 'map' ? 'flex flex-1 min-h-0' : 'hidden'
+        } relative overflow-hidden bg-[#f4f2ed] lg:flex lg:flex-1`}
+      >
         <svg
           className="h-full w-full cursor-grab active:cursor-grabbing select-none"
           viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`}
@@ -699,6 +736,7 @@ export function GisReviewPanel() {
                 onClick={(e) => {
                   e.stopPropagation();
                   setSelectedId(f.id);
+                  setMobilePane('inspector');
                 }}
               />
             );
@@ -709,22 +747,25 @@ export function GisReviewPanel() {
         <div className="absolute right-3 top-3 flex flex-col gap-1.5">
           <button
             type="button"
+            aria-label="Zoom in 2D map"
             onClick={() => zoom(0.8)}
-            className="rounded-lg border border-slate-200 bg-white/90 p-2 shadow-sm hover:bg-white cursor-pointer"
+            className="flex h-11 w-11 lg:h-9 lg:w-9 items-center justify-center rounded-lg border border-slate-200 bg-white/90 shadow-sm hover:bg-white cursor-pointer"
           >
             <ZoomIn className="h-4 w-4 text-slate-700" />
           </button>
           <button
             type="button"
+            aria-label="Zoom out 2D map"
             onClick={() => zoom(1.25)}
-            className="rounded-lg border border-slate-200 bg-white/90 p-2 shadow-sm hover:bg-white cursor-pointer"
+            className="flex h-11 w-11 lg:h-9 lg:w-9 items-center justify-center rounded-lg border border-slate-200 bg-white/90 shadow-sm hover:bg-white cursor-pointer"
           >
             <ZoomOut className="h-4 w-4 text-slate-700" />
           </button>
           <button
             type="button"
+            aria-label="Reset 2D map view"
             onClick={() => setViewBox({ x: -850, y: -950, w: 1900, h: 1900 })}
-            className="rounded-lg border border-slate-200 bg-white/90 px-2 py-1 text-[10px] font-medium text-slate-700 shadow-sm hover:bg-white cursor-pointer"
+            className="min-h-[36px] rounded-lg border border-slate-200 bg-white/90 px-2 py-1 text-[11px] font-medium text-slate-700 shadow-sm hover:bg-white cursor-pointer"
           >
             Reset
           </button>
@@ -753,7 +794,11 @@ export function GisReviewPanel() {
 
       {/* Right: Inspector & Editable Correction Form OR Add New Structure */}
       {(selectedFeature || showAddForm) && (
-        <aside className="w-full overflow-y-auto border-t border-slate-200 bg-white p-3.5 md:h-full md:w-80 md:border-l md:border-t-0 lg:w-96">
+        <aside
+          className={`${
+            mobilePane === 'inspector' ? 'block flex-1 min-h-0' : 'hidden'
+          } w-full overflow-y-auto border-t border-slate-200 bg-white p-3.5 lg:block lg:h-full lg:w-88 lg:flex-initial lg:border-l lg:border-t-0 xl:w-96`}
+        >
           {showAddForm ? (
             <form onSubmit={handleAddStructure} className="space-y-3">
               <div className="flex items-center justify-between">

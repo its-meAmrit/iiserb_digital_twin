@@ -60,6 +60,7 @@ export function App() {
 
   const [routeStartId, setRouteStartId] = useState('');
   const [routeEndId, setRouteEndId] = useState('');
+  const [pickRouteRole, setPickRouteRole] = useState<'start' | 'end' | null>(null);
   const [activeRoute, setActiveRoute] = useState<RouteResult | null>(null);
   const [routeError, setRouteError] = useState<string | null>(null);
 
@@ -149,6 +150,14 @@ export function App() {
 
   const handleSelectBuilding = useCallback(
     (building: CampusBuildingData | null) => {
+      if (building && pickRouteRole) {
+        if (pickRouteRole === 'start') setRouteStartId(building.id);
+        else setRouteEndId(building.id);
+        setPickRouteRole(null);
+        setSidebarTab('route');
+        setSidebarOpen(true);
+        return;
+      }
       setSelectedBuilding(building);
       if (building) {
         if (typeof window !== 'undefined' && window.innerWidth < 768) {
@@ -160,7 +169,7 @@ export function App() {
         });
       }
     },
-    [issueCameraCommand]
+    [issueCameraCommand, pickRouteRole]
   );
 
   const handleFocusGroundPlace = useCallback(
@@ -206,7 +215,7 @@ export function App() {
   }, [buildings, routeStartId, routeEndId, walkGraphIndex, issueCameraCommand]);
 
   return (
-    <main className={`relative h-dvh w-screen overflow-hidden ${lightingMode === 'evening' ? 'night-ui bg-[#101216]' : 'bg-[#e6e8e3]'}`}>
+    <main className={`relative h-dvh w-full max-w-full overflow-hidden ${lightingMode === 'evening' ? 'night-ui bg-[#101216]' : 'bg-[#e6e8e3]'}`}>
       {/* Top Bar (with integrated camera & view controls) */}
       <TopBar
         onOpenSearchMenu={() => {
@@ -231,15 +240,20 @@ export function App() {
             setSidebarOpen(false);
           }
         }}
+        showLabels={showLabels}
+        onToggleLabels={() => setShowLabels((v) => !v)}
+        lightingMode={lightingMode}
+        onToggleLighting={() => setLightingMode((m) => (m === 'day' ? 'evening' : 'day'))}
+        shadowsEnabled={shadowsEnabled}
+        onToggleShadows={() => setShadowsEnabled((s) => !s)}
+        qualityPreset={qualityPreset}
+        onToggleQuality={() => setQualityPreset((q) => (q === 'high' ? 'standard' : 'high'))}
+        isFullscreen={isFullscreen}
+        onToggleFullscreen={handleToggleFullscreen}
         cameraControls={
           <CameraControlsPanel
             bearingDeg={bearingDeg}
             viewMode={viewMode}
-            showLabels={showLabels}
-            lightingMode={lightingMode}
-            shadowsEnabled={shadowsEnabled}
-            qualityPreset={qualityPreset}
-            isFullscreen={isFullscreen}
             onZoomIn={() => issueCameraCommand({ type: 'zoom', zoomDelta: 0.72 })}
             onZoomOut={() => issueCameraCommand({ type: 'zoom', zoomDelta: 1.38 })}
             onReset={() => {
@@ -251,11 +265,6 @@ export function App() {
               setViewMode(mode);
               issueCameraCommand({ type: 'viewMode', viewMode: mode });
             }}
-            onToggleLabels={() => setShowLabels((v) => !v)}
-            onToggleLighting={() => setLightingMode((m) => (m === 'day' ? 'evening' : 'day'))}
-            onToggleShadows={() => setShadowsEnabled((s) => !s)}
-            onToggleQuality={() => setQualityPreset((q) => (q === 'high' ? 'standard' : 'high'))}
-            onToggleFullscreen={handleToggleFullscreen}
           />
         }
       />
@@ -321,13 +330,61 @@ export function App() {
         </div>
       )}
 
-      {/* Hover Tooltip */}
-      {hoveredBuilding && hoveredBuilding.id !== selectedBuilding?.id && (
-        <div className="pointer-events-none fixed left-1/2 top-14 z-30 -translate-x-1/2 rounded-full border border-slate-200/90 bg-white/92 px-3 py-1 text-xs font-medium text-slate-800 shadow-sm backdrop-blur-md sm:top-16">
+      {/* Hover Tooltip (positioned cleanly below 1-row TopBar) */}
+      {hoveredBuilding && hoveredBuilding.id !== selectedBuilding?.id && !pickRouteRole && (
+        <div className="pointer-events-none fixed left-1/2 top-[62px] z-20 max-w-[88vw] -translate-x-1/2 truncate rounded-full border border-[#e3e6eb] bg-white/94 px-3 py-1 text-xs font-medium text-slate-800 shadow-sm backdrop-blur-md sm:top-16">
           <span>{hoveredBuilding.name}</span>
-          <span className="ml-2 text-[11px] text-slate-400">
+          <span className="ml-2 text-[11px] text-slate-500">
             {hoveredBuilding.heightMeters.toFixed(1)} m
           </span>
+        </div>
+      )}
+
+      {/* Map-Pick Route Banner */}
+      {pickRouteRole && (
+        <div className="fixed left-1/2 top-[62px] z-30 flex -translate-x-1/2 items-center gap-2 rounded-full border border-[#0f4a7e] bg-[#0f4a7e] px-3.5 py-1.5 text-xs font-medium text-white shadow-lg sm:top-16">
+          <span>
+            Click any building in 3D to set {pickRouteRole === 'start' ? 'Origin' : 'Destination'}
+          </span>
+          <button
+            type="button"
+            onClick={() => setPickRouteRole(null)}
+            className="rounded-full bg-white/20 px-2 py-0.5 text-[11px] hover:bg-white/30 cursor-pointer"
+          >
+            Cancel
+          </button>
+        </div>
+      )}
+
+      {/* Compact Persistent Route Summary Pill (when sidebar is collapsed) */}
+      {activeRoute && !sidebarOpen && exploreMode === 'orbit' && (
+        <div className="fixed left-2.5 top-[62px] z-20 flex max-w-[calc(100vw-1.25rem)] items-center gap-2 rounded-xl border border-[#e3e6eb] bg-white/94 px-3 py-1.5 text-xs shadow-md backdrop-blur-md sm:left-4 sm:top-16">
+          <button
+            type="button"
+            onClick={() => {
+              setSidebarTab('route');
+              setSidebarOpen(true);
+            }}
+            className="min-w-0 flex-1 text-left cursor-pointer"
+          >
+            <span className="font-semibold text-[#0f4a7e]">
+              {activeRoute.distanceMeters} m · ~{activeRoute.estimatedWalkMinutes} min
+            </span>
+            <span className="ml-2 truncate text-[11px] text-slate-600">
+              {activeRoute.fromLabel} → {activeRoute.toLabel}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveRoute(null);
+              setRouteError(null);
+            }}
+            aria-label="Clear active route"
+            className="rounded-lg px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-100 cursor-pointer"
+          >
+            Clear
+          </button>
         </div>
       )}
 
@@ -351,6 +408,17 @@ export function App() {
         routeEndId={routeEndId}
         onRouteStartChange={setRouteStartId}
         onRouteEndChange={setRouteEndId}
+        onSwapRouteEndpoints={() => {
+          setRouteStartId(routeEndId);
+          setRouteEndId(routeStartId);
+        }}
+        pickRouteRole={pickRouteRole}
+        onRequestPickFromMap={(role) => {
+          setPickRouteRole(role);
+          if (role && typeof window !== 'undefined' && window.innerWidth < 768) {
+            setSidebarOpen(false);
+          }
+        }}
         onCalculateRoute={handleCalculateRoute}
         onClearRoute={() => {
           setActiveRoute(null);
@@ -368,10 +436,21 @@ export function App() {
           onFocus={(b) =>
             issueCameraCommand({ type: 'focus', target: b.threePosition })
           }
+          onSetOrigin={(b) => {
+            setRouteStartId(b.id);
+            setSidebarTab('route');
+            setSidebarOpen(true);
+            if (typeof window !== 'undefined' && window.innerWidth < 768) {
+              setSelectedBuilding(null);
+            }
+          }}
           onRouteTo={(b) => {
             setRouteEndId(b.id);
             setSidebarTab('route');
             setSidebarOpen(true);
+            if (typeof window !== 'undefined' && window.innerWidth < 768) {
+              setSelectedBuilding(null);
+            }
           }}
           onClose={() => setSelectedBuilding(null)}
         />
@@ -380,11 +459,11 @@ export function App() {
       {/* Virtual Drive / First-Person Walk HUD + Mobile Touch Pad */}
       {exploreMode !== 'orbit' && (
         <>
-          <div className="fixed bottom-3 left-2.5 z-30 flex items-center gap-2.5 rounded-2xl border border-slate-200/85 bg-white/90 px-3 py-2 text-xs text-slate-800 shadow-lg backdrop-blur-md sm:bottom-11 sm:left-4 sm:gap-3 sm:px-3.5">
-            <span className="font-semibold text-amber-700">
+          <div className="fixed left-2.5 top-[62px] z-30 flex items-center gap-2.5 rounded-2xl border border-[#e3e6eb] bg-white/94 px-3 py-1.5 text-xs text-slate-800 shadow-lg backdrop-blur-md md:top-auto md:bottom-11 md:left-4 md:gap-3 md:px-3.5 md:py-2">
+            <span className="font-semibold text-[#0f4a7e]">
               {exploreMode === 'walk' ? `Walk · ${driveSpeedKmh} km/h` : `Drive · ${driveSpeedKmh} km/h`}
             </span>
-            <span className="hidden text-[11px] text-slate-500 sm:inline">
+            <span className="hidden text-[11px] text-slate-500 md:inline">
               {exploreMode === 'walk'
                 ? 'WASD / Arrows: Walk · Shift: Jog · Drag: Look'
                 : 'WASD / Arrows: Drive · Shift: Boost · Space: Brake · Drag: Look'}
@@ -398,15 +477,15 @@ export function App() {
                 driveTouchState.boost = false;
                 setExploreMode('orbit');
               }}
-              className="rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-slate-800 cursor-pointer"
+              className="min-h-[44px] md:min-h-0 rounded-lg bg-slate-900 px-3 py-1 text-xs font-medium text-white hover:bg-slate-800 cursor-pointer"
             >
               Exit
             </button>
           </div>
 
-          {/* Mobile Touch Controls for Virtual Drive & Walk */}
+          {/* Mobile Touch Controls for Virtual Drive & Walk (44x44px touch targets) */}
           <div className="fixed bottom-3 right-2.5 z-30 flex items-end gap-2 select-none md:hidden">
-            <div className="grid grid-cols-3 gap-1 rounded-2xl border border-slate-200/85 bg-white/90 p-1.5 shadow-lg backdrop-blur-md">
+            <div className="grid grid-cols-3 gap-1 rounded-2xl border border-[#e3e6eb] bg-white/94 p-1.5 shadow-lg backdrop-blur-md">
               <div />
               <button
                 type="button"
@@ -415,7 +494,7 @@ export function App() {
                 onPointerUp={() => { driveTouchState.forward = 0; }}
                 onPointerLeave={() => { driveTouchState.forward = 0; }}
                 onPointerCancel={() => { driveTouchState.forward = 0; }}
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-800 active:bg-[#0f4a7e] active:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-800 active:bg-[#0f4a7e] active:text-white"
               >
                 ▲
               </button>
@@ -427,7 +506,7 @@ export function App() {
                 onPointerUp={() => { driveTouchState.turn = 0; }}
                 onPointerLeave={() => { driveTouchState.turn = 0; }}
                 onPointerCancel={() => { driveTouchState.turn = 0; }}
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-800 active:bg-[#0f4a7e] active:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-800 active:bg-[#0f4a7e] active:text-white"
               >
                 ◀
               </button>
@@ -438,7 +517,7 @@ export function App() {
                 onPointerUp={() => { driveTouchState.forward = 0; }}
                 onPointerLeave={() => { driveTouchState.forward = 0; }}
                 onPointerCancel={() => { driveTouchState.forward = 0; }}
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-800 active:bg-[#0f4a7e] active:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-800 active:bg-[#0f4a7e] active:text-white"
               >
                 ▼
               </button>
@@ -449,7 +528,7 @@ export function App() {
                 onPointerUp={() => { driveTouchState.turn = 0; }}
                 onPointerLeave={() => { driveTouchState.turn = 0; }}
                 onPointerCancel={() => { driveTouchState.turn = 0; }}
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-800 active:bg-[#0f4a7e] active:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-800 active:bg-[#0f4a7e] active:text-white"
               >
                 ▶
               </button>
@@ -462,7 +541,7 @@ export function App() {
                 onPointerUp={() => { driveTouchState.brake = false; }}
                 onPointerLeave={() => { driveTouchState.brake = false; }}
                 onPointerCancel={() => { driveTouchState.brake = false; }}
-                className="flex h-11 items-center justify-center rounded-xl border border-[#e3e6eb] bg-white/90 px-3 text-[11px] font-semibold text-[#d71a2b] shadow-lg backdrop-blur-md active:bg-[#d71a2b] active:text-white"
+                className="flex h-11 min-w-[56px] items-center justify-center rounded-xl border border-[#e3e6eb] bg-white/94 px-3 text-xs font-semibold text-[#d71a2b] shadow-lg backdrop-blur-md active:bg-[#d71a2b] active:text-white"
               >
                 Brake
               </button>
@@ -472,7 +551,7 @@ export function App() {
       )}
 
       {/* Bottom Attribution & Help */}
-      <BottomBar />
+      <BottomBar hidden={exploreMode !== 'orbit'} />
       </div>
     </main>
   );
