@@ -12,6 +12,109 @@ interface EnvironmentLayerProps {
   environment: CampusEnvironmentDataset;
   buildings: CampusBuildingData[];
   sampleTerrain: (x: number, z: number) => number;
+  nightMode?: boolean;
+}
+
+const PRIMARY_ROAD_TYPES = new Set([
+  'trunk',
+  'trunk_link',
+  'primary',
+  'secondary',
+  'tertiary',
+  'residential',
+  'unclassified',
+  'service',
+]);
+
+function buildSidewalkAndCenterlineGeometry(
+  roads: CampusRoadData[],
+  sampleTerrain: (x: number, z: number) => number
+): { sidewalkGeom: THREE.BufferGeometry; centerlineGeom: THREE.BufferGeometry } {
+  const swPos: number[] = [];
+  const swNorm: number[] = [];
+  const swIdx: number[] = [];
+  let swOff = 0;
+
+  const clPos: number[] = [];
+  const clNorm: number[] = [];
+  const clIdx: number[] = [];
+  let clOff = 0;
+
+  for (const road of roads) {
+    if (!PRIMARY_ROAD_TYPES.has(road.highway)) continue;
+    const pts = road.pointsLocal;
+    if (pts.length < 2) continue;
+    const roadHalfW = Math.max(road.widthMeters, 5.2) * 0.5;
+    const walkW = 1.5;
+
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [e1, n1] = pts[i];
+      const [e2, n2] = pts[i + 1];
+      const segLen = Math.hypot(e2 - e1, n2 - n1);
+      if (segLen < 0.5) continue;
+
+      const steps = Math.max(1, Math.ceil(segLen / 10));
+      for (let s = 0; s < steps; s++) {
+        const t1 = s / steps;
+        const t2 = (s + 1) / steps;
+        const p1 = localToThreeJs(e1 + (e2 - e1) * t1, n1 + (n2 - n1) * t1, 0);
+        const p2 = localToThreeJs(e1 + (e2 - e1) * t2, n1 + (n2 - n1) * t2, 0);
+        const dx = p2[0] - p1[0];
+        const dz = p2[2] - p1[2];
+        const len = Math.hypot(dx, dz);
+        if (len < 0.1) continue;
+        const nx = -dz / len;
+        const nz = dx / len;
+        const y1 = sampleTerrain(p1[0], p1[2]);
+        const y2 = sampleTerrain(p2[0], p2[2]);
+
+        // Left & right raised roadside footpaths
+        for (const side of [-1, 1]) {
+          const inner = roadHalfW * side;
+          const outer = (roadHalfW + walkW) * side;
+          swPos.push(
+            p1[0] + nx * inner, y1 + 0.58, p1[2] + nz * inner,
+            p1[0] + nx * outer, y1 + 0.58, p1[2] + nz * outer,
+            p2[0] + nx * inner, y2 + 0.58, p2[2] + nz * inner,
+            p2[0] + nx * outer, y2 + 0.58, p2[2] + nz * outer
+          );
+          for (let k = 0; k < 4; k++) swNorm.push(0, 1, 0);
+          if (side === 1) {
+            swIdx.push(swOff, swOff + 2, swOff + 1, swOff + 1, swOff + 2, swOff + 3);
+          } else {
+            swIdx.push(swOff, swOff + 1, swOff + 2, swOff + 1, swOff + 3, swOff + 2);
+          }
+          swOff += 4;
+        }
+
+        // Dashed centerline on alternating steps
+        if (s % 2 === 0 && len > 2.5) {
+          const cw = 0.14;
+          clPos.push(
+            p1[0] + nx * cw, y1 + 0.56, p1[2] + nz * cw,
+            p1[0] - nx * cw, y1 + 0.56, p1[2] - nz * cw,
+            p2[0] + nx * cw, y2 + 0.56, p2[2] + nz * cw,
+            p2[0] - nx * cw, y2 + 0.56, p2[2] - nz * cw
+          );
+          for (let k = 0; k < 4; k++) clNorm.push(0, 1, 0);
+          clIdx.push(clOff, clOff + 2, clOff + 1, clOff + 1, clOff + 2, clOff + 3);
+          clOff += 4;
+        }
+      }
+    }
+  }
+
+  const sidewalkGeom = new THREE.BufferGeometry();
+  sidewalkGeom.setAttribute('position', new THREE.Float32BufferAttribute(swPos, 3));
+  sidewalkGeom.setAttribute('normal', new THREE.Float32BufferAttribute(swNorm, 3));
+  sidewalkGeom.setIndex(swIdx);
+
+  const centerlineGeom = new THREE.BufferGeometry();
+  centerlineGeom.setAttribute('position', new THREE.Float32BufferAttribute(clPos, 3));
+  centerlineGeom.setAttribute('normal', new THREE.Float32BufferAttribute(clNorm, 3));
+  centerlineGeom.setIndex(clIdx);
+
+  return { sidewalkGeom, centerlineGeom };
 }
 
 function buildRoadRibbonGeometry(
@@ -308,9 +411,12 @@ export function EnvironmentLayer({
   environment,
   buildings,
   sampleTerrain,
+  nightMode = false,
 }: EnvironmentLayerProps) {
   const trunkRef = useRef<THREE.InstancedMesh>(null);
   const crownRef = useRef<THREE.InstancedMesh>(null);
+  const lampPoleRef = useRef<THREE.InstancedMesh>(null);
+  const lampBulbRef = useRef<THREE.InstancedMesh>(null);
 
   const primaryRoadGeom = useMemo(
     () => buildRoadRibbonGeometry(environment.roads, sampleTerrain, true),
@@ -321,6 +427,39 @@ export function EnvironmentLayer({
     () => buildRoadRibbonGeometry(environment.roads, sampleTerrain, false),
     [environment.roads, sampleTerrain]
   );
+
+  const { sidewalkGeom, centerlineGeom } = useMemo(
+    () => buildSidewalkAndCenterlineGeometry(environment.roads, sampleTerrain),
+    [environment.roads, sampleTerrain]
+  );
+
+  const lampInstances = useMemo(() => {
+    const lamps: { x: number; y: number; z: number }[] = [];
+    for (const r of environment.roads) {
+      if (!PRIMARY_ROAD_TYPES.has(r.highway)) continue;
+      const roadHalfW = Math.max(r.widthMeters, 5.2) * 0.5;
+      for (let i = 0; i < r.pointsLocal.length - 1; i++) {
+        const [x1, y1] = r.pointsLocal[i];
+        const [x2, y2] = r.pointsLocal[i + 1];
+        const segLen = Math.hypot(x2 - x1, y2 - y1);
+        if (segLen < 20) continue;
+        const count = Math.floor(segLen / 38);
+        const nx = -(y2 - y1) / segLen;
+        const ny = (x2 - x1) / segLen;
+        for (let k = 1; k <= count; k++) {
+          const t = k / (count + 1);
+          const side = k % 2 === 0 ? 1 : -1;
+          const off = roadHalfW + 1.1;
+          const ex = x1 + (x2 - x1) * t + nx * off * side;
+          const nyCoord = y1 + (y2 - y1) * t + ny * off * side;
+          if (Math.abs(ex) > 650 || Math.abs(nyCoord) > 850) continue;
+          const [tx, , tz] = localToThreeJs(ex, nyCoord, 0);
+          lamps.push({ x: tx, y: sampleTerrain(tx, tz) + 0.5, z: tz });
+        }
+      }
+    }
+    return lamps.slice(0, 420);
+  }, [environment.roads, sampleTerrain]);
 
   const treeInstances = useMemo(() => {
     const rand = mulberry32(202604);
@@ -454,6 +593,24 @@ export function EnvironmentLayer({
     }
   }, [treeInstances]);
 
+  useEffect(() => {
+    if (!lampPoleRef.current || !lampBulbRef.current) return;
+    const dummy = new THREE.Object3D();
+    lampInstances.forEach((l, idx) => {
+      dummy.position.set(l.x, l.y + 2.6, l.z);
+      dummy.scale.set(1, 1, 1);
+      dummy.rotation.set(0, 0, 0);
+      dummy.updateMatrix();
+      lampPoleRef.current!.setMatrixAt(idx, dummy.matrix);
+
+      dummy.position.set(l.x, l.y + 5.25, l.z);
+      dummy.updateMatrix();
+      lampBulbRef.current!.setMatrixAt(idx, dummy.matrix);
+    });
+    lampPoleRef.current.instanceMatrix.needsUpdate = true;
+    lampBulbRef.current.instanceMatrix.needsUpdate = true;
+  }, [lampInstances]);
+
   return (
     <group name="campus-environment">
       {environment.grounds.map((g) => (
@@ -469,10 +626,32 @@ export function EnvironmentLayer({
         <meshStandardMaterial color="#6b7280" roughness={0.85} metalness={0.04} side={THREE.DoubleSide} />
       </mesh>
 
+      {/* Roadside footpaths / sidewalks & dashed lane markings */}
+      <mesh geometry={sidewalkGeom} receiveShadow>
+        <meshStandardMaterial color="#d6cfc2" roughness={0.92} metalness={0.02} side={THREE.DoubleSide} />
+      </mesh>
+      <mesh geometry={centerlineGeom}>
+        <meshBasicMaterial color="#e2e8f0" side={THREE.DoubleSide} />
+      </mesh>
+
       {/* Pedestrian walkways & paths */}
       <mesh geometry={walkwayGeom} receiveShadow>
         <meshStandardMaterial color="#d6cbb8" roughness={0.9} metalness={0.02} side={THREE.DoubleSide} />
       </mesh>
+
+      {/* Instanced roadside street lamps (2 draw calls total) */}
+      {lampInstances.length > 0 && (
+        <group name="campus-street-lamps">
+          <instancedMesh ref={lampPoleRef} args={[undefined, undefined, lampInstances.length]}>
+            <cylinderGeometry args={[0.07, 0.11, 5.2, 6]} />
+            <meshStandardMaterial color="#334155" roughness={0.6} metalness={0.5} />
+          </instancedMesh>
+          <instancedMesh ref={lampBulbRef} args={[undefined, undefined, lampInstances.length]}>
+            <sphereGeometry args={[0.24, 8, 8]} />
+            <meshBasicMaterial color={nightMode ? '#fde047' : '#f1f5f9'} />
+          </instancedMesh>
+        </group>
+      )}
 
       {/* Illustrative approximate vegetation (2 instanced draw calls) */}
       {treeInstances.length > 0 && (

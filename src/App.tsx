@@ -358,14 +358,14 @@ export function App() {
         />
       )}
 
-      {/* Virtual Walk / Drive HUD */}
-      {exploreMode !== 'orbit' && (
+      {/* Virtual Drive HUD */}
+      {exploreMode === 'drive' && (
         <div className="fixed bottom-11 left-3 z-30 flex items-center gap-3 rounded-2xl border border-slate-200/85 bg-white/90 px-3.5 py-2 text-xs text-slate-800 shadow-lg backdrop-blur-md sm:left-4">
           <span className="font-semibold text-amber-700">
-            {exploreMode === 'drive' ? `Virtual Drive · ${driveSpeedKmh} km/h` : 'Virtual Walk'}
+            Virtual Drive · {driveSpeedKmh} km/h
           </span>
           <span className="hidden text-[11px] text-slate-500 sm:inline">
-            WASD / Arrows: Move · Shift: Boost · Drag: Look{exploreMode === 'drive' ? ' · Space: Brake' : ''}
+            WASD / Arrows: Drive · Shift: Boost · Space: Brake · Drag: Look
           </span>
           <button
             type="button"

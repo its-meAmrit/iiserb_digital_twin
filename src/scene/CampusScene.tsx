@@ -151,6 +151,7 @@ export function CampusScene({
           environment={environment}
           buildings={buildings}
           sampleTerrain={sampleTerrain}
+          nightMode={isEvening}
         />
 
         <group name="campus-buildings">
