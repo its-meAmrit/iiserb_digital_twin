@@ -1,7 +1,6 @@
 import {
   Box,
   Car,
-  Footprints,
   Globe,
   Info,
   Map as MapIcon,
@@ -196,7 +195,6 @@ export function TopBar({
               {(
                 [
                   ['orbit', 'Orbit', Globe],
-                  ['walk', 'Walk', Footprints],
                   ['drive', 'Drive', Car],
                 ] as const
               ).map(([m, lbl, Icon]) => {

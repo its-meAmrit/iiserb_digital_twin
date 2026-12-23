@@ -11,7 +11,7 @@ import {
   type XZPoint,
 } from '../utils/explorationPhysics';
 
-export type ExploreMode = 'orbit' | 'drive' | 'walk';
+export type ExploreMode = 'orbit' | 'drive';
 
 export interface DriveTouchInput {
   forward: number; // -1..1
@@ -42,11 +42,6 @@ const START_X = 95;
 const START_Z = 470;
 const START_YAW = 0.55; // Facing NW into campus
 
-// Start walking on Academic Spine near Central Library / Infinity / LHC
-const WALK_START_X = -15;
-const WALK_START_Z = 55;
-const WALK_EYE_HEIGHT = 1.68;
-
 export function ExploreController({
   mode,
   sampleTerrain,
@@ -71,7 +66,6 @@ export function ExploreController({
   const yawRef = useRef(START_YAW);
   const pitchRef = useRef(-0.14);
   const speedRef = useRef(0);
-  const bobPhaseRef = useRef(0);
   const keysRef = useRef<Record<string, boolean>>({});
   const dragRef = useRef<{ active: boolean; x: number; y: number }>({ active: false, x: 0, y: 0 });
   const [carVisible, setCarVisible] = useState(false);
@@ -86,13 +80,12 @@ export function ExploreController({
       return;
     }
 
-    const sx = mode === 'walk' ? WALK_START_X : START_X;
-    const sz = mode === 'walk' ? WALK_START_Z : START_Z;
+    const sx = START_X;
+    const sz = START_Z;
     posRef.current.set(sx, sampleTerrain(sx, sz), sz);
     yawRef.current = START_YAW;
-    pitchRef.current = mode === 'walk' ? 0.0 : -0.14;
+    pitchRef.current = -0.14;
     speedRef.current = 0;
-    bobPhaseRef.current = 0;
     onSpeedChange?.(0);
   }, [mode, sampleTerrain, onSpeedChange]);
 
@@ -141,7 +134,7 @@ export function ExploreController({
   }, [mode, gl]);
 
   useFrame((_, delta) => {
-    if (mode === 'orbit') return;
+    if (mode !== 'drive') return;
     const dt = Math.min(delta, 0.05);
     const keys = keysRef.current;
 
@@ -151,44 +144,6 @@ export function ExploreController({
     const forward = keyForward !== 0 ? keyForward : touch.forward;
     const turn = keyTurn !== 0 ? keyTurn : touch.turn;
     const sprint = Boolean(keys['ShiftLeft'] || keys['ShiftRight'] || touch.boost);
-
-    if (mode === 'walk') {
-      const walkSpeed = sprint ? 4.2 : 1.9;
-      yawRef.current += turn * 2.1 * dt;
-      const dirX = -Math.sin(yawRef.current);
-      const dirZ = -Math.cos(yawRef.current);
-      const curSpeed = forward * walkSpeed;
-
-      let nextX = posRef.current.x + dirX * curSpeed * dt;
-      let nextZ = posRef.current.z + dirZ * curSpeed * dt;
-
-      const bnd = constrainToCampusBoundary(nextX, nextZ, boundaryRingXZ, 1.5);
-      nextX = bnd.x;
-      nextZ = bnd.z;
-
-      const col = resolveBuildingCollision(nextX, nextZ, colliders, 0.65);
-      nextX = col.x;
-      nextZ = col.z;
-
-      posRef.current.x = nextX;
-      posRef.current.z = nextZ;
-      const groundY = sampleTerrain(nextX, nextZ);
-      posRef.current.y = groundY;
-
-      if (Math.abs(curSpeed) > 0.1) {
-        bobPhaseRef.current += dt * (sprint ? 11.5 : 7.5);
-      }
-      const bobOffset = Math.abs(curSpeed) > 0.1 ? Math.sin(bobPhaseRef.current) * 0.035 : 0;
-
-      camera.position.set(nextX, groundY + WALK_EYE_HEIGHT + bobOffset, nextZ);
-      camera.lookAt(
-        nextX + dirX * 14,
-        groundY + WALK_EYE_HEIGHT + bobOffset + Math.sin(pitchRef.current) * 10,
-        nextZ + dirZ * 14
-      );
-      onSpeedChange?.(Math.round(Math.abs(curSpeed) * 3.6));
-      return;
-    }
 
     const isBrake = Boolean(keys['Space'] || touch.brake || (forward < 0 && speedRef.current > 0.5));
     if (isBrake !== braking) setBraking(isBrake);

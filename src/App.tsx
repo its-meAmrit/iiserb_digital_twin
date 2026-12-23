@@ -459,17 +459,15 @@ export function App() {
         />
       )}
 
-      {/* Virtual Drive / First-Person Walk HUD + Mobile Touch Pad */}
-      {exploreMode !== 'orbit' && (
+      {/* Virtual Drive HUD + Mobile Touch Pad */}
+      {exploreMode === 'drive' && (
         <>
           <div className="fixed left-2.5 top-[62px] z-30 flex items-center gap-2.5 rounded-2xl border border-[#e3e6eb] bg-white/94 px-3 py-1.5 text-xs text-slate-800 shadow-lg backdrop-blur-md md:top-auto md:bottom-11 md:left-4 md:gap-3 md:px-3.5 md:py-2">
             <span className="font-semibold text-[#0f4a7e]">
-              {exploreMode === 'walk' ? `Walk · ${driveSpeedKmh} km/h` : `Drive · ${driveSpeedKmh} km/h`}
+              Drive · {driveSpeedKmh} km/h
             </span>
             <span className="hidden text-[11px] text-slate-500 md:inline">
-              {exploreMode === 'walk'
-                ? 'WASD / Arrows: Walk · Shift: Jog · Drag: Look'
-                : 'WASD / Arrows: Drive · Shift: Boost · Space: Brake · Drag: Look'}
+              WASD / Arrows: Drive · Shift: Boost · Space: Brake · Drag: Look
             </span>
             <button
               type="button"
