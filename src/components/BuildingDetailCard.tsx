@@ -25,7 +25,7 @@ export function BuildingDetailCard({
   return (
     <section
       aria-label="Selected building details"
-      className="fixed bottom-11 right-3 z-30 w-[calc(100vw-1.5rem)] max-w-sm rounded-2xl border border-slate-200/85 bg-white/92 p-4 shadow-lg backdrop-blur-md sm:right-4"
+      className="campus-scroll fixed bottom-2.5 inset-x-2.5 z-30 max-h-[54dvh] overflow-y-auto rounded-2xl border border-slate-200/85 bg-white/92 p-3.5 shadow-lg backdrop-blur-md sm:inset-x-auto sm:bottom-11 sm:right-4 sm:max-h-none sm:w-[calc(100vw-2rem)] sm:max-w-sm sm:p-4"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">

@@ -129,7 +129,7 @@ export function Sidebar({
   return (
     <aside
       aria-label="Campus explorer sidebar"
-      className="fixed bottom-11 left-3 top-16 z-20 flex w-[calc(100vw-1.5rem)] max-w-[330px] flex-col overflow-hidden rounded-2xl border border-slate-200/85 bg-white/88 shadow-lg backdrop-blur-md sm:left-4"
+      className="fixed bottom-2.5 left-2.5 right-2.5 top-14 z-20 flex flex-col overflow-hidden rounded-2xl border border-slate-200/85 bg-white/88 shadow-lg backdrop-blur-md sm:bottom-11 sm:left-4 sm:right-auto sm:top-16 sm:w-[330px]"
     >
       {/* Tabs + Mobile collapse */}
       <div className="flex items-center justify-between border-b border-slate-200/70 px-2.5 pt-2.5 pb-2">

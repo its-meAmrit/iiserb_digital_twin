@@ -4,6 +4,20 @@ import * as THREE from 'three';
 
 export type ExploreMode = 'orbit' | 'drive';
 
+export interface DriveTouchInput {
+  forward: number; // -1..1
+  turn: number; // -1..1
+  brake: boolean;
+  boost: boolean;
+}
+
+export const driveTouchState: DriveTouchInput = {
+  forward: 0,
+  turn: 0,
+  brake: false,
+  boost: false,
+};
+
 interface ExploreControllerProps {
   mode: ExploreMode;
   sampleTerrain: (x: number, z: number) => number;
@@ -101,15 +115,18 @@ export function ExploreController({
     const dt = Math.min(delta, 0.05);
     const keys = keysRef.current;
 
-    const forward = (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0) - (keys['KeyS'] || keys['ArrowDown'] ? 1 : 0);
-    const turn = (keys['KeyA'] || keys['ArrowLeft'] ? 1 : 0) - (keys['KeyD'] || keys['ArrowRight'] ? 1 : 0);
-    const sprint = keys['ShiftLeft'] || keys['ShiftRight'];
-    const isBrake = Boolean(keys['Space'] || (forward < 0 && speedRef.current > 0.5));
+    const touch = driveTouchState;
+    const keyForward = (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0) - (keys['KeyS'] || keys['ArrowDown'] ? 1 : 0);
+    const keyTurn = (keys['KeyA'] || keys['ArrowLeft'] ? 1 : 0) - (keys['KeyD'] || keys['ArrowRight'] ? 1 : 0);
+    const forward = keyForward !== 0 ? keyForward : touch.forward;
+    const turn = keyTurn !== 0 ? keyTurn : touch.turn;
+    const sprint = Boolean(keys['ShiftLeft'] || keys['ShiftRight'] || touch.boost);
+    const isBrake = Boolean(keys['Space'] || touch.brake || (forward < 0 && speedRef.current > 0.5));
     if (isBrake !== braking) setBraking(isBrake);
 
     const accel = 16.0;
     const maxSpeed = sprint ? 25.0 : 18.0;
-    if (keys['Space']) {
+    if (keys['Space'] || touch.brake) {
       speedRef.current *= Math.max(0, 1 - 6.5 * dt);
     } else if (forward !== 0) {
       speedRef.current = THREE.MathUtils.clamp(

@@ -6,7 +6,7 @@ import { GisReviewPanel } from './components/GisReviewPanel';
 import { Sidebar, type SidebarTab } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
 import type { CameraCommand } from './controls/CameraRig';
-import type { ExploreMode } from './controls/ExploreController';
+import { driveTouchState, type ExploreMode } from './controls/ExploreController';
 import { FILTERABLE_CATEGORIES } from './data/campusConstants';
 import { useCampusData } from './hooks/useCampusData';
 import { CampusScene } from './scene/CampusScene';
@@ -50,7 +50,9 @@ export function App() {
   const [mapMode, setMapMode] = useState<'all' | 'existing' | 'construction'>('all');
   const [lightingMode, setLightingMode] = useState<'day' | 'evening'>('day');
   const [shadowsEnabled, setShadowsEnabled] = useState(true);
-  const [qualityPreset, setQualityPreset] = useState<'standard' | 'high'>('high');
+  const [qualityPreset, setQualityPreset] = useState<'standard' | 'high'>(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 'standard' : 'high'
+  );
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [exploreMode, setExploreMode] = useState<ExploreMode>('orbit');
   const [driveSpeedKmh, setDriveSpeedKmh] = useState(0);
@@ -149,6 +151,9 @@ export function App() {
     (building: CampusBuildingData | null) => {
       setSelectedBuilding(building);
       if (building) {
+        if (typeof window !== 'undefined' && window.innerWidth < 768) {
+          setSidebarOpen(false);
+        }
         issueCameraCommand({
           type: 'focus',
           target: building.threePosition,
@@ -161,6 +166,9 @@ export function App() {
   const handleFocusGroundPlace = useCallback(
     (place: PlaceEntry) => {
       if (!place.localMetric) return;
+      if (typeof window !== 'undefined' && window.innerWidth < 768) {
+        setSidebarOpen(false);
+      }
       const [east, north] = place.localMetric;
       const [tx, , tz] = localToThreeJs(east, north, 0);
       const ty = sampleTerrain(tx, tz);
@@ -198,10 +206,15 @@ export function App() {
   }, [buildings, routeStartId, routeEndId, walkGraphIndex, issueCameraCommand]);
 
   return (
-    <main className={`relative h-screen w-screen overflow-hidden ${lightingMode === 'evening' ? 'night-ui bg-[#101216]' : 'bg-[#e6e8e3]'}`}>
+    <main className={`relative h-dvh w-screen overflow-hidden ${lightingMode === 'evening' ? 'night-ui bg-[#101216]' : 'bg-[#e6e8e3]'}`}>
       {/* Top Bar (with integrated camera & view controls) */}
       <TopBar
-        onOpenSearchMenu={() => setSidebarOpen(true)}
+        onOpenSearchMenu={() => {
+          setSidebarOpen(true);
+          if (typeof window !== 'undefined' && window.innerWidth < 768) {
+            setSelectedBuilding(null);
+          }
+        }}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         useGlbModels={useGlbModels}
@@ -211,7 +224,13 @@ export function App() {
         mapMode={mapMode}
         onChangeMapMode={setMapMode}
         exploreMode={exploreMode}
-        onChangeExploreMode={setExploreMode}
+        onChangeExploreMode={(m) => {
+          setExploreMode(m);
+          if (m === 'drive' && typeof window !== 'undefined' && window.innerWidth < 768) {
+            setSelectedBuilding(null);
+            setSidebarOpen(false);
+          }
+        }}
         cameraControls={
           <CameraControlsPanel
             bearingDeg={bearingDeg}
@@ -304,7 +323,7 @@ export function App() {
 
       {/* Hover Tooltip */}
       {hoveredBuilding && hoveredBuilding.id !== selectedBuilding?.id && (
-        <div className="pointer-events-none fixed left-1/2 top-16 z-30 -translate-x-1/2 rounded-full border border-slate-200/90 bg-white/92 px-3 py-1 text-xs font-medium text-slate-800 shadow-sm backdrop-blur-md">
+        <div className="pointer-events-none fixed left-1/2 top-14 z-30 -translate-x-1/2 rounded-full border border-slate-200/90 bg-white/92 px-3 py-1 text-xs font-medium text-slate-800 shadow-sm backdrop-blur-md sm:top-16">
           <span>{hoveredBuilding.name}</span>
           <span className="ml-2 text-[11px] text-slate-400">
             {hoveredBuilding.heightMeters.toFixed(1)} m
@@ -358,23 +377,94 @@ export function App() {
         />
       )}
 
-      {/* Virtual Drive HUD */}
+      {/* Virtual Drive HUD + Mobile Touch Drive Pad */}
       {exploreMode === 'drive' && (
-        <div className="fixed bottom-11 left-3 z-30 flex items-center gap-3 rounded-2xl border border-slate-200/85 bg-white/90 px-3.5 py-2 text-xs text-slate-800 shadow-lg backdrop-blur-md sm:left-4">
-          <span className="font-semibold text-amber-700">
-            Virtual Drive · {driveSpeedKmh} km/h
-          </span>
-          <span className="hidden text-[11px] text-slate-500 sm:inline">
-            WASD / Arrows: Drive · Shift: Boost · Space: Brake · Drag: Look
-          </span>
-          <button
-            type="button"
-            onClick={() => setExploreMode('orbit')}
-            className="rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-slate-800 cursor-pointer"
-          >
-            Exit (Esc)
-          </button>
-        </div>
+        <>
+          <div className="fixed bottom-3 left-2.5 z-30 flex items-center gap-2.5 rounded-2xl border border-slate-200/85 bg-white/90 px-3 py-2 text-xs text-slate-800 shadow-lg backdrop-blur-md sm:bottom-11 sm:left-4 sm:gap-3 sm:px-3.5">
+            <span className="font-semibold text-amber-700">
+              Drive · {driveSpeedKmh} km/h
+            </span>
+            <span className="hidden text-[11px] text-slate-500 sm:inline">
+              WASD / Arrows: Drive · Shift: Boost · Space: Brake · Drag: Look
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                driveTouchState.forward = 0;
+                driveTouchState.turn = 0;
+                driveTouchState.brake = false;
+                driveTouchState.boost = false;
+                setExploreMode('orbit');
+              }}
+              className="rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-slate-800 cursor-pointer"
+            >
+              Exit
+            </button>
+          </div>
+
+          {/* Mobile Touch Controls for Virtual Drive */}
+          <div className="fixed bottom-3 right-2.5 z-30 flex items-end gap-2 select-none md:hidden">
+            <div className="grid grid-cols-3 gap-1 rounded-2xl border border-slate-200/85 bg-white/90 p-1.5 shadow-lg backdrop-blur-md">
+              <div />
+              <button
+                type="button"
+                aria-label="Drive forward"
+                onPointerDown={() => { driveTouchState.forward = 1; }}
+                onPointerUp={() => { driveTouchState.forward = 0; }}
+                onPointerLeave={() => { driveTouchState.forward = 0; }}
+                onPointerCancel={() => { driveTouchState.forward = 0; }}
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-800 active:bg-[#0f4a7e] active:text-white"
+              >
+                ▲
+              </button>
+              <div />
+              <button
+                type="button"
+                aria-label="Steer left"
+                onPointerDown={() => { driveTouchState.turn = 1; }}
+                onPointerUp={() => { driveTouchState.turn = 0; }}
+                onPointerLeave={() => { driveTouchState.turn = 0; }}
+                onPointerCancel={() => { driveTouchState.turn = 0; }}
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-800 active:bg-[#0f4a7e] active:text-white"
+              >
+                ◀
+              </button>
+              <button
+                type="button"
+                aria-label="Reverse"
+                onPointerDown={() => { driveTouchState.forward = -1; }}
+                onPointerUp={() => { driveTouchState.forward = 0; }}
+                onPointerLeave={() => { driveTouchState.forward = 0; }}
+                onPointerCancel={() => { driveTouchState.forward = 0; }}
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-800 active:bg-[#0f4a7e] active:text-white"
+              >
+                ▼
+              </button>
+              <button
+                type="button"
+                aria-label="Steer right"
+                onPointerDown={() => { driveTouchState.turn = -1; }}
+                onPointerUp={() => { driveTouchState.turn = 0; }}
+                onPointerLeave={() => { driveTouchState.turn = 0; }}
+                onPointerCancel={() => { driveTouchState.turn = 0; }}
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-800 active:bg-[#0f4a7e] active:text-white"
+              >
+                ▶
+              </button>
+            </div>
+            <button
+              type="button"
+              aria-label="Brake"
+              onPointerDown={() => { driveTouchState.brake = true; }}
+              onPointerUp={() => { driveTouchState.brake = false; }}
+              onPointerLeave={() => { driveTouchState.brake = false; }}
+              onPointerCancel={() => { driveTouchState.brake = false; }}
+              className="flex h-11 items-center justify-center rounded-xl border border-[#e3e6eb] bg-white/90 px-3 text-[11px] font-semibold text-[#d71a2b] shadow-lg backdrop-blur-md active:bg-[#d71a2b] active:text-white"
+            >
+              Brake
+            </button>
+          </div>
+        </>
       )}
 
       {/* Bottom Attribution & Help */}
