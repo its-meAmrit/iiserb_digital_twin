@@ -269,7 +269,7 @@ def generate_building_object(
         # User-specified D-semicircle Flamingo Hostel (4 storeys, 13.2 m) with semicircular courtyard gap & Mess 7, sized to clear all roads
         xs = [p[0] for p in outer_pts]
         ys = [p[1] for p in outer_pts]
-        cx, cy = (min(xs) + max(xs)) * 0.5 + 8.0, (min(ys) + max(ys)) * 0.5 + 10.0
+        cx, cy = (min(xs) + max(xs)) * 0.5 + 8.0, (min(ys) + max(ys)) * 0.5 + 15.5
         ang = math.atan2(outer_pts[2][1] - outer_pts[1][1], outer_pts[2][0] - outer_pts[1][0]) + math.pi / 2.0
         cos_a, sin_a = math.cos(ang), math.sin(ang)
 
@@ -277,8 +277,8 @@ def generate_building_object(
             return [cx + lx * cos_a - ly * sin_a, cy + lx * sin_a + ly * cos_a]
 
         # Solid D-semicircle with semicircular courtyard gap inside (fits cleanly inside road-bounded parcel)
-        r_semi = 52.0
-        r_hole = 28.0
+        r_semi = 48.0
+        r_hole = 26.0
         n_arc = 24
         semi_pts = [
             rot_pt(r_semi * math.cos(math.pi * i / n_arc), -4.0 + r_semi * math.sin(math.pi * i / n_arc))
@@ -301,9 +301,9 @@ def generate_building_object(
                 _add_box(bm, (p1[0] + p2[0]) * 0.5, (p1[1] + p2[1]) * 0.5, zf, seg_l * 0.96, 0.16, 0.26, mat_idx=2, rot_z=seg_a)
 
         # Mess 7 facing the flat side of the semicircular hostel
-        mess_c = rot_pt(0.0, -18.0)
-        _add_box(bm, mess_c[0], mess_c[1], 3.2, 34.0, 16.0, 6.4, mat_idx=0, rot_z=ang)
-        _add_box(bm, mess_c[0], mess_c[1], 6.8, 35.5, 17.5, 0.8, mat_idx=1, rot_z=ang)
+        mess_c = rot_pt(0.0, -17.0)
+        _add_box(bm, mess_c[0], mess_c[1], 3.2, 32.0, 15.0, 6.4, mat_idx=0, rot_z=ang)
+        _add_box(bm, mess_c[0], mess_c[1], 6.8, 33.5, 16.5, 0.8, mat_idx=1, rot_z=ang)
 
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
         mesh = bpy.data.meshes.new(name=f"{bid}_Mesh")

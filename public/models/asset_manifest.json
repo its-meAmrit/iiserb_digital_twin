@@ -1,7 +1,7 @@
 {
   "project": "IISERB Digital Twin",
   "phase": "Phase 4 - Procedural Blender Pipeline",
-  "generatedAt": "2026-12-22T12:11:32.817744+00:00",
+  "generatedAt": "2026-12-23T05:26:05.176158+00:00",
   "blenderVersion": "4.0.2",
   "axisConvention": {
     "blender": "Z-up (+X East, +Y North, +Z Up)",
@@ -2398,14 +2398,14 @@
         "file_bytes": 69516,
         "glb_bounds_yup": {
           "min": [
-            -40.111454010009766,
+            -36.112125396728516,
             0.0,
-            -62.14152145385742
+            -63.67690658569336
           ],
           "max": [
-            36.807518005371094,
+            35.1911506652832,
             13.199999809265137,
-            41.54807662963867
+            32.04874801635742
           ]
         },
         "expected_dims_m": [
@@ -2414,12 +2414,12 @@
           76.017
         ],
         "exported_dims_m": [
-          76.919,
+          71.303,
           13.2,
-          103.69
+          95.726
         ],
-        "width_diff_m": 77.303,
-        "depth_diff_m": 27.673,
+        "width_diff_m": 82.919,
+        "depth_diff_m": 19.709,
         "height_diff_m": 0.0,
         "scale_verified": false
       }
