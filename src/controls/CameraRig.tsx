@@ -132,6 +132,11 @@ export function CameraRig({ command, enabled = true, sampleTerrain, onBearingCha
       rotateSpeed={0.75}
       panSpeed={0.9}
       zoomSpeed={1.0}
+      screenSpacePanning={false}
+      touches={{
+        ONE: THREE.TOUCH.PAN,
+        TWO: THREE.TOUCH.DOLLY_ROTATE,
+      }}
       minDistance={38}
       maxDistance={1350}
       minPolarAngle={0.05}
