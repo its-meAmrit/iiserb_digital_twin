@@ -39,14 +39,14 @@ export function TopBar({
       <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-4">
         {/* Left: Workspace, Map Mode & Search */}
         <div className="pointer-events-auto flex flex-wrap items-center gap-2">
-          <div className="flex items-center rounded-xl border border-slate-200/80 bg-white/85 p-0.5 text-[11px] font-medium shadow-sm backdrop-blur-md">
+          <div className="flex items-center rounded-xl border border-[#e3e6eb] bg-white/90 p-0.5 text-[11px] font-medium shadow-sm backdrop-blur-md">
             <button
               type="button"
               onClick={() => onChangeWorkspaceMode('3d')}
               className={`whitespace-nowrap rounded-lg px-2.5 py-1 transition cursor-pointer ${
                 workspaceMode === '3d'
-                  ? 'bg-slate-900 text-white'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#d71a2b] text-white'
+                  : 'text-[#0f1722] hover:bg-[#fdecee] hover:text-[#c21628]'
               }`}
             >
               3D Campus
@@ -56,8 +56,8 @@ export function TopBar({
               onClick={() => onChangeWorkspaceMode('gis')}
               className={`whitespace-nowrap rounded-lg px-2.5 py-1 transition cursor-pointer ${
                 workspaceMode === 'gis'
-                  ? 'bg-slate-900 text-white'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#d71a2b] text-white'
+                  : 'text-[#0f1722] hover:bg-[#fdecee] hover:text-[#c21628]'
               }`}
             >
               2D GIS Review
@@ -65,7 +65,7 @@ export function TopBar({
           </div>
 
           {workspaceMode === '3d' && (
-            <div className="flex items-center rounded-xl border border-slate-200/80 bg-white/85 p-0.5 text-[11px] font-medium shadow-sm backdrop-blur-md">
+            <div className="flex items-center rounded-xl border border-[#e3e6eb] bg-white/90 p-0.5 text-[11px] font-medium shadow-sm backdrop-blur-md">
               {(
                 [
                   ['orbit', 'Orbit', Globe],
@@ -77,7 +77,9 @@ export function TopBar({
                   type="button"
                   onClick={() => onChangeExploreMode(m)}
                   className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1 transition cursor-pointer ${
-                    exploreMode === m ? 'bg-amber-600 text-white' : 'text-slate-600 hover:text-slate-900'
+                    exploreMode === m
+                      ? 'bg-[#0f4a7e] text-white'
+                      : 'text-[#0f1722] hover:bg-[#e8f0f8] hover:text-[#0f4a7e]'
                   }`}
                 >
                   <Icon className="h-3 w-3" />
@@ -88,7 +90,7 @@ export function TopBar({
           )}
 
           {workspaceMode === '3d' && (
-            <div className="hidden items-center rounded-xl border border-slate-200/80 bg-white/85 p-0.5 text-[11px] font-medium shadow-sm backdrop-blur-md xl:flex">
+            <div className="hidden items-center rounded-xl border border-[#e3e6eb] bg-white/90 p-0.5 text-[11px] font-medium shadow-sm backdrop-blur-md xl:flex">
               {(
                 [
                   ['all', 'All'],
@@ -101,7 +103,9 @@ export function TopBar({
                   type="button"
                   onClick={() => onChangeMapMode(m)}
                   className={`whitespace-nowrap rounded-lg px-2 py-1 transition cursor-pointer ${
-                    mapMode === m ? 'bg-slate-800 text-white' : 'text-slate-600 hover:text-slate-900'
+                    mapMode === m
+                      ? 'bg-[#0f4a7e] text-white'
+                      : 'text-[#0f1722] hover:bg-[#e8f0f8] hover:text-[#0f4a7e]'
                   }`}
                 >
                   {lbl}

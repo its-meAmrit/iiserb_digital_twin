@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+:root {
+  --sdc-primary: #d71a2b;
+  --sdc-primary-hover: #b4141f;
+  --sdc-primary-text: #c21628;
+  --sdc-primary-soft: #fdecee;
+  --sdc-secondary: #0f4a7e;
+  --sdc-secondary-soft: #e8f0f8;
+  --sdc-border: #e3e6eb;
+  --sdc-text: #0f1722;
+}
+
 @layer base {
   html,
   body,
@@ -9,12 +20,15 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--sdc-text);
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
   }
 }
 
-.font-mono-num {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+.font-mono-num,
+.font-mono {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* Subtle custom scrollbars for translucent panels */
@@ -28,33 +42,34 @@
 }
 
 .campus-scroll::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.25);
+  background: rgba(15, 74, 126, 0.25);
   border-radius: 9999px;
 }
 
 .campus-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.45);
+  background: rgba(15, 74, 126, 0.45);
 }
 
-/* Night Mode UI Theme */
+/* Night Mode UI Theme (SDC Deep Navy #0b1220 / #0f1722 + Crimson #d71a2b) */
 .night-ui header .bg-white\/85,
 .night-ui footer .bg-white\/80,
 .night-ui aside.bg-white\/88,
 .night-ui section.bg-white\/92,
 .night-ui .bg-white\/92,
+.night-ui .bg-white\/90,
 .night-ui .bg-white\/85,
 .night-ui .bg-white {
-  background-color: rgba(15, 23, 42, 0.90) !important;
-  border-color: rgba(51, 65, 85, 0.85) !important;
-  color: #e2e8f0 !important;
+  background-color: rgba(11, 18, 32, 0.90) !important;
+  border-color: rgba(30, 58, 95, 0.75) !important;
+  color: #e8f0f8 !important;
 }
 
 .night-ui .bg-slate-50,
 .night-ui .bg-slate-50\/90,
 .night-ui .bg-slate-100,
 .night-ui .bg-slate-100\/80 {
-  background-color: rgba(30, 41, 59, 0.85) !important;
-  border-color: rgba(51, 65, 85, 0.7) !important;
+  background-color: rgba(15, 32, 53, 0.85) !important;
+  border-color: rgba(30, 58, 95, 0.65) !important;
 }
 
 .night-ui .text-slate-900,
@@ -75,13 +90,13 @@
 .night-ui .border-slate-200\/70,
 .night-ui .border-slate-200\/60,
 .night-ui .border-slate-300\/80 {
-  border-color: rgba(51, 65, 85, 0.8) !important;
+  border-color: rgba(30, 58, 95, 0.75) !important;
 }
 
 .night-ui input,
 .night-ui select,
 .night-ui textarea {
-  background-color: rgba(15, 23, 42, 0.92) !important;
+  background-color: rgba(15, 23, 34, 0.94) !important;
   color: #f1f5f9 !important;
-  border-color: rgba(71, 85, 105, 0.8) !important;
+  border-color: rgba(30, 58, 95, 0.85) !important;
 }

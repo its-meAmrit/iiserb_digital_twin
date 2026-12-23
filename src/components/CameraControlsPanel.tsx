@@ -121,8 +121,8 @@ export function CameraControlsPanel({
               title={item.title}
               className={`flex h-7 items-center gap-1 rounded-lg px-2 text-[11px] font-medium transition cursor-pointer ${
                 active
-                  ? 'bg-slate-900 text-white'
-                  : 'text-slate-600 hover:bg-slate-100/80'
+                  ? 'bg-[#0f4a7e] text-white'
+                  : 'text-[#0f1722] hover:bg-[#e8f0f8] hover:text-[#0f4a7e]'
               }`}
             >
               <Icon className="h-3 w-3" />
@@ -140,8 +140,8 @@ export function CameraControlsPanel({
           title={showLabels ? 'Hide 3D landmark labels (L)' : 'Show 3D landmark labels (L)'}
           className={`flex h-8 w-8 items-center justify-center border-r border-slate-200/60 transition cursor-pointer ${
             showLabels
-              ? 'bg-slate-900 text-white'
-              : 'text-slate-600 hover:bg-slate-100/80'
+              ? 'bg-[#d71a2b] text-white'
+              : 'text-[#0f1722] hover:bg-[#fdecee] hover:text-[#c21628]'
           }`}
         >
           <Tag className="h-3.5 w-3.5" />
