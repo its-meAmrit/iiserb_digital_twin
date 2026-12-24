@@ -416,20 +416,24 @@ function HilltopFlagMast({
 }: {
   sampleTerrain: (x: number, z: number) => number;
 }) {
-  // Verified Copernicus DEM eastern hilltop ridge (east=345.79, north=-333.91 -> Three x=345.79, z=333.91)
-  const fx = 345.8;
-  const fz = 333.9;
+  // Administration Building (A-09) roundabout center (way/997546592: east=100.1, north=-315.42 -> Three x=100.1, z=315.4)
+  const fx = 100.1;
+  const fz = 315.4;
   const fy = sampleTerrain(fx, fz);
 
   return (
     <group name="hilltop-flag-mast" position={[fx, fy, fz]}>
-      {/* Circular hilltop viewing plinth */}
-      <mesh position={[0, 0.35, 0]} receiveShadow castShadow>
-        <cylinderGeometry args={[7.5, 8.8, 0.9, 24]} />
+      {/* Landscaped roundabout central island + stone plinth */}
+      <mesh position={[0, 0.2, 0]} receiveShadow>
+        <cylinderGeometry args={[12.5, 13.0, 0.4, 32]} />
+        <meshStandardMaterial color="#588048" roughness={0.92} />
+      </mesh>
+      <mesh position={[0, 0.45, 0]} receiveShadow castShadow>
+        <cylinderGeometry args={[5.8, 6.6, 0.55, 24]} />
         <meshStandardMaterial color="#b9b1a1" roughness={0.88} />
       </mesh>
-      <mesh position={[0, 0.9, 0]} receiveShadow castShadow>
-        <cylinderGeometry args={[3.8, 4.4, 0.45, 24]} />
+      <mesh position={[0, 0.85, 0]} receiveShadow castShadow>
+        <cylinderGeometry args={[3.2, 3.8, 0.45, 24]} />
         <meshStandardMaterial color="#8f887b" roughness={0.85} />
       </mesh>
       {/* 100-foot (30.5 m) Flag Mast */}
@@ -437,7 +441,7 @@ function HilltopFlagMast({
         <cylinderGeometry args={[0.18, 0.38, 30.5, 10]} />
         <meshStandardMaterial color="#cbd5e1" metalness={0.7} roughness={0.25} />
       </mesh>
-      {/* Tricolour banner */}
+      {/* Tricolour banner with Ashoka Chakra */}
       <group position={[3.2, 29.5, 0]}>
         <mesh position={[0, 1.0, 0]}>
           <boxGeometry args={[6.0, 1.0, 0.08]} />
@@ -446,6 +450,14 @@ function HilltopFlagMast({
         <mesh position={[0, 0.0, 0]}>
           <boxGeometry args={[6.0, 1.0, 0.08]} />
           <meshStandardMaterial color="#f8fafc" roughness={0.6} />
+        </mesh>
+        <mesh position={[0, 0.0, 0.045]}>
+          <ringGeometry args={[0.26, 0.38, 24]} />
+          <meshBasicMaterial color="#1d4ed8" />
+        </mesh>
+        <mesh position={[0, 0.0, -0.045]} rotation={[0, Math.PI, 0]}>
+          <ringGeometry args={[0.26, 0.38, 24]} />
+          <meshBasicMaterial color="#1d4ed8" />
         </mesh>
         <mesh position={[0, -1.0, 0]}>
           <boxGeometry args={[6.0, 1.0, 0.08]} />
