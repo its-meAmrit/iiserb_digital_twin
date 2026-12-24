@@ -42,6 +42,7 @@ let cachedAsphalt: PbrTextureSet | null = null;
 let cachedConcrete: PbrTextureSet | null = null;
 let cachedBrick: PbrTextureSet | null = null;
 let cachedTerrain: PbrTextureSet | null = null;
+let cachedFoliage: PbrTextureSet | null = null;
 
 export function getAsphaltPbr(): PbrTextureSet | null {
   if (typeof document === 'undefined') return null;
@@ -242,4 +243,64 @@ export function getTerrainGrassPbr(): PbrTextureSet | null {
     roughnessMap: toTiledTexture(cRough, 48, 48, false),
   };
   return cachedTerrain;
+}
+
+export function getFoliagePbr(): PbrTextureSet | null {
+  if (typeof document === 'undefined') return null;
+  if (cachedFoliage) return cachedFoliage;
+
+  const size = 128;
+  const [cMap, ctxMap] = makeCanvas(size);
+  const [cBump, ctxBump] = makeCanvas(size);
+  const [cRough, ctxRough] = makeCanvas(size);
+
+  ctxMap.clearRect(0, 0, size, size);
+  ctxBump.fillStyle = '#505050';
+  ctxBump.fillRect(0, 0, size, size);
+  ctxRough.fillStyle = '#dcdcdc';
+  ctxRough.fillRect(0, 0, size, size);
+
+  // Draw dense overlapping botanical leaf clusters with alpha cutouts
+  for (let i = 0; i < 165; i++) {
+    const lx = seededNoise(i, 1, 131) * size;
+    const ly = seededNoise(i, 2, 137) * size;
+    const rx = 5 + seededNoise(i, 3, 139) * 8;
+    const ry = 3 + seededNoise(i, 4, 149) * 5;
+    const rot = seededNoise(i, 5, 151) * Math.PI * 2;
+    const shade = Math.round(165 + seededNoise(i, 6, 157) * 85);
+
+    for (const ox of [-size, 0, size]) {
+      for (const oy of [-size, 0, size]) {
+        const cx = lx + ox;
+        const cy = ly + oy;
+        if (cx < -16 || cx > size + 16 || cy < -16 || cy > size + 16) continue;
+
+        ctxMap.save();
+        ctxMap.translate(cx, cy);
+        ctxMap.rotate(rot);
+        ctxMap.fillStyle = `rgb(${Math.round(shade * 0.85)}, ${shade}, ${Math.round(shade * 0.78)})`;
+        ctxMap.beginPath();
+        ctxMap.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctxMap.fill();
+        ctxMap.restore();
+
+        ctxBump.save();
+        ctxBump.translate(cx, cy);
+        ctxBump.rotate(rot);
+        const bVal = 140 + Math.round(seededNoise(i, 7, 163) * 100);
+        ctxBump.fillStyle = `rgb(${bVal}, ${bVal}, ${bVal})`;
+        ctxBump.beginPath();
+        ctxBump.ellipse(0, 0, rx * 0.9, ry * 0.9, 0, 0, Math.PI * 2);
+        ctxBump.fill();
+        ctxBump.restore();
+      }
+    }
+  }
+
+  cachedFoliage = {
+    map: toTiledTexture(cMap, 2, 2, true),
+    bumpMap: toTiledTexture(cBump, 2, 2, false),
+    roughnessMap: toTiledTexture(cRough, 2, 2, false),
+  };
+  return cachedFoliage;
 }

@@ -16,6 +16,7 @@ test('Shape grammar, PBR textures, instanced details, and soft shadows are wired
   assert.match(pbrSrc, /export function getConcretePbr/);
   assert.match(pbrSrc, /export function getBrickPbr/);
   assert.match(pbrSrc, /export function getTerrainGrassPbr/);
+  assert.match(pbrSrc, /export function getFoliagePbr/);
   assert.match(instSrc, /<instancedMesh/);
   assert.match(sceneSrc, /shadows=\{shadowsEnabled \? 'soft' : false\}/);
   assert.match(sceneSrc, /shadow-radius=\{4\.5\}/);

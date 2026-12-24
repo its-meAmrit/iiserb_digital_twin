@@ -7,7 +7,7 @@ import type {
   CampusRoadData,
 } from '../types/campus';
 import { localToThreeJs } from '../utils/coordinates';
-import { getAsphaltPbr, getConcretePbr } from '../utils/pbrTextures';
+import { getAsphaltPbr, getConcretePbr, getFoliagePbr } from '../utils/pbrTextures';
 
 interface EnvironmentLayerProps {
   environment: CampusEnvironmentDataset;
@@ -58,9 +58,56 @@ function sampleSmoothRoadPolyline(pts: number[][]): [number, number][] {
   const vecs = clean.map(([e, n]) => new THREE.Vector2(e, n));
   const curve = new THREE.SplineCurve(vecs);
   (curve as unknown as { curveType?: string }).curveType = 'centripetal';
-  const divisions = Math.max(clean.length * 3, Math.min(240, Math.ceil(totalLen / 4.5)));
+  const divisions = Math.max(clean.length * 4, Math.min(280, Math.ceil(totalLen / 3.2)));
   const spaced = curve.getSpacedPoints(divisions);
   return spaced.map((v) => [v.x, v.y]);
+}
+
+interface PrimarySegXZ {
+  roadIdx: number;
+  ax: number;
+  az: number;
+  bx: number;
+  bz: number;
+  halfW: number;
+}
+
+function buildPrimaryRoadSegments(roads: CampusRoadData[]): PrimarySegXZ[] {
+  const segs: PrimarySegXZ[] = [];
+  roads.forEach((road, roadIdx) => {
+    if (!PRIMARY_ROAD_TYPES.has(road.highway) || road.pointsLocal.length < 2) return;
+    const halfW = Math.max(road.widthMeters, 5.2) * 0.5;
+    for (let i = 0; i < road.pointsLocal.length - 1; i++) {
+      const a = localToThreeJs(road.pointsLocal[i][0], road.pointsLocal[i][1], 0);
+      const b = localToThreeJs(road.pointsLocal[i + 1][0], road.pointsLocal[i + 1][1], 0);
+      segs.push({ roadIdx, ax: a[0], az: a[2], bx: b[0], bz: b[2], halfW });
+    }
+  });
+  return segs;
+}
+
+function isInsideOtherRoad(
+  px: number,
+  pz: number,
+  selfRoadIdx: number,
+  segs: PrimarySegXZ[],
+  pad: number
+): boolean {
+  for (const s of segs) {
+    if (s.roadIdx === selfRoadIdx) continue;
+    const vx = s.bx - s.ax;
+    const vz = s.bz - s.az;
+    const l2 = vx * vx + vz * vz;
+    if (l2 < 1e-4) continue;
+    const t = Math.max(0, Math.min(1, ((px - s.ax) * vx + (pz - s.az) * vz) / l2));
+    const cx = s.ax + t * vx;
+    const cz = s.az + t * vz;
+    const limit = s.halfW + pad;
+    if ((px - cx) * (px - cx) + (pz - cz) * (pz - cz) < limit * limit) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function computeMiterNormals(threePts: [number, number, number][]): [number, number, number][] {
@@ -89,7 +136,7 @@ function computeMiterNormals(threePts: [number, number, number][]): [number, num
     // Perpendicular in XZ plane
     let nx = -tz;
     let nz = tx;
-    // Clamp miter scale on sharp turns
+    // Clamp miter scale on tight curves so corners never spike or twist
     if (i > 0 && i < n - 1) {
       const dx1 = threePts[i][0] - threePts[i - 1][0];
       const dz1 = threePts[i][2] - threePts[i - 1][2];
@@ -97,8 +144,8 @@ function computeMiterNormals(threePts: [number, number, number][]): [number, num
       const segNx = -dz1 / l1;
       const segNz = dx1 / l1;
       const dot = nx * segNx + nz * segNz;
-      if (dot > 0.4) {
-        const scale = Math.min(1.5, 1 / dot);
+      if (dot > 0.35) {
+        const scale = Math.min(1.32, 1 / Math.max(0.55, dot));
         nx *= scale;
         nz *= scale;
       }
@@ -122,10 +169,12 @@ function buildSidewalkAndCenterlineGeometry(
   const clIdx: number[] = [];
   let clOff = 0;
 
-  for (const road of roads) {
-    if (!PRIMARY_ROAD_TYPES.has(road.highway)) continue;
+  const primarySegs = buildPrimaryRoadSegments(roads);
+
+  roads.forEach((road, roadIdx) => {
+    if (!PRIMARY_ROAD_TYPES.has(road.highway)) return;
     const smoothPts = sampleSmoothRoadPolyline(road.pointsLocal);
-    if (smoothPts.length < 2) continue;
+    if (smoothPts.length < 2) return;
 
     const threePts = smoothPts.map(([e, n]) => {
       const p = localToThreeJs(e, n, 0);
@@ -136,37 +185,56 @@ function buildSidewalkAndCenterlineGeometry(
     const roadHalfW = Math.max(road.widthMeters, 5.2) * 0.5;
     const walkW = 1.5;
 
-    // Continuous left & right raised footpaths along smoothed curve
+    // Left & right raised footpaths, skipping segments inside intersecting road junctions
     for (const side of [-1, 1]) {
       const inner = roadHalfW * side;
       const outer = (roadHalfW + walkW) * side;
-      const baseOff = swOff;
-      for (let i = 0; i < threePts.length; i++) {
-        const [px, py, pz] = threePts[i];
-        const [nx, , nz] = mNorms[i];
-        swPos.push(
-          px + nx * inner, py + 0.58, pz + nz * inner,
-          px + nx * outer, py + 0.58, pz + nz * outer
-        );
-        swNorm.push(0, 1, 0, 0, 1, 0);
-        if (i < threePts.length - 1) {
-          const a = baseOff + i * 2;
-          if (side === 1) {
-            swIdx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
-          } else {
-            swIdx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
-          }
+      for (let i = 0; i < threePts.length - 1; i++) {
+        const [p1x, p1y, p1z] = threePts[i];
+        const [p2x, p2y, p2z] = threePts[i + 1];
+        const [n1x, , n1z] = mNorms[i];
+        const [n2x, , n2z] = mNorms[i + 1];
+
+        const mid = (inner + outer) * 0.5;
+        const m1x = p1x + n1x * mid;
+        const m1z = p1z + n1z * mid;
+        const m2x = p2x + n2x * mid;
+        const m2z = p2z + n2z * mid;
+        if (
+          isInsideOtherRoad(m1x, m1z, roadIdx, primarySegs, 0.5) ||
+          isInsideOtherRoad(m2x, m2z, roadIdx, primarySegs, 0.5)
+        ) {
+          continue;
         }
+
+        swPos.push(
+          p1x + n1x * inner, p1y + 0.58, p1z + n1z * inner,
+          p1x + n1x * outer, p1y + 0.58, p1z + n1z * outer,
+          p2x + n2x * inner, p2y + 0.58, p2z + n2z * inner,
+          p2x + n2x * outer, p2y + 0.58, p2z + n2z * outer
+        );
+        for (let k = 0; k < 4; k++) swNorm.push(0, 1, 0);
+        if (side === 1) {
+          swIdx.push(swOff, swOff + 2, swOff + 1, swOff + 1, swOff + 2, swOff + 3);
+        } else {
+          swIdx.push(swOff, swOff + 1, swOff + 2, swOff + 1, swOff + 3, swOff + 2);
+        }
+        swOff += 4;
       }
-      swOff += threePts.length * 2;
     }
 
-    // Smooth dashed centerline
+    // Smooth dashed centerline, trimmed cleanly outside intersections
     const cw = 0.14;
     for (let i = 0; i < threePts.length - 1; i += 2) {
       const [p1x, p1y, p1z] = threePts[i];
       const [p2x, p2y, p2z] = threePts[i + 1];
       if (Math.hypot(p2x - p1x, p2z - p1z) < 1.2) continue;
+      if (
+        isInsideOtherRoad(p1x, p1z, roadIdx, primarySegs, 1.2) ||
+        isInsideOtherRoad(p2x, p2z, roadIdx, primarySegs, 1.2)
+      ) {
+        continue;
+      }
       const [n1x, , n1z] = mNorms[i];
       const [n2x, , n2z] = mNorms[i + 1];
       clPos.push(
@@ -179,7 +247,7 @@ function buildSidewalkAndCenterlineGeometry(
       clIdx.push(clOff, clOff + 2, clOff + 1, clOff + 1, clOff + 2, clOff + 3);
       clOff += 4;
     }
-  }
+  });
 
   const sidewalkGeom = new THREE.BufferGeometry();
   sidewalkGeom.setAttribute('position', new THREE.Float32BufferAttribute(swPos, 3));
@@ -241,6 +309,29 @@ function buildRoadRibbonGeometry(
       }
     }
     vertOffset += threePts.length * 2;
+
+    // Add circular asphalt junction caps at road endpoints to eliminate gaps at T-junctions & forks
+    if (isPrimary) {
+      const capSegs = 10;
+      for (const endPt of [threePts[0], threePts[threePts.length - 1]]) {
+        const [cx, cy, cz] = endPt;
+        const centerIdx = vertOffset;
+        positions.push(cx, cy + 0.004, cz);
+        normals.push(0, 1, 0);
+        uvs.push(0.5, 0.5);
+        vertOffset++;
+        for (let k = 0; k <= capSegs; k++) {
+          const a = (Math.PI * 2 * k) / capSegs;
+          positions.push(cx + Math.cos(a) * halfW, cy + 0.004, cz + Math.sin(a) * halfW);
+          normals.push(0, 1, 0);
+          uvs.push(0.5 + Math.cos(a) * 0.5, 0.5 + Math.sin(a) * 0.5);
+          vertOffset++;
+        }
+        for (let k = 0; k < capSegs; k++) {
+          indices.push(centerIdx, centerIdx + 1 + k, centerIdx + 2 + k);
+        }
+      }
+    }
   }
 
   const geom = new THREE.BufferGeometry();
@@ -472,6 +563,8 @@ export function EnvironmentLayer({
 }: EnvironmentLayerProps) {
   const trunkRef = useRef<THREE.InstancedMesh>(null);
   const crownRef = useRef<THREE.InstancedMesh>(null);
+  const leafClusterARef = useRef<THREE.InstancedMesh>(null);
+  const leafClusterBRef = useRef<THREE.InstancedMesh>(null);
   const lampPoleRef = useRef<THREE.InstancedMesh>(null);
   const lampBulbRef = useRef<THREE.InstancedMesh>(null);
 
@@ -621,33 +714,62 @@ export function EnvironmentLayer({
   }, [buildings, environment.grounds, environment.roads, sampleTerrain]);
 
   useEffect(() => {
-    if (!trunkRef.current || !crownRef.current) return;
+    if (!trunkRef.current || !crownRef.current || !leafClusterARef.current || !leafClusterBRef.current) return;
     const dummy = new THREE.Object3D();
-    const colorA = new THREE.Color('#476d41');
-    const colorB = new THREE.Color('#60874e');
+    const colorA = new THREE.Color('#3f683a');
+    const colorB = new THREE.Color('#65944f');
     const tmp = new THREE.Color();
 
     treeInstances.forEach((t, idx) => {
-      dummy.position.set(t.x, t.y + 1.4 * t.scale, t.z);
+      const yaw = t.tint * Math.PI * 2;
+      dummy.position.set(t.x, t.y + 1.45 * t.scale, t.z);
       dummy.scale.set(t.scale, t.scale, t.scale);
-      dummy.rotation.set(0, t.tint * Math.PI * 2, 0);
+      dummy.rotation.set(0, yaw, 0);
       dummy.updateMatrix();
       trunkRef.current!.setMatrixAt(idx, dummy.matrix);
 
-      dummy.position.set(t.x, t.y + 4.3 * t.scale, t.z);
-      dummy.scale.set(t.scale * 1.05, t.scale * 0.95, t.scale * 1.05);
+      // Main leafy canopy crown
+      dummy.position.set(t.x, t.y + 4.15 * t.scale, t.z);
+      dummy.scale.set(t.scale * 1.05, t.scale * 0.92, t.scale * 1.05);
+      dummy.rotation.set(0, yaw, 0);
       dummy.updateMatrix();
       crownRef.current!.setMatrixAt(idx, dummy.matrix);
 
+      // Secondary offset leaf bough A
+      dummy.position.set(
+        t.x + Math.cos(yaw) * 1.05 * t.scale,
+        t.y + 3.6 * t.scale,
+        t.z + Math.sin(yaw) * 1.05 * t.scale
+      );
+      dummy.scale.set(t.scale * 0.78, t.scale * 0.72, t.scale * 0.78);
+      dummy.rotation.set(0.2, yaw + 1.1, 0.1);
+      dummy.updateMatrix();
+      leafClusterARef.current!.setMatrixAt(idx, dummy.matrix);
+
+      // Secondary offset leaf bough B
+      dummy.position.set(
+        t.x - Math.cos(yaw + 0.6) * 0.95 * t.scale,
+        t.y + 4.65 * t.scale,
+        t.z - Math.sin(yaw + 0.6) * 0.95 * t.scale
+      );
+      dummy.scale.set(t.scale * 0.72, t.scale * 0.68, t.scale * 0.72);
+      dummy.rotation.set(-0.15, yaw + 2.3, -0.1);
+      dummy.updateMatrix();
+      leafClusterBRef.current!.setMatrixAt(idx, dummy.matrix);
+
       tmp.copy(colorA).lerp(colorB, t.tint);
       crownRef.current!.setColorAt(idx, tmp);
+      leafClusterARef.current!.setColorAt(idx, tmp.clone().offsetHSL(0.015, 0.04, 0.04));
+      leafClusterBRef.current!.setColorAt(idx, tmp.clone().offsetHSL(-0.015, 0.02, 0.07));
     });
 
     trunkRef.current.instanceMatrix.needsUpdate = true;
     crownRef.current.instanceMatrix.needsUpdate = true;
-    if (crownRef.current.instanceColor) {
-      crownRef.current.instanceColor.needsUpdate = true;
-    }
+    leafClusterARef.current.instanceMatrix.needsUpdate = true;
+    leafClusterBRef.current.instanceMatrix.needsUpdate = true;
+    if (crownRef.current.instanceColor) crownRef.current.instanceColor.needsUpdate = true;
+    if (leafClusterARef.current.instanceColor) leafClusterARef.current.instanceColor.needsUpdate = true;
+    if (leafClusterBRef.current.instanceColor) leafClusterBRef.current.instanceColor.needsUpdate = true;
   }, [treeInstances]);
 
   useEffect(() => {
@@ -670,6 +792,7 @@ export function EnvironmentLayer({
 
   const asphaltPbr = useMemo(() => getAsphaltPbr(), []);
   const concretePbr = useMemo(() => getConcretePbr(), []);
+  const foliagePbr = useMemo(() => getFoliagePbr(), []);
 
   return (
     <group name="campus-environment">
@@ -735,7 +858,7 @@ export function EnvironmentLayer({
         </group>
       )}
 
-      {/* Illustrative approximate vegetation (2 instanced draw calls) */}
+      {/* Illustrative multi-clustered leafy vegetation (4 instanced draw calls) */}
       {treeInstances.length > 0 && (
         <group name="illustrative-trees-approximate">
           <instancedMesh
@@ -743,7 +866,7 @@ export function EnvironmentLayer({
             args={[undefined, undefined, treeInstances.length]}
             castShadow
           >
-            <cylinderGeometry args={[0.22, 0.34, 2.8, 6]} />
+            <cylinderGeometry args={[0.2, 0.34, 2.9, 6]} />
             <meshStandardMaterial color="#6e5744" roughness={0.95} />
           </instancedMesh>
           <instancedMesh
@@ -752,8 +875,50 @@ export function EnvironmentLayer({
             castShadow
             receiveShadow
           >
-            <icosahedronGeometry args={[2.5, 1]} />
-            <meshStandardMaterial roughness={0.88} metalness={0.02} />
+            <dodecahedronGeometry args={[2.1, 1]} />
+            <meshStandardMaterial
+              map={foliagePbr?.map}
+              bumpMap={foliagePbr?.bumpMap}
+              bumpScale={0.18}
+              roughness={0.86}
+              metalness={0.02}
+              alphaTest={0.32}
+              side={THREE.DoubleSide}
+            />
+          </instancedMesh>
+          <instancedMesh
+            ref={leafClusterARef}
+            args={[undefined, undefined, treeInstances.length]}
+            castShadow
+            receiveShadow
+          >
+            <dodecahedronGeometry args={[1.55, 1]} />
+            <meshStandardMaterial
+              map={foliagePbr?.map}
+              bumpMap={foliagePbr?.bumpMap}
+              bumpScale={0.16}
+              roughness={0.85}
+              metalness={0.02}
+              alphaTest={0.32}
+              side={THREE.DoubleSide}
+            />
+          </instancedMesh>
+          <instancedMesh
+            ref={leafClusterBRef}
+            args={[undefined, undefined, treeInstances.length]}
+            castShadow
+            receiveShadow
+          >
+            <dodecahedronGeometry args={[1.45, 1]} />
+            <meshStandardMaterial
+              map={foliagePbr?.map}
+              bumpMap={foliagePbr?.bumpMap}
+              bumpScale={0.16}
+              roughness={0.85}
+              metalness={0.02}
+              alphaTest={0.32}
+              side={THREE.DoubleSide}
+            />
           </instancedMesh>
         </group>
       )}
