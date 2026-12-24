@@ -155,6 +155,10 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [issueCameraCommand, handleToggleFullscreen]);
 
+  const handleDroneWaypointChange = useCallback((index: number, label: string) => {
+    setDroneWaypoint({ index, label });
+  }, []);
+
   const handleSelectBuilding = useCallback(
     (building: CampusBuildingData | null) => {
       if (building && pickRouteRole) {
@@ -167,7 +171,7 @@ export function App() {
       }
       setSelectedBuilding(building);
       if (building) {
-        if (typeof window !== 'undefined' && window.innerWidth < 768) {
+        if (typeof window !== 'undefined' && window.innerWidth < 1024) {
           setSidebarOpen(false);
         }
         issueCameraCommand({
@@ -182,7 +186,7 @@ export function App() {
   const handleFocusGroundPlace = useCallback(
     (place: PlaceEntry) => {
       if (!place.localMetric) return;
-      if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      if (typeof window !== 'undefined' && window.innerWidth < 1024) {
         setSidebarOpen(false);
       }
       const [east, north] = place.localMetric;
@@ -227,7 +231,7 @@ export function App() {
       <TopBar
         onOpenSearchMenu={() => {
           setSidebarOpen(true);
-          if (typeof window !== 'undefined' && window.innerWidth < 768) {
+          if (typeof window !== 'undefined' && window.innerWidth < 1024) {
             setSelectedBuilding(null);
           }
         }}
@@ -304,9 +308,7 @@ export function App() {
           exploreMode={exploreMode}
           dronePlaying={dronePlaying}
           droneJump={droneJump}
-          onDroneWaypointChange={useCallback((index: number, label: string) => {
-            setDroneWaypoint({ index, label });
-          }, [])}
+          onDroneWaypointChange={handleDroneWaypointChange}
           onExploreSpeedChange={setDriveSpeedKmh}
           activeRoute={activeRoute}
           campusBoundaryPoints={campusBoundaryPoints}
@@ -458,7 +460,7 @@ export function App() {
             setRouteStartId(b.id);
             setSidebarTab('route');
             setSidebarOpen(true);
-            if (typeof window !== 'undefined' && window.innerWidth < 768) {
+            if (typeof window !== 'undefined' && window.innerWidth < 1024) {
               setSelectedBuilding(null);
             }
           }}
@@ -466,7 +468,7 @@ export function App() {
             setRouteEndId(b.id);
             setSidebarTab('route');
             setSidebarOpen(true);
-            if (typeof window !== 'undefined' && window.innerWidth < 768) {
+            if (typeof window !== 'undefined' && window.innerWidth < 1024) {
               setSelectedBuilding(null);
             }
           }}

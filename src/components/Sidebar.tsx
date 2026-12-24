@@ -290,8 +290,15 @@ export function Sidebar({
   activeRoute,
   routeError,
 }: SidebarProps) {
-  const [sheetState, setSheetState] = useState<'half' | 'full'>('half');
+  const [sheetState, setSheetState] = useState<'collapsed' | 'half' | 'full'>('half');
+  const swipeStartYRef = useRef<number | null>(null);
   const q = searchQuery.trim().toLowerCase();
+
+  useEffect(() => {
+    if (isOpen) {
+      setSheetState((prev) => (prev === 'collapsed' ? 'half' : prev));
+    }
+  }, [isOpen]);
 
   // Deduplicate multi-part buildings by officialCode (keeping largest footprint)
   const primaryBuildings = useMemo(() => {
@@ -336,29 +343,79 @@ export function Sidebar({
 
   if (!isOpen) return null;
 
+  const stepSheetUp = () =>
+    setSheetState((s) => (s === 'collapsed' ? 'half' : 'full'));
+  const stepSheetDown = () =>
+    setSheetState((s) => (s === 'full' ? 'half' : 'collapsed'));
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    swipeStartYRef.current = e.touches[0]?.clientY ?? null;
+  };
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (swipeStartYRef.current === null) return;
+    const endY = e.changedTouches[0]?.clientY ?? swipeStartYRef.current;
+    const dy = endY - swipeStartYRef.current;
+    swipeStartYRef.current = null;
+    if (dy < -32) stepSheetUp();
+    else if (dy > 32) stepSheetDown();
+  };
+
   return (
     <aside
       aria-label="Campus explorer sidebar"
-      className={`fixed inset-x-0 bottom-0 z-20 flex flex-col overflow-hidden rounded-t-2xl border-t border-[#e3e6eb] bg-white/95 shadow-2xl backdrop-blur-md transition-[height] duration-200 sm:inset-x-auto sm:bottom-11 sm:left-4 sm:top-16 sm:h-auto sm:w-[340px] sm:rounded-2xl sm:border ${
-        sheetState === 'full' ? 'h-[calc(100dvh-66px)]' : 'h-[50dvh]'
+      className={`fixed inset-x-0 bottom-0 z-20 flex flex-col overflow-hidden rounded-t-2xl border-t border-[#e3e6eb] bg-white/95 shadow-2xl backdrop-blur-md transition-[height] duration-200 sm:inset-x-auto sm:bottom-11 sm:left-4 sm:top-16 sm:h-auto sm:w-[320px] xl:w-[340px] sm:rounded-2xl sm:border ${
+        sheetState === 'full'
+          ? 'h-[calc(100dvh-66px)]'
+          : sheetState === 'collapsed'
+          ? 'h-[56px]'
+          : 'h-[50dvh]'
       }`}
     >
-      {/* Mobile Bottom-Sheet Handle & Snap Toggle (< sm) */}
-      <div className="flex items-center justify-between border-b border-slate-200/60 px-3 py-1 sm:hidden">
-        <button
-          type="button"
-          onClick={() => setSheetState((s) => (s === 'half' ? 'full' : 'half'))}
-          aria-label={sheetState === 'half' ? 'Expand sidebar to full height' : 'Shrink sidebar to half height'}
-          className="flex min-h-[36px] flex-1 items-center justify-center gap-1.5 text-[11px] font-medium text-slate-600 cursor-pointer"
-        >
-          <span className="h-1 w-9 rounded-full bg-slate-300" />
-          {sheetState === 'half' ? (
-            <ChevronUp className="h-3.5 w-3.5" />
-          ) : (
-            <ChevronDown className="h-3.5 w-3.5" />
+      {/* Mobile 3-State Bottom-Sheet Handle, Touch Swipe & Button Alternatives (< sm) */}
+      <div
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="flex min-h-[52px] sm:min-h-0 items-center justify-between gap-1.5 border-b border-slate-200/60 px-2.5 py-1 sm:hidden touch-pan-y"
+      >
+        <div className="flex items-center gap-2 pl-1">
+          <span className="h-1.5 w-8 rounded-full bg-slate-300" aria-hidden="true" />
+          <span className="text-xs font-semibold text-slate-700">
+            {sheetState === 'collapsed' ? 'Explorer (Minimized)' : 'Campus Explorer'}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-1">
+          {sheetState !== 'collapsed' && (
+            <button
+              type="button"
+              onClick={stepSheetDown}
+              aria-label={sheetState === 'full' ? 'Restore bottom sheet to half height' : 'Minimize bottom sheet'}
+              className="flex h-10 items-center gap-1 rounded-lg border border-[#e3e6eb] bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+            >
+              <ChevronDown className="h-3.5 w-3.5" />
+              <span>{sheetState === 'full' ? 'Half' : 'Minimize'}</span>
+            </button>
           )}
-          <span>{sheetState === 'half' ? 'Expand' : 'Half'}</span>
-        </button>
+          {sheetState !== 'full' && (
+            <button
+              type="button"
+              onClick={stepSheetUp}
+              aria-label={sheetState === 'collapsed' ? 'Open bottom sheet to half height' : 'Expand bottom sheet to full height'}
+              className="flex h-10 items-center gap-1 rounded-lg bg-[#0f4a7e] px-2.5 text-xs font-medium text-white hover:bg-[#0d3e6a] cursor-pointer"
+            >
+              <ChevronUp className="h-3.5 w-3.5" />
+              <span>{sheetState === 'collapsed' ? 'Half' : 'Expand'}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close sidebar"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 cursor-pointer"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
       </div>
 
       {/* Tabs + Collapse */}

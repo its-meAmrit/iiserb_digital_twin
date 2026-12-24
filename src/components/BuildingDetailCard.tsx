@@ -29,14 +29,14 @@ export function BuildingDetailCard({
   return (
     <section
       aria-label="Selected building details"
-      className="campus-scroll fixed bottom-2.5 inset-x-2.5 z-30 max-h-[58dvh] overflow-y-auto rounded-2xl border border-[#e3e6eb] bg-white/95 p-3.5 shadow-xl backdrop-blur-md sm:inset-x-auto sm:bottom-11 sm:right-4 sm:max-h-[75dvh] sm:w-[calc(100vw-2rem)] sm:max-w-sm sm:p-4"
+      className="campus-scroll fixed bottom-2.5 inset-x-2.5 z-30 max-h-[58dvh] overflow-y-auto rounded-2xl border border-[#e3e6eb] bg-white/95 p-3.5 shadow-xl backdrop-blur-md sm:inset-x-auto sm:bottom-11 sm:right-4 sm:max-h-[75dvh] sm:w-[calc(100vw-2rem)] sm:max-w-[340px] xl:max-w-sm sm:p-4"
     >
       {/* Header */}
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
             <span
-              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium"
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium"
               style={{ backgroundColor: meta.badgeBg, color: meta.badgeText }}
             >
               <span
@@ -46,13 +46,13 @@ export function BuildingDetailCard({
               {meta.shortLabel}
             </span>
             {building.officialCode && (
-              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono-num text-[11px] font-semibold text-slate-700">
+              <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono-num text-xs font-semibold text-slate-700">
                 {building.officialCode}
               </span>
             )}
             {building.status && (
               <span
-                className={`rounded-md px-1.5 py-0.5 text-[11px] font-medium ${
+                className={`rounded-md px-2 py-0.5 text-xs font-medium ${
                   building.status === 'under_construction'
                     ? 'bg-sky-50 text-sky-700'
                     : 'bg-slate-100 text-slate-600'
