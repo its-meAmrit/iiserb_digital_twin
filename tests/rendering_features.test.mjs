@@ -44,3 +44,18 @@ test('Main Gate architectural model is wired for E-07 Security Office & Main Gat
   assert.match(meshSrc, /import \{ MainGateModel \} from '\.\/MainGateModel'/);
   assert.match(meshSrc, /building\.officialCode === 'E-07'/);
 });
+
+test('Campus boundary wall with fencing and terrain bounds clipping are wired', () => {
+  const wallSrc = fs.readFileSync(path.join(ROOT, 'src/scene/CampusBoundaryWall.tsx'), 'utf8');
+  const boundsSrc = fs.readFileSync(path.join(ROOT, 'src/utils/terrainBounds.ts'), 'utf8');
+  const sceneSrc = fs.readFileSync(path.join(ROOT, 'src/scene/CampusScene.tsx'), 'utf8');
+  const envSrc = fs.readFileSync(path.join(ROOT, 'src/scene/EnvironmentLayer.tsx'), 'utf8');
+
+  assert.match(wallSrc, /export function CampusBoundaryWall/);
+  assert.match(wallSrc, /clipSegmentToBoundsXZ/);
+  assert.match(boundsSrc, /export function clipRoadToBounds/);
+  assert.match(boundsSrc, /export function computeTerrainBoundsXZ/);
+  assert.match(sceneSrc, /<CampusBoundaryWall/);
+  assert.match(sceneSrc, /inBoundsBuildings/);
+  assert.match(envSrc, /clipRoadToBounds/);
+});

@@ -8,11 +8,17 @@ import type {
 } from '../types/campus';
 import { localToThreeJs } from '../utils/coordinates';
 import { getAsphaltPbr, getConcretePbr, getFoliagePbr } from '../utils/pbrTextures';
+import {
+  clipRoadToBounds,
+  computeTerrainBoundsXZ,
+  isPointInBoundsXZ,
+} from '../utils/terrainBounds';
 import { SportsMarkings } from './SportsMarkings';
 
 interface EnvironmentLayerProps {
   environment: CampusEnvironmentDataset;
   buildings: CampusBuildingData[];
+  campusBoundaryPoints?: [number, number, number][];
   sampleTerrain: (x: number, z: number) => number;
   nightMode?: boolean;
 }
@@ -495,6 +501,7 @@ function pointInPolygon2D(x: number, y: number, poly: [number, number][]): boole
 export function EnvironmentLayer({
   environment,
   buildings,
+  campusBoundaryPoints = [],
   sampleTerrain,
   nightMode = false,
 }: EnvironmentLayerProps) {
@@ -505,24 +512,34 @@ export function EnvironmentLayer({
   const lampPoleRef = useRef<THREE.InstancedMesh>(null);
   const lampBulbRef = useRef<THREE.InstancedMesh>(null);
 
+  const terrainBounds = useMemo(
+    () => computeTerrainBoundsXZ(environment.terrain),
+    [environment.terrain]
+  );
+
+  const clippedRoads = useMemo(
+    () => environment.roads.flatMap((r) => clipRoadToBounds(r, terrainBounds)),
+    [environment.roads, terrainBounds]
+  );
+
   const primaryRoadGeom = useMemo(
-    () => buildRoadRibbonGeometry(environment.roads, sampleTerrain, true),
-    [environment.roads, sampleTerrain]
+    () => buildRoadRibbonGeometry(clippedRoads, sampleTerrain, true),
+    [clippedRoads, sampleTerrain]
   );
 
   const walkwayGeom = useMemo(
-    () => buildRoadRibbonGeometry(environment.roads, sampleTerrain, false),
-    [environment.roads, sampleTerrain]
+    () => buildRoadRibbonGeometry(clippedRoads, sampleTerrain, false),
+    [clippedRoads, sampleTerrain]
   );
 
   const { sidewalkGeom, centerlineGeom } = useMemo(
-    () => buildSidewalkAndCenterlineGeometry(environment.roads, sampleTerrain),
-    [environment.roads, sampleTerrain]
+    () => buildSidewalkAndCenterlineGeometry(clippedRoads, sampleTerrain),
+    [clippedRoads, sampleTerrain]
   );
 
   const lampInstances = useMemo(() => {
     const lamps: { x: number; y: number; z: number }[] = [];
-    for (const r of environment.roads) {
+    for (const r of clippedRoads) {
       if (!PRIMARY_ROAD_TYPES.has(r.highway)) continue;
       const roadHalfW = Math.max(r.widthMeters, 5.2) * 0.5;
       for (let i = 0; i < r.pointsLocal.length - 1; i++) {
@@ -539,14 +556,14 @@ export function EnvironmentLayer({
           const off = roadHalfW + 1.1;
           const ex = x1 + (x2 - x1) * t + nx * off * side;
           const nyCoord = y1 + (y2 - y1) * t + ny * off * side;
-          if (Math.abs(ex) > 650 || Math.abs(nyCoord) > 850) continue;
           const [tx, , tz] = localToThreeJs(ex, nyCoord, 0);
+          if (!isPointInBoundsXZ(tx, tz, terrainBounds)) continue;
           lamps.push({ x: tx, y: sampleTerrain(tx, tz) + 0.5, z: tz });
         }
       }
     }
     return lamps.slice(0, 420);
-  }, [environment.roads, sampleTerrain]);
+  }, [clippedRoads, terrainBounds, sampleTerrain]);
 
   const treeInstances = useMemo(() => {
     const rand = mulberry32(202604);
@@ -568,7 +585,13 @@ export function EnvironmentLayer({
       (g) => g.kind === 'sports' || g.kind === 'water'
     );
 
+    const boundaryPoly2D: [number, number][] = campusBoundaryPoints.map(([x, , z]) => [x, -z]);
+
     const isClear = (east: number, north: number): boolean => {
+      if (!isPointInBoundsXZ(east, -north, terrainBounds)) return false;
+      if (boundaryPoly2D.length >= 3 && !pointInPolygon2D(east, north, boundaryPoly2D)) {
+        return false;
+      }
       for (const bb of buildingBoxes) {
         if (east >= bb.minX && east <= bb.maxX && north >= bb.minY && north <= bb.maxY) {
           if (pointInPolygon2D(east, north, bb.poly)) return false;
@@ -598,7 +621,7 @@ export function EnvironmentLayer({
     };
 
     // 1. Avenue trees along campus roads & Design Street walkways
-    for (const r of environment.roads) {
+    for (const r of clippedRoads) {
       if (!['residential', 'service', 'footway', 'unclassified'].includes(r.highway)) continue;
       for (let i = 0; i < r.pointsLocal.length - 1; i++) {
         const [x1, y1] = r.pointsLocal[i];
@@ -648,7 +671,7 @@ export function EnvironmentLayer({
     }
 
     return candidates.slice(0, 780);
-  }, [buildings, environment.grounds, environment.roads, sampleTerrain]);
+  }, [buildings, environment.grounds, clippedRoads, terrainBounds, campusBoundaryPoints, sampleTerrain]);
 
   useEffect(() => {
     if (!trunkRef.current || !crownRef.current || !leafClusterARef.current || !leafClusterBRef.current) return;

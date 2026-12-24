@@ -1,12 +1,14 @@
-import { Suspense } from 'react';
-import { Environment, Lightformer, Line } from '@react-three/drei';
+import { Suspense, useMemo } from 'react';
+import { Environment, Lightformer } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
 import { CameraRig, type CameraCommand } from '../controls/CameraRig';
 import { ExploreController, type ExploreMode } from '../controls/ExploreController';
 import { INITIAL_CAMERA_POSITION } from '../data/campusConstants';
 import type { CampusBuildingData, CampusEnvironmentDataset, RouteResult } from '../types/campus';
+import { computeTerrainBoundsXZ, isPointInBoundsXZ } from '../utils/terrainBounds';
 import { BuildingMesh } from './BuildingMesh';
+import { CampusBoundaryWall } from './CampusBoundaryWall';
 import { CampusLabels } from './CampusLabels';
 import { EnvironmentLayer } from './EnvironmentLayer';
 import { InstancedCampusDetails } from './InstancedCampusDetails';
@@ -66,6 +68,17 @@ export function CampusScene({
 }: CampusSceneProps) {
   const isEvening = lightingMode === 'evening';
   const shadowSize = qualityPreset === 'high' ? 2048 : 1024;
+  const terrainBounds = useMemo(
+    () => computeTerrainBoundsXZ(environment.terrain),
+    [environment.terrain]
+  );
+  const inBoundsBuildings = useMemo(
+    () =>
+      buildings.filter((b) =>
+        isPointInBoundsXZ(b.threePosition[0], b.threePosition[2], terrainBounds)
+      ),
+    [buildings, terrainBounds]
+  );
 
   return (
     <Canvas
@@ -145,31 +158,30 @@ export function CampusScene({
       <Suspense fallback={null}>
         <TerrainMesh terrain={environment.terrain} grounds={environment.grounds} />
         {campusBoundaryPoints.length >= 2 && (
-          <Line
-            points={campusBoundaryPoints}
-            color="#334155"
-            lineWidth={1.6}
-            dashed
-            dashSize={12}
-            gapSize={8}
+          <CampusBoundaryWall
+            campusBoundaryPoints={campusBoundaryPoints}
+            terrainBounds={terrainBounds}
+            sampleTerrain={sampleTerrain}
           />
         )}
 
         <EnvironmentLayer
           environment={environment}
-          buildings={buildings}
+          buildings={inBoundsBuildings}
+          campusBoundaryPoints={campusBoundaryPoints}
           sampleTerrain={sampleTerrain}
           nightMode={isEvening}
         />
 
         <InstancedCampusDetails
-          buildings={buildings}
+          buildings={inBoundsBuildings}
           roads={environment.roads}
+          terrainBounds={terrainBounds}
           sampleTerrain={sampleTerrain}
         />
 
         <group name="campus-buildings">
-          {buildings.map((b) => (
+          {inBoundsBuildings.map((b) => (
             <BuildingMesh
               key={b.id}
               building={b}

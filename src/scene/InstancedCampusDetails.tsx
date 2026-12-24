@@ -2,10 +2,12 @@ import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import type { CampusBuildingData, CampusRoadData } from '../types/campus';
 import { localToThreeJs } from '../utils/coordinates';
+import { isPointInBoundsXZ, type TerrainBoundsXZ } from '../utils/terrainBounds';
 
 interface InstancedCampusDetailsProps {
   buildings: CampusBuildingData[];
   roads: CampusRoadData[];
+  terrainBounds: TerrainBoundsXZ;
   sampleTerrain: (x: number, z: number) => number;
 }
 
@@ -17,6 +19,7 @@ interface InstancedCampusDetailsProps {
 export function InstancedCampusDetails({
   buildings,
   roads,
+  terrainBounds,
   sampleTerrain,
 }: InstancedCampusDetailsProps) {
   const solarRef = useRef<THREE.InstancedMesh>(null);
@@ -64,13 +67,14 @@ export function InstancedCampusDetails({
         if (seen.has(key)) continue;
         seen.add(key);
         const [tx, , tz] = localToThreeJs(be, bn, 0);
+        if (!isPointInBoundsXZ(tx, tz, terrainBounds)) continue;
         items.push({ x: tx, y: sampleTerrain(tx, tz) + 0.56, z: tz });
         if (items.length >= 160) break;
       }
       if (items.length >= 160) break;
     }
     return items;
-  }, [roads, sampleTerrain]);
+  }, [roads, terrainBounds, sampleTerrain]);
 
   useLayoutEffect(() => {
     const dummy = new THREE.Object3D();
