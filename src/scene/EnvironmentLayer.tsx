@@ -7,6 +7,7 @@ import type {
   CampusRoadData,
 } from '../types/campus';
 import { localToThreeJs } from '../utils/coordinates';
+import { getAsphaltPbr, getConcretePbr } from '../utils/pbrTextures';
 
 interface EnvironmentLayerProps {
   environment: CampusEnvironmentDataset;
@@ -200,6 +201,7 @@ function buildRoadRibbonGeometry(
 ): THREE.BufferGeometry {
   const positions: number[] = [];
   const normals: number[] = [];
+  const uvs: number[] = [];
   const indices: number[] = [];
   let vertOffset = 0;
 
@@ -220,14 +222,19 @@ function buildRoadRibbonGeometry(
     const mNorms = computeMiterNormals(threePts);
 
     const baseOff = vertOffset;
+    let distAcc = 0;
     for (let i = 0; i < threePts.length; i++) {
       const [px, py, pz] = threePts[i];
+      if (i > 0) {
+        distAcc += Math.hypot(px - threePts[i - 1][0], pz - threePts[i - 1][2]);
+      }
       const [nx, , nz] = mNorms[i];
       positions.push(
         px + nx * halfW, py, pz + nz * halfW,
         px - nx * halfW, py, pz - nz * halfW
       );
       normals.push(0, 1, 0, 0, 1, 0);
+      uvs.push(0, distAcc * 0.14, 1, distAcc * 0.14);
       if (i < threePts.length - 1) {
         const a = baseOff + i * 2;
         indices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
@@ -239,6 +246,7 @@ function buildRoadRibbonGeometry(
   const geom = new THREE.BufferGeometry();
   geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   geom.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  geom.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
   geom.setIndex(indices);
   return geom;
 }
@@ -660,6 +668,9 @@ export function EnvironmentLayer({
     lampBulbRef.current.instanceMatrix.needsUpdate = true;
   }, [lampInstances]);
 
+  const asphaltPbr = useMemo(() => getAsphaltPbr(), []);
+  const concretePbr = useMemo(() => getConcretePbr(), []);
+
   return (
     <group name="campus-environment">
       {environment.grounds.map((g) => (
@@ -670,14 +681,30 @@ export function EnvironmentLayer({
 
       <HilltopFlagMast sampleTerrain={sampleTerrain} />
 
-      {/* Paved campus roads with subtle shoulder/curb */}
+      {/* Paved campus roads with Asphalt PBR */}
       <mesh geometry={primaryRoadGeom} receiveShadow>
-        <meshStandardMaterial color="#6b7280" roughness={0.85} metalness={0.04} side={THREE.DoubleSide} />
+        <meshStandardMaterial
+          color="#565d6b"
+          map={asphaltPbr?.map}
+          bumpMap={asphaltPbr?.bumpMap}
+          bumpScale={0.08}
+          roughnessMap={asphaltPbr?.roughnessMap}
+          roughness={0.86}
+          metalness={0.05}
+          side={THREE.DoubleSide}
+        />
       </mesh>
 
       {/* Roadside footpaths / sidewalks & dashed lane markings */}
       <mesh geometry={sidewalkGeom} receiveShadow>
-        <meshStandardMaterial color="#d6cfc2" roughness={0.92} metalness={0.02} side={THREE.DoubleSide} />
+        <meshStandardMaterial
+          color="#d6cfc2"
+          map={concretePbr?.map}
+          roughnessMap={concretePbr?.roughnessMap}
+          roughness={0.92}
+          metalness={0.02}
+          side={THREE.DoubleSide}
+        />
       </mesh>
       <mesh geometry={centerlineGeom}>
         <meshBasicMaterial color="#e2e8f0" side={THREE.DoubleSide} />
@@ -685,7 +712,13 @@ export function EnvironmentLayer({
 
       {/* Pedestrian walkways & paths */}
       <mesh geometry={walkwayGeom} receiveShadow>
-        <meshStandardMaterial color="#d6cbb8" roughness={0.9} metalness={0.02} side={THREE.DoubleSide} />
+        <meshStandardMaterial
+          color="#d6cbb8"
+          map={concretePbr?.map}
+          roughness={0.9}
+          metalness={0.02}
+          side={THREE.DoubleSide}
+        />
       </mesh>
 
       {/* Instanced roadside street lamps (2 draw calls total) */}

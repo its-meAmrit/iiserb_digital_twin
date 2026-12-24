@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import * as THREE from 'three';
 import type { CampusEnvironmentDataset, CampusGroundData } from '../types/campus';
 import { createTerrainSampler } from '../utils/coordinates';
+import { getTerrainGrassPbr } from '../utils/pbrTextures';
 
 interface TerrainMeshProps {
   terrain: CampusEnvironmentDataset['terrain'];
@@ -108,10 +109,20 @@ export function TerrainMesh({ terrain, grounds }: TerrainMeshProps) {
     return { surfaceGeom: geom, baseSkirtGeom: skirt };
   }, [terrain, grounds]);
 
+  const pbr = useMemo(() => getTerrainGrassPbr(), []);
+
   return (
     <group name="campus-terrain">
       <mesh geometry={surfaceGeom} receiveShadow>
-        <meshStandardMaterial vertexColors roughness={0.93} metalness={0.02} />
+        <meshStandardMaterial
+          vertexColors
+          map={pbr?.map}
+          bumpMap={pbr?.bumpMap}
+          bumpScale={0.28}
+          roughnessMap={pbr?.roughnessMap}
+          roughness={0.94}
+          metalness={0.02}
+        />
       </mesh>
       <mesh geometry={baseSkirtGeom}>
         <meshStandardMaterial color="#b9b5aa" roughness={0.9} metalness={0.05} />

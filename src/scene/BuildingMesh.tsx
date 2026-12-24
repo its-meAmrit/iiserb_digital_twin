@@ -3,6 +3,8 @@ import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { CATEGORY_META } from '../data/campusConstants';
 import type { CampusBuildingData } from '../types/campus';
+import { getBrickPbr, getConcretePbr } from '../utils/pbrTextures';
+import { deriveBuildingGrammar } from '../utils/shapeGrammar';
 
 interface BuildingMeshProps {
   building: CampusBuildingData;
@@ -92,7 +94,9 @@ function ProceduralFallbackMassing({
   isHovered: boolean;
   isDimmed: boolean;
 }) {
-  const { bodyGeom, roofGeom } = useMemo(() => {
+  const grammar = useMemo(() => deriveBuildingGrammar(building), [building]);
+
+  const { plinthGeom, bodyGeom, bandGeoms, roofGeom, coreGeom } = useMemo(() => {
     const shape = new THREE.Shape();
     const pts = building.footprintLocalRel;
     if (pts.length >= 3) {
@@ -115,21 +119,55 @@ function ProceduralFallbackMassing({
       }
     }
 
+    const bodyHeight = Math.max(1.8, building.heightMeters - grammar.plinthHeight - grammar.parapetHeight);
+
+    const plinth = new THREE.ExtrudeGeometry(shape, {
+      depth: grammar.plinthHeight,
+      bevelEnabled: true,
+      bevelThickness: 0.04,
+      bevelSize: 0.12,
+      bevelSegments: 1,
+    });
+    plinth.rotateX(-Math.PI / 2);
+
     const body = new THREE.ExtrudeGeometry(shape, {
-      depth: building.heightMeters,
+      depth: bodyHeight,
       bevelEnabled: false,
     });
     body.rotateX(-Math.PI / 2);
+    body.translate(0, grammar.plinthHeight, 0);
+
+    const bands = grammar.floorBandHeights.map((yBand) => {
+      const band = new THREE.ExtrudeGeometry(shape, {
+        depth: 0.16,
+        bevelEnabled: true,
+        bevelThickness: 0.02,
+        bevelSize: 0.1,
+        bevelSegments: 1,
+      });
+      band.rotateX(-Math.PI / 2);
+      band.translate(0, yBand, 0);
+      return band;
+    });
 
     const roof = new THREE.ExtrudeGeometry(shape, {
-      depth: 0.45,
-      bevelEnabled: false,
+      depth: grammar.parapetHeight,
+      bevelEnabled: true,
+      bevelThickness: 0.04,
+      bevelSize: 0.08,
+      bevelSegments: 1,
     });
     roof.rotateX(-Math.PI / 2);
-    roof.translate(0, building.heightMeters, 0);
+    roof.translate(0, grammar.plinthHeight + bodyHeight, 0);
 
-    return { bodyGeom: body, roofGeom: roof };
-  }, [building.footprintLocalRel, building.holesLocalRel, building.heightMeters]);
+    let core: THREE.BoxGeometry | null = null;
+    if (grammar.hasRoofCore) {
+      core = new THREE.BoxGeometry(...grammar.roofCoreDims);
+      core.translate(0, building.heightMeters + grammar.roofCoreDims[1] * 0.5, 0);
+    }
+
+    return { plinthGeom: plinth, bodyGeom: body, bandGeoms: bands, roofGeom: roof, coreGeom: core };
+  }, [building.footprintLocalRel, building.holesLocalRel, building.heightMeters, grammar]);
 
   const meta = CATEGORY_META[building.category];
   const isUncertain =
@@ -137,6 +175,12 @@ function ProceduralFallbackMassing({
     building.status === 'uncertain' ||
     building.status === 'proposed';
   const isUnderConst = building.status === 'under_construction';
+
+  const facadePbr = useMemo(
+    () => (grammar.materialKind === 'brick' ? getBrickPbr() : getConcretePbr()),
+    [grammar.materialKind]
+  );
+  const concretePbr = useMemo(() => getConcretePbr(), []);
 
   const baseColor = isUncertain
     ? '#94a3b8'
@@ -149,24 +193,56 @@ function ProceduralFallbackMassing({
 
   return (
     <group>
+      {/* Rule 1: Plinth */}
+      <mesh geometry={plinthGeom} castShadow={!isUncertain} receiveShadow>
+        <meshStandardMaterial
+          color={isUncertain ? '#cbd5e1' : '#8d867a'}
+          map={concretePbr?.map}
+          roughnessMap={concretePbr?.roughnessMap}
+          roughness={0.88}
+          metalness={0.03}
+          transparent={isTransparent}
+          opacity={opacity}
+        />
+      </mesh>
+      {/* Rule 2: Facade Body with Brick/Concrete PBR */}
       <mesh geometry={bodyGeom} castShadow={!isUncertain} receiveShadow>
         <meshStandardMaterial
           color={color}
+          map={!isUncertain && !isUnderConst ? facadePbr?.map : undefined}
+          bumpMap={!isUncertain && !isUnderConst ? facadePbr?.bumpMap : undefined}
+          bumpScale={0.12}
+          roughnessMap={!isUncertain && !isUnderConst ? facadePbr?.roughnessMap : undefined}
           roughness={isUncertain ? 0.92 : 0.78}
           metalness={0.05}
           transparent={isTransparent}
           opacity={opacity}
         />
       </mesh>
+      {/* Rule 3: Floor-band Cornices / Chajjas */}
+      {!isUncertain &&
+        !isUnderConst &&
+        bandGeoms.map((bg, idx) => (
+          <mesh key={idx} geometry={bg} castShadow receiveShadow>
+            <meshStandardMaterial color="#d4cec3" roughness={0.82} metalness={0.04} />
+          </mesh>
+        ))}
+      {/* Rule 4: Parapet Crown & Rooftop MEP/Stair Core */}
       <mesh geometry={roofGeom} castShadow={!isUncertain} receiveShadow>
         <meshStandardMaterial
           color={isUncertain ? '#cbd5e1' : isUnderConst ? '#93c5fd' : '#d8d2c7'}
+          map={concretePbr?.map}
           roughness={0.85}
           metalness={0.04}
           transparent={isTransparent}
           opacity={opacity}
         />
       </mesh>
+      {coreGeom && (
+        <mesh geometry={coreGeom} castShadow receiveShadow>
+          <meshStandardMaterial color="#cfc8bc" map={concretePbr?.map} roughness={0.84} metalness={0.06} />
+        </mesh>
+      )}
       {(isUncertain || isUnderConst) && (
         <mesh geometry={bodyGeom}>
           <meshBasicMaterial

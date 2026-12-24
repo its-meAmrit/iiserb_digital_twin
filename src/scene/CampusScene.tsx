@@ -9,6 +9,7 @@ import type { CampusBuildingData, CampusEnvironmentDataset, RouteResult } from '
 import { BuildingMesh } from './BuildingMesh';
 import { CampusLabels } from './CampusLabels';
 import { EnvironmentLayer } from './EnvironmentLayer';
+import { InstancedCampusDetails } from './InstancedCampusDetails';
 import { RouteVisualizer } from './RouteVisualizer';
 import { TerrainMesh } from './TerrainMesh';
 
@@ -68,7 +69,7 @@ export function CampusScene({
 
   return (
     <Canvas
-      shadows={shadowsEnabled}
+      shadows={shadowsEnabled ? 'soft' : false}
       dpr={qualityPreset === 'high' ? [1, 2] : [1, 1.5]}
       camera={{
         position: INITIAL_CAMERA_POSITION,
@@ -100,17 +101,18 @@ export function CampusScene({
         castShadow={shadowsEnabled}
         shadow-mapSize-width={shadowSize}
         shadow-mapSize-height={shadowSize}
+        shadow-radius={4.5}
         shadow-camera-near={50}
         shadow-camera-far={2200}
-        shadow-camera-left={-750}
-        shadow-camera-right={750}
-        shadow-camera-top={950}
-        shadow-camera-bottom={-950}
-        shadow-bias={-0.0004}
-        shadow-normalBias={0.04}
+        shadow-camera-left={-600}
+        shadow-camera-right={600}
+        shadow-camera-top={750}
+        shadow-camera-bottom={-750}
+        shadow-bias={-0.00035}
+        shadow-normalBias={0.035}
       />
-      {/* Subtle cool fill light from opposite side */}
-      <directionalLight position={[420, 240, -320]} intensity={0.35} color="#cbdcf0" />
+      {/* Subtle cool fill light from opposite side for soft shadow diffusion */}
+      <directionalLight position={[420, 240, -320]} intensity={isEvening ? 0.2 : 0.38} color="#cbdcf0" />
 
       {/* Offline procedural sky/ground IBL for crisp architectural glass & metal reflections */}
       <Environment resolution={128} frames={1} environmentIntensity={0.35}>
@@ -158,6 +160,12 @@ export function CampusScene({
           buildings={buildings}
           sampleTerrain={sampleTerrain}
           nightMode={isEvening}
+        />
+
+        <InstancedCampusDetails
+          buildings={buildings}
+          roads={environment.roads}
+          sampleTerrain={sampleTerrain}
         />
 
         <group name="campus-buildings">
