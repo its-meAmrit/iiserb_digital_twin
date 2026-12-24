@@ -33,6 +33,9 @@ test('Sports field & court markings cover football, cricket, athletics, basketba
   assert.match(markingsSrc, /function AthleticsTrackMarkings/);
   assert.match(markingsSrc, /function BasketballCourtMarkings/);
   assert.match(markingsSrc, /function TennisCourtMarkings/);
+  assert.match(markingsSrc, /function VolleyballCourtMarkings/);
+  assert.match(markingsSrc, /function KhoKhoCourtMarkings/);
+  assert.match(markingsSrc, /function HawkSportsComplexCourts/);
 });
 
 test('Main Gate architectural model is wired for E-07 Security Office & Main Gate', () => {

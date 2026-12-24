@@ -284,6 +284,167 @@ function TennisCourtMarkings({ length, width }: { length: number; width: number 
   );
 }
 
+function LineBox({
+  x,
+  z,
+  w,
+  d,
+  color = '#f8fafc',
+}: {
+  x: number;
+  z: number;
+  w: number;
+  d: number;
+  color?: string;
+}) {
+  return (
+    <mesh position={[x, 0.01, z]} rotation={[-Math.PI / 2, 0, 0]}>
+      <planeGeometry args={[w, d]} />
+      <meshBasicMaterial color={color} transparent opacity={0.92} />
+    </mesh>
+  );
+}
+
+function VolleyballCourtMarkings() {
+  const lw = 0.14;
+  const L = 18;
+  const W = 9;
+  return (
+    <group>
+      {/* Packed sand/clay court surface */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow>
+        <planeGeometry args={[22, 12]} />
+        <meshStandardMaterial color="#d9be8b" roughness={0.94} />
+      </mesh>
+      <LineBox x={0} z={-W / 2} w={L} d={lw} />
+      <LineBox x={0} z={W / 2} w={L} d={lw} />
+      <LineBox x={-L / 2} z={0} w={lw} d={W} />
+      <LineBox x={L / 2} z={0} w={lw} d={W} />
+      <LineBox x={-3} z={0} w={lw} d={W} />
+      <LineBox x={3} z={0} w={lw} d={W} />
+      <LineBox x={0} z={0} w={lw} d={W} />
+      {/* Net posts & volleyball net */}
+      {[-W / 2 - 0.5, W / 2 + 0.5].map((pz, i) => (
+        <mesh key={`vp-${i}`} position={[0, 1.25, pz]} castShadow>
+          <cylinderGeometry args={[0.07, 0.07, 2.5, 8]} />
+          <meshStandardMaterial color="#334155" metalness={0.6} roughness={0.4} />
+        </mesh>
+      ))}
+      <mesh position={[0, 1.95, 0]}>
+        <boxGeometry args={[0.06, 0.95, W + 0.6]} />
+        <meshStandardMaterial color="#e2e8f0" transparent opacity={0.65} />
+      </mesh>
+      <mesh position={[0, 2.43, 0]}>
+        <boxGeometry args={[0.08, 0.08, W + 0.7]} />
+        <meshStandardMaterial color="#f8fafc" />
+      </mesh>
+    </group>
+  );
+}
+
+function KhoKhoCourtMarkings() {
+  const lw = 0.14;
+  const L = 27;
+  const W = 16;
+  const crossX = [-10.5, -7.5, -4.5, -1.5, 1.5, 4.5, 7.5, 10.5];
+  return (
+    <group>
+      {/* Packed clay/earth Kho-Kho surface */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow>
+        <planeGeometry args={[30, 18]} />
+        <meshStandardMaterial color="#b98456" roughness={0.94} />
+      </mesh>
+      <LineBox x={0} z={-W / 2} w={L} d={lw} />
+      <LineBox x={0} z={W / 2} w={L} d={lw} />
+      <LineBox x={-L / 2} z={0} w={lw} d={W} />
+      <LineBox x={L / 2} z={0} w={lw} d={W} />
+      {/* Central lane */}
+      <LineBox x={0} z={-0.35} w={24} d={0.1} />
+      <LineBox x={0} z={0.35} w={24} d={0.1} />
+      {/* 8 cross lanes */}
+      {crossX.map((cx, i) => (
+        <LineBox key={`kk-${i}`} x={cx} z={0} w={0.14} d={W} />
+      ))}
+      {/* 2 end wooden Kho-Kho poles */}
+      {[-12.0, 12.0].map((px, i) => (
+        <mesh key={`kp-${i}`} position={[px, 0.65, 0]} castShadow>
+          <cylinderGeometry args={[0.09, 0.1, 1.3, 8]} />
+          <meshStandardMaterial color="#fef3c7" roughness={0.7} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+/**
+ * Reconstructs the 4-court Sports Complex in front of Hawk Hostel (way/997714550)
+ * split by an East-West connecting road:
+ * - Upper half (North): Volleyball (left) & Tennis (right)
+ * - Lower half (South, facing Hawk): Kho-Kho (left) & Basketball (right)
+ */
+function HawkSportsComplexCourts() {
+  return (
+    <group>
+      {/* Horizontal dividing road connecting the west & east roads */}
+      <group position={[-4, 0.04, 2.0]}>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow>
+          <planeGeometry args={[126, 7.2]} />
+          <meshStandardMaterial color="#d6cfc2" roughness={0.92} />
+        </mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
+          <planeGeometry args={[126, 5.8]} />
+          <meshStandardMaterial color="#565d6b" roughness={0.86} />
+        </mesh>
+        {Array.from({ length: 16 }).map((_, i) => (
+          <LineBox key={`rd-${i}`} x={-56 + i * 7.5} z={0} w={3.6} d={0.18} color="#f8fafc" />
+        ))}
+      </group>
+
+      {/* Upper-Left: Volleyball */}
+      <group position={[-26, 0.02, -21]} rotation={[0, -0.08, 0]}>
+        <VolleyballCourtMarkings />
+      </group>
+
+      {/* Upper-Right: Tennis */}
+      <group position={[24, 0.02, -22]} rotation={[0, -0.08, 0]}>
+        <TennisCourtMarkings length={32} width={17} />
+        {[-5.4, 5.4].map((pz, i) => (
+          <mesh key={`tp-${i}`} position={[0, 0.55, pz]}>
+            <cylinderGeometry args={[0.06, 0.06, 1.1, 8]} />
+            <meshStandardMaterial color="#334155" metalness={0.6} />
+          </mesh>
+        ))}
+        <mesh position={[0, 0.5, 0]}>
+          <boxGeometry args={[0.05, 0.9, 10.8]} />
+          <meshStandardMaterial color="#f8fafc" transparent opacity={0.6} />
+        </mesh>
+      </group>
+
+      {/* Lower-Left: Kho-Kho */}
+      <group position={[-10, 0.02, 28]} rotation={[0, -0.08, 0]}>
+        <KhoKhoCourtMarkings />
+      </group>
+
+      {/* Lower-Right: Basketball */}
+      <group position={[36, 0.02, 26]} rotation={[0, -0.08, 0]}>
+        <BasketballCourtMarkings length={29} width={16} />
+        {[-13.8, 13.8].map((px, i) => (
+          <group key={`bh-${i}`} position={[px, 0, 0]}>
+            <mesh position={[0, 1.5, 0]} castShadow>
+              <cylinderGeometry args={[0.08, 0.1, 3.0, 8]} />
+              <meshStandardMaterial color="#334155" metalness={0.6} />
+            </mesh>
+            <mesh position={[px < 0 ? 0.5 : -0.5, 2.85, 0]}>
+              <boxGeometry args={[0.08, 1.05, 1.6]} />
+              <meshStandardMaterial color="#f8fafc" roughness={0.4} />
+            </mesh>
+          </group>
+        ))}
+      </group>
+    </group>
+  );
+}
+
 export function SportsMarkings({ grounds }: SportsMarkingsProps) {
   const sportsItems = useMemo(
     () =>
@@ -301,6 +462,13 @@ export function SportsMarkings({ grounds }: SportsMarkingsProps) {
     <group name="sports-markings">
       {sportsItems.map(({ ground: g, pos, orient }) => {
         const ty = g.baseElevationMeters + 0.78;
+        if (g.osmId === 'way/997714550') {
+          return (
+            <group key={g.osmId} position={[pos[0], ty, pos[2]]}>
+              <HawkSportsComplexCourts />
+            </group>
+          );
+        }
         if (g.officialCode === 'C-05' || g.sport === 'cricket') {
           return (
             <group key={g.osmId} position={[pos[0], ty, pos[2]]}>
