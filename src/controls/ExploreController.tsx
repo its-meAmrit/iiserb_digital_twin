@@ -11,7 +11,51 @@ import {
   type XZPoint,
 } from '../utils/explorationPhysics';
 
-export type ExploreMode = 'orbit' | 'drive';
+export type ExploreMode = 'orbit' | 'drive' | 'drone';
+
+export interface DroneWaypoint {
+  label: string;
+  position: [number, number, number];
+  target: [number, number, number];
+}
+
+export const DRONE_WAYPOINTS: DroneWaypoint[] = [
+  {
+    label: "Main Gate & Visitors' Hostel",
+    position: [140, 46, 615],
+    target: [60, 10, 528],
+  },
+  {
+    label: 'Administration (A-09) & Infinity (A-01)',
+    position: [215, 52, 295],
+    target: [126, 14, 205],
+  },
+  {
+    label: 'Central Library (Lumen) & Elements (A-02)',
+    position: [-65, 48, 175],
+    target: [55, 14, 85],
+  },
+  {
+    label: 'Lecture Hall Complex (Ensemble)',
+    position: [-95, 46, 45],
+    target: [18, 12, -1],
+  },
+  {
+    label: 'Flamingo Hostel (B-09) & Athletics',
+    position: [85, 52, -235],
+    target: [-33, 10, -261],
+  },
+  {
+    label: 'Hostel Zone (Hawk, Eagle) & Football',
+    position: [-120, 62, -145],
+    target: [-245, 10, -295],
+  },
+  {
+    label: 'Northern Hostels (Brain Space & Sky Lark)',
+    position: [-195, 68, -560],
+    target: [-360, 12, -565],
+  },
+];
 
 export interface DriveTouchInput {
   forward: number; // -1..1
@@ -34,6 +78,9 @@ interface ExploreControllerProps {
   roads?: CampusRoadData[];
   campusBoundaryPoints?: [number, number, number][];
   nightMode?: boolean;
+  dronePlaying?: boolean;
+  droneJump?: { index: number; seq: number } | null;
+  onDroneWaypointChange?: (index: number, label: string) => void;
   onSpeedChange?: (kmh: number) => void;
 }
 
@@ -49,6 +96,9 @@ export function ExploreController({
   roads = [],
   campusBoundaryPoints = [],
   nightMode = false,
+  dronePlaying = true,
+  droneJump = null,
+  onDroneWaypointChange,
   onSpeedChange,
 }: ExploreControllerProps) {
   const { camera, gl } = useThree();
@@ -62,10 +112,22 @@ export function ExploreController({
     [campusBoundaryPoints]
   );
 
+  const { droneCamCurve, droneTargetCurve } = useMemo(() => {
+    const camPts = DRONE_WAYPOINTS.map((w) => new THREE.Vector3(...w.position));
+    const tgtPts = DRONE_WAYPOINTS.map((w) => new THREE.Vector3(...w.target));
+    return {
+      droneCamCurve: new THREE.CatmullRomCurve3(camPts, true, 'centripetal'),
+      droneTargetCurve: new THREE.CatmullRomCurve3(tgtPts, true, 'centripetal'),
+    };
+  }, []);
+
   const posRef = useRef(new THREE.Vector3(START_X, sampleTerrain(START_X, START_Z), START_Z));
   const yawRef = useRef(START_YAW);
   const pitchRef = useRef(-0.14);
   const speedRef = useRef(0);
+  const droneTRef = useRef(0);
+  const lastWaypointIdxRef = useRef(-1);
+  const droneLookRef = useRef(new THREE.Vector3(...DRONE_WAYPOINTS[0].target));
   const keysRef = useRef<Record<string, boolean>>({});
   const dragRef = useRef<{ active: boolean; x: number; y: number }>({ active: false, x: 0, y: 0 });
   const [carVisible, setCarVisible] = useState(false);
@@ -80,6 +142,14 @@ export function ExploreController({
       return;
     }
 
+    if (mode === 'drone') {
+      droneTRef.current = 0;
+      lastWaypointIdxRef.current = 0;
+      droneLookRef.current.set(...DRONE_WAYPOINTS[0].target);
+      onDroneWaypointChange?.(0, DRONE_WAYPOINTS[0].label);
+      return;
+    }
+
     const sx = START_X;
     const sz = START_Z;
     posRef.current.set(sx, sampleTerrain(sx, sz), sz);
@@ -87,7 +157,16 @@ export function ExploreController({
     pitchRef.current = -0.14;
     speedRef.current = 0;
     onSpeedChange?.(0);
-  }, [mode, sampleTerrain, onSpeedChange]);
+  }, [mode, sampleTerrain, onSpeedChange, onDroneWaypointChange]);
+
+  useEffect(() => {
+    if (mode !== 'drone' || !droneJump) return;
+    const n = DRONE_WAYPOINTS.length;
+    const idx = ((droneJump.index % n) + n) % n;
+    droneTRef.current = idx / n;
+    lastWaypointIdxRef.current = idx;
+    onDroneWaypointChange?.(idx, DRONE_WAYPOINTS[idx].label);
+  }, [mode, droneJump, onDroneWaypointChange]);
 
   useEffect(() => {
     if (mode === 'orbit') return;
@@ -134,8 +213,33 @@ export function ExploreController({
   }, [mode, gl]);
 
   useFrame((_, delta) => {
-    if (mode !== 'drive') return;
+    if (mode === 'orbit') return;
     const dt = Math.min(delta, 0.05);
+
+    if (mode === 'drone') {
+      if (dronePlaying) {
+        droneTRef.current = (droneTRef.current + dt / 68) % 1;
+      }
+      const t = droneTRef.current;
+      const desiredPos = droneCamCurve.getPointAt(t);
+      const minElev = sampleTerrain(desiredPos.x, desiredPos.z) + 14;
+      if (desiredPos.y < minElev) desiredPos.y = minElev;
+      const desiredTarget = droneTargetCurve.getPointAt(t);
+
+      const alpha = 1 - Math.exp(-3.2 * dt);
+      camera.position.lerp(desiredPos, alpha);
+      droneLookRef.current.lerp(desiredTarget, alpha);
+      camera.lookAt(droneLookRef.current);
+
+      const wpIdx = Math.floor(t * DRONE_WAYPOINTS.length) % DRONE_WAYPOINTS.length;
+      if (wpIdx !== lastWaypointIdxRef.current) {
+        lastWaypointIdxRef.current = wpIdx;
+        onDroneWaypointChange?.(wpIdx, DRONE_WAYPOINTS[wpIdx].label);
+      }
+      return;
+    }
+
+    if (mode !== 'drive') return;
     const keys = keysRef.current;
 
     const touch = driveTouchState;

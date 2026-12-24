@@ -26,6 +26,9 @@ interface CampusSceneProps {
   shadowsEnabled?: boolean;
   qualityPreset?: 'standard' | 'high';
   exploreMode?: ExploreMode;
+  dronePlaying?: boolean;
+  droneJump?: { index: number; seq: number } | null;
+  onDroneWaypointChange?: (index: number, label: string) => void;
   onExploreSpeedChange?: (kmh: number) => void;
   activeRoute: RouteResult | null;
   campusBoundaryPoints?: [number, number, number][];
@@ -49,6 +52,9 @@ export function CampusScene({
   shadowsEnabled = true,
   qualityPreset = 'high',
   exploreMode = 'orbit',
+  dronePlaying = true,
+  droneJump = null,
+  onDroneWaypointChange,
   onExploreSpeedChange,
   activeRoute,
   campusBoundaryPoints = [],
@@ -196,6 +202,9 @@ export function CampusScene({
         roads={environment.roads}
         campusBoundaryPoints={campusBoundaryPoints}
         nightMode={isEvening}
+        dronePlaying={dronePlaying}
+        droneJump={droneJump}
+        onDroneWaypointChange={onDroneWaypointChange}
         onSpeedChange={onExploreSpeedChange}
       />
     </Canvas>

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { BottomBar } from './components/BottomBar';
 import { BuildingDetailCard } from './components/BuildingDetailCard';
 import { CameraControlsPanel } from './components/CameraControlsPanel';
@@ -6,7 +7,7 @@ import { GisReviewPanel } from './components/GisReviewPanel';
 import { Sidebar, type SidebarTab } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
 import type { CameraCommand } from './controls/CameraRig';
-import { driveTouchState, type ExploreMode } from './controls/ExploreController';
+import { DRONE_WAYPOINTS, driveTouchState, type ExploreMode } from './controls/ExploreController';
 import { FILTERABLE_CATEGORIES } from './data/campusConstants';
 import { useCampusData } from './hooks/useCampusData';
 import { CampusScene } from './scene/CampusScene';
@@ -56,6 +57,12 @@ export function App() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [exploreMode, setExploreMode] = useState<ExploreMode>('orbit');
   const [driveSpeedKmh, setDriveSpeedKmh] = useState(0);
+  const [dronePlaying, setDronePlaying] = useState(true);
+  const [droneWaypoint, setDroneWaypoint] = useState<{ index: number; label: string }>({
+    index: 0,
+    label: DRONE_WAYPOINTS[0].label,
+  });
+  const [droneJump, setDroneJump] = useState<{ index: number; seq: number } | null>(null);
   const [cameraCommand, setCameraCommand] = useState<CameraCommand | null>(null);
 
   const [routeStartId, setRouteStartId] = useState('');
@@ -235,6 +242,9 @@ export function App() {
         exploreMode={exploreMode}
         onChangeExploreMode={(m) => {
           setExploreMode(m);
+          if (m === 'drone') {
+            setDronePlaying(true);
+          }
           if (m !== 'orbit' && typeof window !== 'undefined' && window.innerWidth < 768) {
             setSelectedBuilding(null);
             setSidebarOpen(false);
@@ -292,6 +302,11 @@ export function App() {
           shadowsEnabled={shadowsEnabled}
           qualityPreset={qualityPreset}
           exploreMode={exploreMode}
+          dronePlaying={dronePlaying}
+          droneJump={droneJump}
+          onDroneWaypointChange={useCallback((index: number, label: string) => {
+            setDroneWaypoint({ index, label });
+          }, [])}
           onExploreSpeedChange={setDriveSpeedKmh}
           activeRoute={activeRoute}
           campusBoundaryPoints={campusBoundaryPoints}
@@ -457,6 +472,65 @@ export function App() {
           }}
           onClose={() => setSelectedBuilding(null)}
         />
+      )}
+
+      {/* Drone Walkthrough HUD */}
+      {exploreMode === 'drone' && (
+        <div className="fixed left-2.5 right-2.5 top-[62px] z-30 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#e3e6eb] bg-white/95 px-3 py-2 text-xs text-slate-800 shadow-lg backdrop-blur-md sm:right-auto sm:max-w-xl md:top-auto md:bottom-11 md:left-4">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="shrink-0 rounded-md bg-[#fdecee] px-2 py-0.5 font-mono-num text-[11px] font-semibold text-[#c21628]">
+              Drone {droneWaypoint.index + 1}/{DRONE_WAYPOINTS.length}
+            </span>
+            <span className="truncate font-medium text-slate-800">
+              {droneWaypoint.label}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              aria-label="Previous drone stop"
+              onClick={() =>
+                setDroneJump((prev) => ({
+                  index: droneWaypoint.index - 1,
+                  seq: (prev?.seq ?? 0) + 1,
+                }))
+              }
+              className="flex h-9 w-9 md:h-7 md:w-7 items-center justify-center rounded-lg border border-[#e3e6eb] bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              aria-label={dronePlaying ? 'Pause drone walkthrough' : 'Resume drone walkthrough'}
+              onClick={() => setDronePlaying((p) => !p)}
+              className="flex h-9 md:h-7 items-center gap-1 rounded-lg bg-[#0f4a7e] px-2.5 text-[11px] font-medium text-white hover:bg-[#0d3e6a] cursor-pointer"
+            >
+              {dronePlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+              <span>{dronePlaying ? 'Pause' : 'Play'}</span>
+            </button>
+            <button
+              type="button"
+              aria-label="Next drone stop"
+              onClick={() =>
+                setDroneJump((prev) => ({
+                  index: droneWaypoint.index + 1,
+                  seq: (prev?.seq ?? 0) + 1,
+                }))
+              }
+              className="flex h-9 w-9 md:h-7 md:w-7 items-center justify-center rounded-lg border border-[#e3e6eb] bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setExploreMode('orbit')}
+              className="ml-1 min-h-[36px] md:min-h-[28px] rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-slate-800 cursor-pointer"
+            >
+              Exit
+            </button>
+          </div>
+        </div>
       )}
 
       {/* Virtual Drive HUD + Mobile Touch Pad */}

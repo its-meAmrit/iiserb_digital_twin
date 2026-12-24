@@ -9,7 +9,8 @@ test('ExploreController integrates building collision, road constraint, and boun
   const ctrlSrc = fs.readFileSync(path.join(ROOT, 'src/controls/ExploreController.tsx'), 'utf8');
   const physSrc = fs.readFileSync(path.join(ROOT, 'src/utils/explorationPhysics.ts'), 'utf8');
 
-  assert.match(ctrlSrc, /export type ExploreMode = 'orbit' \| 'drive'/);
+  assert.match(ctrlSrc, /export type ExploreMode = 'orbit' \| 'drive' \| 'drone'/);
+  assert.match(ctrlSrc, /export const DRONE_WAYPOINTS/);
   assert.match(ctrlSrc, /resolveBuildingCollision/);
   assert.match(ctrlSrc, /constrainToRoadCorridor/);
   assert.match(ctrlSrc, /constrainToCampusBoundary/);
