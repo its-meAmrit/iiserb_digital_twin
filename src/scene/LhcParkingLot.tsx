@@ -23,7 +23,7 @@ export function LhcParkingLot({ sampleTerrain }: LhcParkingLotProps) {
   const carBodyRef = useRef<THREE.InstancedMesh>(null);
   const carCabinRef = useRef<THREE.InstancedMesh>(null);
 
-  const lotY = useMemo(() => sampleTerrain(LOT_X, LOT_Z) + 0.14, [sampleTerrain]);
+  const lotY = useMemo(() => sampleTerrain(LOT_X, LOT_Z) + 0.52, [sampleTerrain]);
 
   const { stripes, stops, cars } = useMemo(() => {
     const stripeList: { x: number; z: number; len: number; horiz: boolean }[] = [];
@@ -148,9 +148,9 @@ export function LhcParkingLot({ sampleTerrain }: LhcParkingLotProps) {
       position={[LOT_X, lotY, LOT_Z]}
       rotation={[0, LOT_YAW, 0]}
     >
-      {/* Concrete perimeter curb */}
-      <mesh position={[0, -0.02, 0]} receiveShadow>
-        <boxGeometry args={[LOT_W + 0.9, 0.16, LOT_L + 0.9]} />
+      {/* Concrete perimeter curb skirt (extends into sloped terrain) */}
+      <mesh position={[0, -0.22, 0]} receiveShadow>
+        <boxGeometry args={[LOT_W + 0.9, 0.56, LOT_L + 0.9]} />
         <meshStandardMaterial color="#cfc6b6" roughness={0.9} />
       </mesh>
 
