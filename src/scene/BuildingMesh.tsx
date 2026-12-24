@@ -93,7 +93,7 @@ function ProceduralFallbackMassing({
 }) {
   const grammar = useMemo(() => deriveBuildingGrammar(building), [building]);
 
-  const { plinthGeom, bodyGeom, bandGeoms, roofGeom, coreGeom } = useMemo(() => {
+  const { plinthGeom, bodyGeom, bandGeoms, windowBandGeoms, roofGeom, coreGeom } = useMemo(() => {
     const shape = new THREE.Shape();
     const pts = building.footprintLocalRel;
     if (pts.length >= 3) {
@@ -147,6 +147,26 @@ function ProceduralFallbackMassing({
       return band;
     });
 
+    const levels = Math.max(1, building.levels || Math.round(bodyHeight / 3.5));
+    const floorH = bodyHeight / levels;
+    const windowBands =
+      levels >= 2 || building.category === 'academic'
+        ? Array.from({ length: levels }, (_, f) => {
+            const winH = Math.max(0.9, floorH * 0.44);
+            const yWin = grammar.plinthHeight + f * floorH + floorH * 0.34;
+            const win = new THREE.ExtrudeGeometry(shape, {
+              depth: winH,
+              bevelEnabled: true,
+              bevelThickness: 0.01,
+              bevelSize: 0.045,
+              bevelSegments: 1,
+            });
+            win.rotateX(-Math.PI / 2);
+            win.translate(0, yWin, 0);
+            return win;
+          })
+        : [];
+
     const roof = new THREE.ExtrudeGeometry(shape, {
       depth: grammar.parapetHeight,
       bevelEnabled: true,
@@ -163,8 +183,15 @@ function ProceduralFallbackMassing({
       core.translate(0, building.heightMeters + grammar.roofCoreDims[1] * 0.5, 0);
     }
 
-    return { plinthGeom: plinth, bodyGeom: body, bandGeoms: bands, roofGeom: roof, coreGeom: core };
-  }, [building.footprintLocalRel, building.holesLocalRel, building.heightMeters, grammar]);
+    return {
+      plinthGeom: plinth,
+      bodyGeom: body,
+      bandGeoms: bands,
+      windowBandGeoms: windowBands,
+      roofGeom: roof,
+      coreGeom: core,
+    };
+  }, [building.footprintLocalRel, building.holesLocalRel, building.heightMeters, building.levels, building.category, grammar]);
 
   const meta = CATEGORY_META[building.category];
   const isUncertain =
@@ -216,7 +243,18 @@ function ProceduralFallbackMassing({
           opacity={opacity}
         />
       </mesh>
-      {/* Rule 3: Floor-band Cornices / Chajjas */}
+      {/* Rule 3: Floor-band Cornices / Chajjas & Glazed Window Ribbons */}
+      {!isUncertain &&
+        !isUnderConst &&
+        windowBandGeoms.map((wg, idx) => (
+          <mesh key={`win-${idx}`} geometry={wg} receiveShadow>
+            <meshStandardMaterial
+              color="#355f78"
+              roughness={0.22}
+              metalness={0.58}
+            />
+          </mesh>
+        ))}
       {!isUncertain &&
         !isUnderConst &&
         bandGeoms.map((bg, idx) => (
