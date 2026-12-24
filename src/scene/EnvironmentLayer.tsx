@@ -8,6 +8,7 @@ import type {
 } from '../types/campus';
 import { localToThreeJs } from '../utils/coordinates';
 import { getAsphaltPbr, getConcretePbr, getFoliagePbr } from '../utils/pbrTextures';
+import { SportsMarkings } from './SportsMarkings';
 
 interface EnvironmentLayerProps {
   environment: CampusEnvironmentDataset;
@@ -407,82 +408,6 @@ function GroundPatch({
         metalness={ground.kind === 'water' ? 0.22 : 0.02}
       />
     </mesh>
-  );
-}
-
-function SportsMarkings({
-  grounds,
-}: {
-  grounds: CampusGroundData[];
-}) {
-  return (
-    <group name="sports-markings">
-      {grounds
-        .filter((g) => g.kind === 'sports')
-        .map((g) => {
-          const [tx, , tz] = localToThreeJs(g.centroidLocal[0], g.centroidLocal[1], 0);
-          const ty = g.baseElevationMeters + 0.78;
-
-          if (g.officialCode === 'C-05') {
-            // Cricket Ground: central 22-yard clay pitch + boundary ring
-            return (
-              <group key={g.osmId} position={[tx, ty, tz]}>
-                <mesh rotation={[-Math.PI / 2, 0, 0.35]}>
-                  <planeGeometry args={[3.2, 21]} />
-                  <meshStandardMaterial color="#dac79f" roughness={0.92} />
-                </mesh>
-                <mesh rotation={[-Math.PI / 2, 0, 0]}>
-                  <ringGeometry args={[56, 56.9, 56]} />
-                  <meshBasicMaterial color="#f1f5f9" transparent opacity={0.7} />
-                </mesh>
-              </group>
-            );
-          }
-
-          if (g.officialCode === 'C-06') {
-            // Athletic Track: green infield + oval lane markings
-            return (
-              <group key={g.osmId} position={[tx, ty, tz]}>
-                <mesh rotation={[-Math.PI / 2, 0, 0]} scale={[0.92, 1.48, 1]}>
-                  <circleGeometry args={[39, 44]} />
-                  <meshStandardMaterial color="#679857" roughness={0.92} />
-                </mesh>
-                <mesh rotation={[-Math.PI / 2, 0, 0]} scale={[0.92, 1.48, 1]} position={[0, 0.03, 0]}>
-                  <ringGeometry args={[43, 44, 48]} />
-                  <meshBasicMaterial color="#f8fafc" transparent opacity={0.65} />
-                </mesh>
-              </group>
-            );
-          }
-
-          if (g.sport === 'soccer') {
-            // Football Ground: center circle & halfway line
-            return (
-              <group key={g.osmId} position={[tx, ty, tz]}>
-                <mesh rotation={[-Math.PI / 2, 0, 0]}>
-                  <ringGeometry args={[9.0, 9.5, 32]} />
-                  <meshBasicMaterial color="#f8fafc" transparent opacity={0.75} />
-                </mesh>
-                <mesh rotation={[-Math.PI / 2, 0, 0.25]}>
-                  <planeGeometry args={[62, 0.6]} />
-                  <meshBasicMaterial color="#f8fafc" transparent opacity={0.75} />
-                </mesh>
-              </group>
-            );
-          }
-
-          if (g.sport === 'basketball' || g.sport === 'tennis') {
-            return (
-              <mesh key={g.osmId} position={[tx, ty, tz]} rotation={[-Math.PI / 2, 0, 0.25]}>
-                <ringGeometry args={[4.2, 4.6, 24]} />
-                <meshBasicMaterial color="#f8fafc" transparent opacity={0.65} />
-              </mesh>
-            );
-          }
-
-          return null;
-        })}
-    </group>
   );
 }
 

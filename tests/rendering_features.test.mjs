@@ -22,3 +22,15 @@ test('Shape grammar, PBR textures, instanced details, and soft shadows are wired
   assert.match(sceneSrc, /shadow-radius=\{4\.5\}/);
   assert.match(sceneSrc, /<InstancedCampusDetails/);
 });
+
+test('Sports field & court markings cover football, cricket, athletics, basketball, and tennis', () => {
+  const markingsSrc = fs.readFileSync(path.join(ROOT, 'src/scene/SportsMarkings.tsx'), 'utf8');
+  const envSrc = fs.readFileSync(path.join(ROOT, 'src/scene/EnvironmentLayer.tsx'), 'utf8');
+
+  assert.match(envSrc, /import \{ SportsMarkings \} from '\.\/SportsMarkings'/);
+  assert.match(markingsSrc, /function FootballPitchMarkings/);
+  assert.match(markingsSrc, /function CricketGroundMarkings/);
+  assert.match(markingsSrc, /function AthleticsTrackMarkings/);
+  assert.match(markingsSrc, /function BasketballCourtMarkings/);
+  assert.match(markingsSrc, /function TennisCourtMarkings/);
+});
