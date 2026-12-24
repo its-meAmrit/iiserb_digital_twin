@@ -341,12 +341,14 @@ export function BuildingMesh({
       ) : useGlbModels && building.modelUrl ? (
         <ModelErrorBoundary fallback={fallback}>
           <Suspense fallback={fallback}>
-            <GlbBuildingInstance
-              url={building.modelUrl}
-              isSelected={isSelected}
-              isHovered={isHovered || localCursor}
-              isDimmed={isDimmed}
-            />
+            <group scale={building.officialCode === 'B-09' ? [1.32, 1.08, 1.32] : [1, 1, 1]}>
+              <GlbBuildingInstance
+                url={building.modelUrl}
+                isSelected={isSelected}
+                isHovered={isHovered || localCursor}
+                isDimmed={isDimmed}
+              />
+            </group>
           </Suspense>
         </ModelErrorBoundary>
       ) : (

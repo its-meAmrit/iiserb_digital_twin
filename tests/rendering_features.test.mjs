@@ -72,3 +72,14 @@ test('LHC parking lot with marked slots and parked vehicles is wired in Environm
   assert.match(envSrc, /import \{ LhcParkingLot \} from '\.\/LhcParkingLot'/);
   assert.match(envSrc, /<LhcParkingLot sampleTerrain=\{sampleTerrain\}/);
 });
+
+test('CampusAdditions covers Satyavatika, lawns, Greenhouse Lab, and AB-03 Construction Site', () => {
+  const addSrc = fs.readFileSync(path.join(ROOT, 'src/scene/CampusAdditions.tsx'), 'utf8');
+  const envSrc = fs.readFileSync(path.join(ROOT, 'src/scene/EnvironmentLayer.tsx'), 'utf8');
+
+  assert.match(addSrc, /export function CampusAdditions/);
+  assert.match(addSrc, /satyavatika-park/);
+  assert.match(addSrc, /greenhouse-lab/);
+  assert.match(addSrc, /ab03-construction-site/);
+  assert.match(envSrc, /<CampusAdditions sampleTerrain=\{sampleTerrain\}/);
+});
