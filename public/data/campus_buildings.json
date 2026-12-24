@@ -6889,7 +6889,7 @@
       "id": "A-17_way_997689621",
       "osmId": "way/997689621",
       "officialCode": "A-17",
-      "name": "Elements Extension",
+      "name": "Academic Building 05",
       "osmName": "Elements Extension (Proposed)",
       "category": "academic",
       "officialCategory": "A. Academic",
@@ -6908,13 +6908,13 @@
       ],
       "baseElevationMeters": 2.03,
       "absoluteElevationMeters": 532.16,
-      "heightMeters": 0.45,
-      "levels": 1,
+      "heightMeters": 19.5,
+      "levels": 5,
       "heightSource": "architectural_estimate",
       "isEstimated": true,
-      "heightNote": "0.5 m \u2014 Proposed extension site footprint in OSM (not yet constructed)",
-      "style": "proposed_pad",
-      "roofStyle": "proposed_pad",
+      "heightNote": "19.5 m (5 levels \u2014 Academic Building 05)",
+      "style": "academic_block",
+      "roofStyle": "parapet_louver",
       "isLandmark": false,
       "areaM2": 463.4,
       "footprintLocalRel": [
@@ -6962,8 +6962,8 @@
           -12.958
         ]
       ],
-      "modelUrl": "/models/buildings/A-17_way_997689621.glb",
-      "notes": null,
+      "modelUrl": "",
+      "notes": "Academic Block A-17 (Academic Building 05)",
       "subItems": null,
       "osmTags": {
         "building": "yes",

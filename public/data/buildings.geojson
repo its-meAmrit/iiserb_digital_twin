@@ -3411,7 +3411,7 @@
       "properties": {
         "id": "way/997689621",
         "official_id": "A-17",
-        "name": "Academic Building 2 Extension (Elements Extension)",
+        "name": "Academic Building 05",
         "osm_name": "Elements Extension (Proposed)",
         "aliases": "Elements Extension; AB-2 Extension",
         "category": "academic",
@@ -3420,8 +3420,8 @@
         "inside_campus_boundary": true,
         "distance_to_boundary_m": 0.0,
         "area_m2": 463.4,
-        "floors": null,
-        "height_m": 0.45,
+        "floors": 5,
+        "height_m": 19.5,
         "height_source": "architectural_estimate",
         "is_estimated": true,
         "centroid_wgs84": [
