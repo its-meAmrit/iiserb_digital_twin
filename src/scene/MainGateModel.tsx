@@ -220,13 +220,14 @@ export function MainGateModel({
     opacity,
   };
 
-  // Offset from E-07 centroid [264.023, 3.38, 905.609] to road center [274.153, 3.59, 901.533]
-  // Roadway forward vector (-5.043, -13.279) -> yaw = atan2(5.043, 13.279) = +0.363 rad
+  // Offset from E-07 centroid [264.023, 3.38, 905.609] to IISER Bhopal Road (way/365571288)
+  // at [301.0, 3.60, 897.8] (between [324.108, 924.912] and fork [284.425, 878.454]).
+  // Roadway forward vector (-39.683, -46.458) -> yaw = atan2(39.683, 46.458) = +0.707 rad
   return (
     <group
       name="iiserb-main-gate"
-      position={[10.13, 0.21, -4.08]}
-      rotation={[0, 0.363, 0]}
+      position={[36.98, 0.22, -7.81]}
+      rotation={[0, 0.707, 0]}
     >
       {/* ==================== 1. ELLIPTICAL GOLD CANOPY ROOF ==================== */}
       <mesh geometry={canopyGeom} position={[0, 6.45, 0]} castShadow receiveShadow>
