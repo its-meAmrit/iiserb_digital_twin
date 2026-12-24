@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { CampusGroundData } from '../types/campus';
 import { localToThreeJs } from '../utils/coordinates';
+import { getAsphaltPbr, getConcretePbr } from '../utils/pbrTextures';
 
 interface SportsMarkingsProps {
   grounds: CampusGroundData[];
@@ -377,58 +378,110 @@ function KhoKhoCourtMarkings() {
 }
 
 /**
- * Reconstructs the 4-court Sports Complex in front of Hawk Hostel (way/997714550)
- * split by an East-West connecting road:
- * - Upper half (North): Volleyball (left) & Tennis (right)
- * - Lower half (South, facing Hawk): Kho-Kho (left) & Basketball (right)
+ * 4-tier concrete/stone spectator step seating facing +X in local space.
  */
-function HawkSportsComplexCourts() {
+function StepSeatingBleachers({ length = 22 }: { length?: number }) {
+  const tiers = [
+    { offset: 0, h: 0.45, color: '#cfc6b6' },
+    { offset: 0.75, h: 0.9, color: '#c4baa8' },
+    { offset: 1.5, h: 1.35, color: '#b9ae9b' },
+    { offset: 2.25, h: 1.8, color: '#aea38f' },
+  ];
   return (
     <group>
-      {/* Horizontal dividing road connecting the west & east roads */}
+      {tiers.map((t, idx) => (
+        <mesh
+          key={`tier-${idx}`}
+          position={[-t.offset, t.h * 0.5, 0]}
+          castShadow
+          receiveShadow
+        >
+          <boxGeometry args={[0.78, t.h, length]} />
+          <meshStandardMaterial color={t.color} roughness={0.88} metalness={0.02} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+/**
+ * Reconstructs the Sports Complex in front of Hawk Hostel (way/997714550)
+ * split by an East-West connecting road:
+ * - Upper half (North): 2 Volleyball courts (left, with step seating at football end) & 2 Tennis courts (right)
+ * - Lower half (South, facing Hawk): Kho-Kho (left) & Basketball (right, with step seating on both sides)
+ */
+function HawkSportsComplexCourts() {
+  const asphaltPbr = useMemo(() => getAsphaltPbr(), []);
+  const concretePbr = useMemo(() => getConcretePbr(), []);
+  const rotatedYaw = Math.PI / 2 - 0.08;
+
+  return (
+    <group>
+      {/* Horizontal dividing road connecting the west & east roads (matches campus asphalt PBR) */}
       <group position={[-4, 0.04, 2.0]}>
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow>
           <planeGeometry args={[126, 7.2]} />
-          <meshStandardMaterial color="#d6cfc2" roughness={0.92} />
+          <meshStandardMaterial
+            color="#d6cfc2"
+            map={concretePbr?.map}
+            roughnessMap={concretePbr?.roughnessMap}
+            roughness={0.92}
+            metalness={0.02}
+          />
         </mesh>
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
           <planeGeometry args={[126, 5.8]} />
-          <meshStandardMaterial color="#565d6b" roughness={0.86} />
+          <meshStandardMaterial
+            color="#565d6b"
+            map={asphaltPbr?.map}
+            bumpMap={asphaltPbr?.bumpMap}
+            bumpScale={0.08}
+            roughnessMap={asphaltPbr?.roughnessMap}
+            roughness={0.86}
+            metalness={0.05}
+          />
         </mesh>
         {Array.from({ length: 16 }).map((_, i) => (
           <LineBox key={`rd-${i}`} x={-56 + i * 7.5} z={0} w={3.6} d={0.18} color="#f8fafc" />
         ))}
       </group>
 
-      {/* Upper-Left: Volleyball */}
-      <group position={[-26, 0.02, -21]} rotation={[0, -0.08, 0]}>
-        <VolleyballCourtMarkings />
+      {/* Upper-Left: Two rotated Volleyball courts side-by-side + step seating at football end */}
+      {[-34, -20].map((vx, idx) => (
+        <group key={`vb-${idx}`} position={[vx, 0.02, -22]} rotation={[0, rotatedYaw, 0]}>
+          <VolleyballCourtMarkings />
+        </group>
+      ))}
+      <group position={[-43.5, 0.02, -22]} rotation={[0, -0.08, 0]}>
+        <StepSeatingBleachers length={21} />
       </group>
 
-      {/* Upper-Right: Tennis */}
-      <group position={[24, 0.02, -22]} rotation={[0, -0.08, 0]}>
-        <TennisCourtMarkings length={32} width={17} />
-        {[-5.4, 5.4].map((pz, i) => (
-          <mesh key={`tp-${i}`} position={[0, 0.55, pz]}>
-            <cylinderGeometry args={[0.06, 0.06, 1.1, 8]} />
-            <meshStandardMaterial color="#334155" metalness={0.6} />
+      {/* Upper-Right: Two rotated Tennis courts side-by-side */}
+      {[16, 32].map((tx, idx) => (
+        <group key={`tn-${idx}`} position={[tx, 0.02, -22]} rotation={[0, rotatedYaw, 0]}>
+          <TennisCourtMarkings length={27} width={14} />
+          {[-4.8, 4.8].map((pz, i) => (
+            <mesh key={`tp-${i}`} position={[0, 0.55, pz]}>
+              <cylinderGeometry args={[0.06, 0.06, 1.1, 8]} />
+              <meshStandardMaterial color="#334155" metalness={0.6} />
+            </mesh>
+          ))}
+          <mesh position={[0, 0.5, 0]}>
+            <boxGeometry args={[0.05, 0.9, 9.6]} />
+            <meshStandardMaterial color="#f8fafc" transparent opacity={0.6} />
           </mesh>
-        ))}
-        <mesh position={[0, 0.5, 0]}>
-          <boxGeometry args={[0.05, 0.9, 10.8]} />
-          <meshStandardMaterial color="#f8fafc" transparent opacity={0.6} />
-        </mesh>
-      </group>
+        </group>
+      ))}
 
       {/* Lower-Left: Kho-Kho */}
       <group position={[-10, 0.02, 28]} rotation={[0, -0.08, 0]}>
         <KhoKhoCourtMarkings />
       </group>
 
-      {/* Lower-Right: Basketball */}
-      <group position={[36, 0.02, 26]} rotation={[0, -0.08, 0]}>
-        <BasketballCourtMarkings length={29} width={16} />
-        {[-13.8, 13.8].map((px, i) => (
+      {/* Lower-Right: Rotated Basketball court + step seating on both sides */}
+      <group position={[35, 0.02, 26]} rotation={[0, rotatedYaw, 0]}>
+        <BasketballCourtMarkings length={28} width={15} />
+        {[-13.4, 13.4].map((px, i) => (
           <group key={`bh-${i}`} position={[px, 0, 0]}>
             <mesh position={[0, 1.5, 0]} castShadow>
               <cylinderGeometry args={[0.08, 0.1, 3.0, 8]} />
@@ -440,6 +493,13 @@ function HawkSportsComplexCourts() {
             </mesh>
           </group>
         ))}
+        {/* Step seating on both long sides of the basketball court */}
+        <group position={[0, 0, -9.6]} rotation={[0, -Math.PI / 2, 0]}>
+          <StepSeatingBleachers length={24} />
+        </group>
+        <group position={[0, 0, 9.6]} rotation={[0, Math.PI / 2, 0]}>
+          <StepSeatingBleachers length={24} />
+        </group>
       </group>
     </group>
   );
