@@ -99,7 +99,7 @@ function createHindiHedgeTexture(): THREE.CanvasTexture {
 export function MainGateModel({
   isSelected = false,
   isHovered = false,
-  isDimmed = false,
+  isDimmed: _isDimmed = false,
 }: MainGateModelProps) {
   const {
     fasciaTex,
@@ -181,8 +181,8 @@ export function MainGateModel({
 
   const emissiveHex = isSelected ? '#d97706' : isHovered ? '#38bdf8' : '#000000';
   const emissiveIntensity = isSelected ? 0.25 : isHovered ? 0.18 : 0;
-  const opacity = isDimmed ? 0.3 : 1;
-  const transparent = isDimmed;
+  const opacity = 1;
+  const transparent = false;
 
   const goldMatProps = {
     color: '#c9a347',

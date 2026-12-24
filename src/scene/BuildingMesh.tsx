@@ -70,10 +70,6 @@ function GlbBuildingInstance({
           } else {
             mClone.emissiveIntensity = 0;
           }
-          if (isDimmed) {
-            mClone.transparent = true;
-            mClone.opacity = 0.28;
-          }
           mesh.material = mClone;
         }
       }
@@ -88,7 +84,7 @@ function ProceduralFallbackMassing({
   building,
   isSelected,
   isHovered,
-  isDimmed,
+  isDimmed: _isDimmed,
 }: {
   building: CampusBuildingData;
   isSelected: boolean;
@@ -189,8 +185,8 @@ function ProceduralFallbackMassing({
     ? '#3b82f6'
     : meta.color;
   const color = isSelected ? '#e09f3e' : isHovered ? '#6c9ab8' : baseColor;
-  const opacity = isDimmed ? 0.22 : isUncertain ? 0.45 : isUnderConst ? 0.68 : 1;
-  const isTransparent = isDimmed || isUncertain || isUnderConst;
+  const opacity = isUncertain ? 0.6 : isUnderConst ? 0.85 : 1;
+  const isTransparent = isUncertain || isUnderConst;
 
   return (
     <group>
