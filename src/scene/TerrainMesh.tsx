@@ -36,8 +36,8 @@ export function TerrainMesh({ terrain, grounds }: TerrainMeshProps) {
     const width = xMax - xMin;
     const depth = zMax - zMin;
 
-    const segX = 88;
-    const segZ = 112;
+    const segX = 160;
+    const segZ = 220;
     const geom = new THREE.PlaneGeometry(width, depth, segX, segZ);
     geom.rotateX(-Math.PI / 2);
 
@@ -69,7 +69,30 @@ export function TerrainMesh({ terrain, grounds }: TerrainMeshProps) {
     const lowColor = new THREE.Color('#d2d6c4');
     const midColor = new THREE.Color('#c7ceb9');
     const hillColor = new THREE.Color('#bab79e');
+    const sportsGrassColor = new THREE.Color('#679857');
     const tmpColor = new THREE.Color();
+
+    // Expanded green terrain zones around Cricket Ground & Athletics Track (east, north)
+    const cricketGreenZone: [number, number][] = [
+      [-310, 502],
+      [-261, 518],
+      [-218, 524],
+      [-164, 532],
+      [-136, 365],
+      [-280, 345],
+      [-328, 398],
+      [-326, 462],
+    ];
+    const athleticsGreenZone: [number, number][] = [
+      [-162, 531],
+      [-4, 530],
+      [4, 515],
+      [-1, 474],
+      [20, 464],
+      [15, 348],
+      [-84, 329],
+      [-135, 352],
+    ];
 
     for (let i = 0; i < pos.count; i++) {
       const vx = pos.getX(i);
@@ -89,11 +112,15 @@ export function TerrainMesh({ terrain, grounds }: TerrainMeshProps) {
 
       pos.setY(i, elev);
 
-      const t = Math.max(0, Math.min(1, (elev + 10) / 38));
-      if (t < 0.5) {
-        tmpColor.copy(lowColor).lerp(midColor, t * 2);
+      if (pointInPoly(vx, north, cricketGreenZone) || pointInPoly(vx, north, athleticsGreenZone)) {
+        tmpColor.copy(sportsGrassColor);
       } else {
-        tmpColor.copy(midColor).lerp(hillColor, (t - 0.5) * 2);
+        const t = Math.max(0, Math.min(1, (elev + 10) / 38));
+        if (t < 0.5) {
+          tmpColor.copy(lowColor).lerp(midColor, t * 2);
+        } else {
+          tmpColor.copy(midColor).lerp(hillColor, (t - 0.5) * 2);
+        }
       }
       colors[i * 3] = tmpColor.r;
       colors[i * 3 + 1] = tmpColor.g;

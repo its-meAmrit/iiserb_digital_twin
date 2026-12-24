@@ -13,6 +13,7 @@ import {
   computeTerrainBoundsXZ,
   isPointInBoundsXZ,
 } from '../utils/terrainBounds';
+import { CampusAdditions } from './CampusAdditions';
 import { LhcParkingLot } from './LhcParkingLot';
 import { SportsMarkings } from './SportsMarkings';
 
@@ -766,6 +767,8 @@ export function EnvironmentLayer({
       ))}
 
       <SportsMarkings grounds={environment.grounds} />
+
+      <CampusAdditions sampleTerrain={sampleTerrain} />
 
       <LhcParkingLot sampleTerrain={sampleTerrain} />
 
