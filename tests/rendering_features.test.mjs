@@ -34,3 +34,13 @@ test('Sports field & court markings cover football, cricket, athletics, basketba
   assert.match(markingsSrc, /function BasketballCourtMarkings/);
   assert.match(markingsSrc, /function TennisCourtMarkings/);
 });
+
+test('Main Gate architectural model is wired for E-07 Security Office & Main Gate', () => {
+  const gateSrc = fs.readFileSync(path.join(ROOT, 'src/scene/MainGateModel.tsx'), 'utf8');
+  const meshSrc = fs.readFileSync(path.join(ROOT, 'src/scene/BuildingMesh.tsx'), 'utf8');
+
+  assert.match(gateSrc, /export function MainGateModel/);
+  assert.match(gateSrc, /Indian Institute of Science Education and Research Bhopal/);
+  assert.match(meshSrc, /import \{ MainGateModel \} from '\.\/MainGateModel'/);
+  assert.match(meshSrc, /building\.officialCode === 'E-07'/);
+});

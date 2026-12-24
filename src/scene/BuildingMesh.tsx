@@ -5,6 +5,7 @@ import { CATEGORY_META } from '../data/campusConstants';
 import type { CampusBuildingData } from '../types/campus';
 import { getBrickPbr, getConcretePbr } from '../utils/pbrTextures';
 import { deriveBuildingGrammar } from '../utils/shapeGrammar';
+import { MainGateModel } from './MainGateModel';
 
 interface BuildingMeshProps {
   building: CampusBuildingData;
@@ -297,7 +298,13 @@ export function BuildingMesh({
         onHover(null);
       }}
     >
-      {useGlbModels && building.modelUrl ? (
+      {building.officialCode === 'E-07' ? (
+        <MainGateModel
+          isSelected={isSelected}
+          isHovered={isHovered || localCursor}
+          isDimmed={isDimmed}
+        />
+      ) : useGlbModels && building.modelUrl ? (
         <ModelErrorBoundary fallback={fallback}>
           <Suspense fallback={fallback}>
             <GlbBuildingInstance
@@ -313,7 +320,7 @@ export function BuildingMesh({
       )}
 
       {/* Subtle foundation plinth extending into sloped terrain */}
-      {building.footprintLocalRel.length >= 3 && (
+      {building.officialCode !== 'E-07' && building.footprintLocalRel.length >= 3 && (
         <mesh position={[0, -0.7, 0]} receiveShadow>
           <cylinderGeometry
             args={[
