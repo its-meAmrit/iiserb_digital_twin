@@ -220,13 +220,12 @@ export function MainGateModel({
     opacity,
   };
 
-  // Offset from E-07 centroid [264.023, 3.38, 905.609] to IISER Bhopal Road (way/365571288)
-  // at [301.0, 3.60, 897.8] (between [324.108, 924.912] and fork [284.425, 878.454]).
+  // Centered directly on E-07's updated threePosition [294.35, 4.09, 890.06] on IISER Bhopal Road (way/365571288).
   // Roadway forward vector (-39.683, -46.458) -> yaw = atan2(39.683, 46.458) = +0.707 rad
   return (
     <group
       name="iiserb-main-gate"
-      position={[36.98, 0.22, -7.81]}
+      position={[0, 0, 0]}
       rotation={[0, 0.707, 0]}
     >
       {/* ==================== 1. ELLIPTICAL GOLD CANOPY ROOF ==================== */}
