@@ -59,3 +59,13 @@ test('Campus boundary wall with fencing and terrain bounds clipping are wired', 
   assert.match(sceneSrc, /inBoundsBuildings/);
   assert.match(envSrc, /clipRoadToBounds/);
 });
+
+test('LHC parking lot with marked slots and parked vehicles is wired in EnvironmentLayer', () => {
+  const lotSrc = fs.readFileSync(path.join(ROOT, 'src/scene/LhcParkingLot.tsx'), 'utf8');
+  const envSrc = fs.readFileSync(path.join(ROOT, 'src/scene/EnvironmentLayer.tsx'), 'utf8');
+
+  assert.match(lotSrc, /export function LhcParkingLot/);
+  assert.match(lotSrc, /<instancedMesh ref=\{stripeRef\}/);
+  assert.match(envSrc, /import \{ LhcParkingLot \} from '\.\/LhcParkingLot'/);
+  assert.match(envSrc, /<LhcParkingLot sampleTerrain=\{sampleTerrain\}/);
+});
