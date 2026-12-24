@@ -306,16 +306,16 @@ function LineBox({
   );
 }
 
-function VolleyballCourtMarkings({ surfaceColor = '#d9be8b' }: { surfaceColor?: string }) {
+function VolleyballCourtMarkings() {
   const lw = 0.14;
   const L = 18;
   const W = 9;
   return (
     <group>
-      {/* Packed sand/soil court surface */}
+      {/* Packed sand/clay court surface */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow>
         <planeGeometry args={[22, 12]} />
-        <meshStandardMaterial color={surfaceColor} roughness={0.94} />
+        <meshStandardMaterial color="#d9be8b" roughness={0.94} />
       </mesh>
       <LineBox x={0} z={-W / 2} w={L} d={lw} />
       <LineBox x={0} z={W / 2} w={L} d={lw} />
@@ -447,18 +447,18 @@ function HawkSportsComplexCourts() {
       </group>
 
       {/* Upper-Left: Two rotated Volleyball courts side-by-side + step seating at football end */}
-      {[-34, -18].map((vx, idx) => (
-        <group key={`vb-${idx}`} position={[vx, 0.02, -23]} rotation={[0, rotatedYaw, 0]} scale={[1.22, 1, 1.22]}>
+      {[-34, -20].map((vx, idx) => (
+        <group key={`vb-${idx}`} position={[vx, 0.02, -22]} rotation={[0, rotatedYaw, 0]}>
           <VolleyballCourtMarkings />
         </group>
       ))}
-      <group position={[-44.5, 0.02, -23]} rotation={[0, -0.08, 0]}>
-        <StepSeatingBleachers length={26} />
+      <group position={[-43.5, 0.02, -22]} rotation={[0, -0.08, 0]}>
+        <StepSeatingBleachers length={21} />
       </group>
 
       {/* Upper-Right: Two rotated Tennis courts side-by-side */}
-      {[15, 34].map((tx, idx) => (
-        <group key={`tn-${idx}`} position={[tx, 0.02, -23]} rotation={[0, rotatedYaw, 0]} scale={[1.24, 1, 1.24]}>
+      {[16, 32].map((tx, idx) => (
+        <group key={`tn-${idx}`} position={[tx, 0.02, -22]} rotation={[0, rotatedYaw, 0]}>
           <TennisCourtMarkings length={27} width={14} />
           {[-4.8, 4.8].map((pz, i) => (
             <mesh key={`tp-${i}`} position={[0, 0.55, pz]}>
@@ -473,18 +473,13 @@ function HawkSportsComplexCourts() {
         </group>
       ))}
 
-      {/* Lower-Left (red wedge): Additional Volleyball court directly on packed soil (no green floor) */}
-      <group position={[-36, 0.05, 25]} rotation={[0, rotatedYaw, 0]} scale={[1.18, 1, 1.18]}>
-        <VolleyballCourtMarkings surfaceColor="#9e6d43" />
-      </group>
-
-      {/* Lower-Center: Kho-Kho */}
-      <group position={[-6, 0.02, 28]} rotation={[0, -0.08, 0]} scale={[1.22, 1, 1.22]}>
+      {/* Lower-Left: Kho-Kho */}
+      <group position={[-10, 0.02, 28]} rotation={[0, -0.08, 0]}>
         <KhoKhoCourtMarkings />
       </group>
 
       {/* Lower-Right: Rotated Basketball court + step seating on both sides */}
-      <group position={[36, 0.02, 26]} rotation={[0, rotatedYaw, 0]} scale={[1.18, 1, 1.18]}>
+      <group position={[35, 0.02, 26]} rotation={[0, rotatedYaw, 0]}>
         <BasketballCourtMarkings length={28} width={15} />
         {[-13.4, 13.4].map((px, i) => (
           <group key={`bh-${i}`} position={[px, 0, 0]}>

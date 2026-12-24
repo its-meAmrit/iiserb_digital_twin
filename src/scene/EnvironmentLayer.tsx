@@ -13,7 +13,6 @@ import {
   computeTerrainBoundsXZ,
   isPointInBoundsXZ,
 } from '../utils/terrainBounds';
-import { CampusAdditions } from './CampusAdditions';
 import { LhcParkingLot } from './LhcParkingLot';
 import { SportsMarkings } from './SportsMarkings';
 
@@ -594,14 +593,8 @@ export function EnvironmentLayer({
       if (boundaryPoly2D.length >= 3 && !pointInPolygon2D(east, north, boundaryPoly2D)) {
         return false;
       }
-      // Keep LHC front parking lot, Greenhouse Lab, and AB-03 Construction Site clear of trees
+      // Keep LHC front parking lot clear of trees
       if (east >= -76 && east <= -37 && north >= -48 && north <= 28) {
-        return false;
-      }
-      if (east >= 72 && east <= 108 && north >= 132 && north <= 168) {
-        return false;
-      }
-      if (east >= 154 && east <= 210 && north >= 145 && north <= 195) {
         return false;
       }
       for (const bb of buildingBoxes) {
@@ -773,8 +766,6 @@ export function EnvironmentLayer({
       ))}
 
       <SportsMarkings grounds={environment.grounds} />
-
-      <CampusAdditions sampleTerrain={sampleTerrain} />
 
       <LhcParkingLot sampleTerrain={sampleTerrain} />
 
